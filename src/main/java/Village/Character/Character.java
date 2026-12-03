@@ -1,10 +1,58 @@
 package Village.Character;
 
 public abstract class Character {
-    String name;
-    int age,hunger,fatigue,christmasMagic;
-    boolean resting,alive;
-    void makeSound(){}
+    private String name;
+    private Gender gender;
+    private Building occupes;
+    private int age,hunger,fatigue,christmasMagic;
+    private boolean alive = true;
+    private boolean resting = true;
+    public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
+        this.name = name;
+        this.gender = gender;
+        this.age = age;
+        this.fatigue = fatigue;
+        this.christmasMagic = christmasMagic;
+        this.hunger = hunger;
+    }
 
+    public void eatFood(Food food){
+        if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
+        else this.hunger -= food.getFoodValue();
+    }
+    public void rest(){
+        this.resting= true;
+    }
+    public void activate(){
+        this.resting = false;
+    }
+    void makeSound(){}
+    public void movetoBuiliding(Building building) {
+        this.occupes = building;
+    }
+    public void increaseMagic(int delta){
+        if(this.christmasMagic + delta> 100) this.christmasMagic = 100;
+        else this.christmasMagic += delta;
+    }
+    public void decreaseMagic(int delta){
+        if(this.christmasMagic - delta< 0) this.christmasMagic = 0;
+        else this.christmasMagic -= delta;
+    }
+    public int getEffectiveMagic(){
+        return christmasMagic;
+    }
+    public boolean compareto(Character other){
+        if(this == other){
+            return true;
+        }
+        else
+            return this.hunger == other.hunger
+                    && this.name.equals(other.name)
+                    && gender == other.gender
+                    && fatigue == other.fatigue
+                    &&  resting == other.resting
+                    && christmasMagic == other.christmasMagic
+                    && alive == other.alive;
+    }
 }
 
