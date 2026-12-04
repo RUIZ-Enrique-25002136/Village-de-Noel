@@ -15,7 +15,7 @@ public abstract class Character {
         this.christmasMagic = christmasMagic;
         this.hunger = hunger;
     }
-
+    public abstract void makeSound();
     public void eatFood(Food food){
         if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
         else this.hunger -= food.getFoodValue();
@@ -26,7 +26,6 @@ public abstract class Character {
     public void activate(){
         this.resting = false;
     }
-    void makeSound(){}
     public void movetoBuiliding(Building building) {
         this.occupes = building;
     }
@@ -37,9 +36,6 @@ public abstract class Character {
     public void decreaseMagic(int delta){
         if(this.christmasMagic - delta< 0) this.christmasMagic = 0;
         else this.christmasMagic -= delta;
-    }
-    public int getEffectiveMagic(){
-        return christmasMagic;
     }
     public boolean compareto(Character other){
         if(this == other){
@@ -53,6 +49,25 @@ public abstract class Character {
                     &&  resting == other.resting
                     && christmasMagic == other.christmasMagic
                     && alive == other.alive;
+    }
+    public int getChristmasMagic(){
+        return this.christmasMagic;
+    }
+
+    public void setChristmasMagic(int christmasMagic) {
+        if(christmasMagic < 100 && christmasMagic > 0)this.christmasMagic = christmasMagic;
+        else if (christmasMagic < 0) this.christmasMagic = 0;
+        else christmasMagic = 100;
+    }
+    public boolean isResting(){
+        return resting;
+    }
+
+    public void setAlive(boolean alive) {
+        this.alive = alive;
+    }
+    public boolean isAlive(){
+        return alive;
     }
 }
 

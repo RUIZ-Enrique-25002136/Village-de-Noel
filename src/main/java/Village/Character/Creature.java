@@ -1,0 +1,31 @@
+package Village.Character;
+
+import java.util.Random;
+
+public abstract class Creature extends Character {
+    public Creature(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic) {
+        super(name,gender,age,hunger,fatigue,christmasMagic);
+    }
+    public void perceivePrank(PrankType prank){
+        setChristmasMagic(getChristmasMagic() -10);
+    }
+    public boolean devour(Humanoid target){
+        if(target.isAlive()){
+        Random random = new Random();
+        int p = random.nextInt(100) + 1;
+        if (target.isResting()) {
+            if(p > 10) {
+                target.setAlive(false);
+            };
+            }
+        else {
+            if(p >90){
+                target.setAlive(false);
+                }
+             }
+        }
+    return target.isAlive();
+
+}
+
+    }
