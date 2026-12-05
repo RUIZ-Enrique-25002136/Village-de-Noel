@@ -1,13 +1,16 @@
 package Village.Character;
 
+import Village.Character.Attributes.Gender;
+import Village.Character.Attributes.PrankType;
+
 import java.util.Random;
 
 public abstract class Creature extends Character {
-    public Creature(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic) {
+    public Creature(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic) {
         super(name,gender,age,hunger,fatigue,christmasMagic);
     }
     public void perceivePrank(PrankType prank){
-        setChristmasMagic(getChristmasMagic() -10);
+        setChristmasMagic(getChristmasMagic() - prank.getMagicValue());
     }
     public boolean devour(Humanoid target){
         if(target.isAlive()){

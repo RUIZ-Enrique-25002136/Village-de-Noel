@@ -1,4 +1,4 @@
-package Village.Character;
+package Village.Character.Capacities;
 
 public interface FantasticBeing {
     void actFantastically();
