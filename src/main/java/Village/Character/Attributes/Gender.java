@@ -10,9 +10,8 @@ public enum Gender {
         this.sex = sex;
     }
 
-    String getSex(){
+    public String getSex(){
         return sex;
     }
-
 
 }
