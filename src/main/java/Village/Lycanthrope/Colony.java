@@ -1,6 +1,6 @@
 package Village.Lycanthrope;
 
-import Village.Character.Lycanthrope;
+import Village.Character.Types.Lycanthrope;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -1,6 +1,6 @@
 package Village.Lycanthrope;
 
-import Village.Character.Lycanthrope;
+import Village.Character.Types.Lycanthrope;
 
 public class Howl {
     private final Lycanthrope emitter;

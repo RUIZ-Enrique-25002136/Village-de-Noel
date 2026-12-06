@@ -1,4 +1,4 @@
-package Village.Character;
+package Village.Character.Attributes;
 
 public enum Gender {
     MALE("M"),

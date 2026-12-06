@@ -1,0 +1,34 @@
+package Village.Character.Types;
+
+import Village.Character.Attributes.Gender;
+import Village.Character.Attributes.PrankType;
+import Village.Character.Capacities.Worker;
+import Village.Character.Humanoid;
+
+public class PostalElf extends Humanoid implements Worker {
+
+    public PostalElf(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic){
+        super(name,gender,age,hunger,fatigue,christmasMagic);
+    }
+    @Override
+    public void makeSound() {
+        System.out.println("OHHHHHHHHHHH, il me reste encore tant de livraison...");
+    }
+    @Override
+    public void stopWorking(){
+        working = false;
+        rest();
+    }
+
+    @Override
+    public boolean isWorking() {
+        return working;
+    }
+
+    @Override
+    public void work() {
+        working = true;
+        System.out.println("Fiouuuuuuuuuuuuuuu");
+    setChristmasMagic(getChristmasMagic() +10);
+    }
+}

@@ -1,4 +1,8 @@
-package Village.Character;
+package Village.Character.Types;
+
+import Village.Character.Attributes.Gender;
+import Village.Character.Capacities.FantasticBeing;
+import Village.Character.Creature;
 
 import Village.Lycanthrope.AgeCategory;
 import Village.Lycanthrope.DominationRank;
