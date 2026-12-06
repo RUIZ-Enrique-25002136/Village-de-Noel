@@ -50,6 +50,22 @@ public abstract class Character {
                     && christmasMagic == other.christmasMagic
                     && alive == other.alive;
     }
+    public String getName() {
+        return name;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = Math.max(0, age);
+    }
+
     public int getChristmasMagic(){
         return this.christmasMagic;
     }
