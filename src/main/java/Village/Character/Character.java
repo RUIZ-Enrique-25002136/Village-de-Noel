@@ -1,5 +1,5 @@
 package Village.Character;
-
+import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Exceptions.CharacterRestingException;
@@ -107,4 +107,3 @@ public abstract class Character {
         if(resting) throw new CharacterRestingException("L'action n'est pas réalisable le Character se repose");
     }
 }
-
