@@ -1,7 +1,6 @@
 package Village.Building;
 
 import Village.Character.Character;
-import Village.Building.CleanlinessLevel;
 import Village.exceptions.BuildingFullException;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.UnauthorizedException;
@@ -10,6 +9,7 @@ import Village.exceptions.VillageException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
 
 public abstract class Building implements Iterable<Character> {
     protected String name;
@@ -23,7 +23,7 @@ public abstract class Building implements Iterable<Character> {
         this.name = name;
         this.area = area;
         this.capacity = capacity;
-        this.cleanliness = cleanliness;
+        this.cleanliness = cleanliness != null ? cleanliness : CleanlinessLevel.GOOD;
         this.open = open;
         this.occupants = new ArrayList<>();
     }
@@ -32,11 +32,17 @@ public abstract class Building implements Iterable<Character> {
         if (character == null) {
             throw new UnauthorizedException("Character cannot be null");
         }
-        if (occupants.size() >= capacity) {
-            throw new BuildingFullException(name);
+        if (!character.isAlive()) {
+            throw new UnauthorizedException(character.getName() + " is not alive");
+        }
+        if (occupants.contains(character)) {
+            throw new UnauthorizedException(character.getName() + " is already in " + name);
         }
         if (!canAdmit(character)) {
             throw new UnauthorizedException(character.getName() + " cannot enter " + name);
+        }
+        if (occupants.size() >= capacity) {
+            throw new BuildingFullException(name);
         }
         occupants.add(character);
     }
@@ -46,6 +52,16 @@ public abstract class Building implements Iterable<Character> {
     }
 
     public abstract boolean canAdmit(Character c);
+
+    public boolean needsMaintenance() {
+        return cleanliness.needsMaintenace();
+    }
+
+    protected void deteriorateCleanliness(int steps) {
+        for (int i = 0; i < steps; i++) {
+            this.cleanliness = this.cleanliness.deteriorate();
+        }
+    }
 
     public void maintain() throws MaintenanceException {
         if (!occupants.isEmpty()) {
@@ -64,7 +80,49 @@ public abstract class Building implements Iterable<Character> {
         return Collections.unmodifiableList(occupants).iterator();
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public CleanlinessLevel getCleanliness() {
+        return cleanliness;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public List<Character> getOccupants() {
+        return Collections.unmodifiableList(occupants);
+    }
+
     public int getOccupantsCount() {
         return occupants.size();
+    }
+
+    public String displayDetails() {
+        return String.format(
+                "%s (%s) [area=%.1f, capacity=%d/%d, cleanliness=%s, open=%s]",
+                name,
+                getClass().getSimpleName(),
+                area,
+                occupants.size(),
+                capacity,
+                cleanliness.getLabel(),
+                open ? "yes" : "no"
+        );
+    }
+
+    @Override
+    public String toString() {
+        return displayDetails();
     }
 }

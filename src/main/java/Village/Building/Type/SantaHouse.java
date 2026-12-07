@@ -1,0 +1,35 @@
+package Village.Building.Type;
+
+import Village.Building.Building;
+import Village.Building.CleanlinessLevel;
+import Village.Character.Character;
+import Village.exceptions.VillageException;
+
+public class SantaHouse extends Building {
+    private static volatile SantaHouse instance;
+
+    private SantaHouse() {
+        super("Santa's House", 200.0, 0, CleanlinessLevel.GOOD, false);
+    }
+
+    public static SantaHouse getInstance() {
+        if (instance == null) {
+            synchronized (SantaHouse.class) {
+                if (instance == null) {
+                    instance = new SantaHouse();
+                }
+            }
+        }
+        return instance;
+    }
+
+    @Override
+    public boolean canAdmit(Character c) {
+        return false;
+    }
+
+    @Override
+    public void performActivities() throws VillageException {
+        // No character can enter Santa's house.
+    }
+}

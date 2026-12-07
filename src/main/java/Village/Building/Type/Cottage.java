@@ -1,0 +1,59 @@
+package Village.Building.Type;
+
+import Village.Building.Building;
+import Village.Building.CleanlinessLevel;
+import Village.Character.Attributes.Gender;
+import Village.Character.Capacities.Worker;
+import Village.Character.Character;
+import Village.Character.Exceptions.CharacterWorkingException;
+import Village.Character.Humanoid;
+import Village.exceptions.VillageException;
+
+
+public class Cottage extends Building {
+    private static final int REST_FATIGUE_RECOVERY = 20;
+    private final Gender allowedGender;
+
+    public Cottage(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, Gender allowedGender) {
+        super(name, area, capacity, cleanliness, open);
+        this.allowedGender = allowedGender;
+    }
+
+    public Gender getAllowedGender() {
+        if (allowedGender != null) {
+            return allowedGender;
+        }
+        return occupants.isEmpty() ? null : occupants.get(0).getGender();
+    }
+
+    @Override
+    public boolean canAdmit(Character c) {
+        if (!(c instanceof Humanoid) || !c.isAlive()) {
+            return false;
+        }
+        Gender requiredGender = getAllowedGender();
+        return requiredGender == null || c.getGender() == requiredGender;
+    }
+
+    @Override
+    public void performActivities() throws VillageException {
+        if (occupants.isEmpty()) {
+            return;
+        }
+        for (Character c : occupants) {
+            if (c instanceof Humanoid humanoid) {
+                if (humanoid instanceof Worker worker && humanoid.isWorking()) {
+                    worker.stopWorking();
+                } else {
+                    try {
+                        humanoid.setRest();
+                    } catch (CharacterWorkingException e) {
+                        humanoid.rest();
+                    }
+                }
+                humanoid.decreaseFatigue(REST_FATIGUE_RECOVERY);
+            }
+        }
+        deteriorateCleanliness(1);
+    }
+}

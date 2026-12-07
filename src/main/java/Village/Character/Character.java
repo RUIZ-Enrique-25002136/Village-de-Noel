@@ -76,9 +76,19 @@ public abstract class Character {
     }
 
     public void setChristmasMagic(int christmasMagic) {
-        if(christmasMagic < 100 && christmasMagic > 0)this.christmasMagic = christmasMagic;
-        else if (christmasMagic < 0) this.christmasMagic = 0;
-        else christmasMagic = 100;
+        this.christmasMagic = Math.clamp(christmasMagic, 0, 100);
+    }
+
+    public void decreaseFatigue(int delta) {
+        if (delta > 0) {
+            this.fatigue = Math.max(0, this.fatigue - delta);
+        }
+    }
+
+    public void increaseFatigue(int delta) {
+        if (delta > 0) {
+            this.fatigue = Math.min(100, this.fatigue + delta);
+        }
     }
     public boolean isResting(){
         return resting;
