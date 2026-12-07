@@ -1,8 +1,11 @@
 package Village.Character.Types;
 
-import Village.Character.Attributes.Gender;
+import Village.Building.Building;
+import Village.Character.Attributes.Food;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
+import Village.Character.Exceptions.CharacterRestingException;
+import Village.Character.Exceptions.CharacterWorkingException;
 import Village.Character.Humanoid;
 
 import java.util.List;
@@ -15,38 +18,79 @@ public class PranksterElfDecorator extends ChristmasElf {
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
     }
-    public void work() {
-        wrappedElf.work();
+    @Override
+    public void rest() {
+        wrappedElf.rest();
     }
 
     @Override
-    public void stopWorking() {
-        wrappedElf.stopWorking();
+    public boolean isResting() {
+        return wrappedElf.isResting();
     }
 
     @Override
-    public boolean isWorking() {
-        return wrappedElf.isWorking();
+    public void setRest(boolean resting) throws CharacterWorkingException {
+        wrappedElf.setRest(resting);
     }
 
     @Override
-    public void actFantastically() {
-        wrappedElf.actFantastically();
+    public void eatFood(Food food) {
+        wrappedElf.eatFood(food);
     }
 
     @Override
-    public void makeSound() {
-        wrappedElf.makeSound();
+    public void activate() {
+        wrappedElf.activate();
     }
 
     @Override
-    public int getChristmasMagic() {
-        return wrappedElf.getChristmasMagic();
+    public void moveToBuiliding(Building b) throws CharacterRestingException {
+        wrappedElf.moveToBuiliding(b);
     }
 
     @Override
-    public void setChristmasMagic(int christmasMagic) {
-        wrappedElf.setChristmasMagic(christmasMagic);
+    public int getHunger() {
+        return wrappedElf.getHunger();
+    }
+
+    @Override
+    public int getFatigue() {
+        return wrappedElf.getFatigue();
+    }
+
+    @Override
+    public Building getOccupes() {
+        return wrappedElf.getOccupes();
+    }
+
+    @Override
+    public void increaseMagic(int amount) {
+        wrappedElf.increaseMagic(amount);
+    }
+
+    @Override
+    public void decreaseMagic(int amount) {
+        wrappedElf.decreaseMagic(amount);
+    }
+
+    @Override
+    public boolean isAlive() {
+        return wrappedElf.isAlive();
+    }
+
+    @Override
+    public void setAlive(boolean alive) {
+        wrappedElf.setAlive(alive);
+    }
+
+    @Override
+    public void perceivePrank(PrankType prank) {
+        wrappedElf.perceivePrank(prank);
+    }
+
+    @Override
+    public void witnessFatalEncounter() {
+        wrappedElf.witnessFatalEncounter();
     }
 
     @Override

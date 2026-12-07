@@ -27,7 +27,7 @@ public abstract class Humanoid extends Character{
 
     }
 
-    public void setRest() throws CharacterWorkingException {
+    public void setRest(boolean resting) throws CharacterWorkingException {
         checkNotWorking();
         rest();
 
