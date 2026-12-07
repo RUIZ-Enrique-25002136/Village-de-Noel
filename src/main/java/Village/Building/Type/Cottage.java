@@ -40,20 +40,27 @@ public class Cottage extends Building {
         if (occupants.isEmpty()) {
             return;
         }
+        boolean anyRested = false;
         for (Character c : occupants) {
+            if (!c.isAlive()) {
+                continue;
+            }
             if (c instanceof Humanoid humanoid) {
-                if (humanoid instanceof Worker worker && humanoid.isWorking()) {
+                if (humanoid instanceof Worker worker && worker.isWorking()) {
                     worker.stopWorking();
                 } else {
                     try {
                         humanoid.setRest();
                     } catch (CharacterWorkingException e) {
-                        humanoid.rest();
+                        continue;
                     }
                 }
                 humanoid.decreaseFatigue(REST_FATIGUE_RECOVERY);
+                anyRested = true;
             }
         }
-        deteriorateCleanliness(1);
+        if (anyRested) {
+            deteriorateCleanliness(1);
+        }
     }
 }

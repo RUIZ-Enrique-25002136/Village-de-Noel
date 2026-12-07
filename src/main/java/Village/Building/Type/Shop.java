@@ -13,6 +13,10 @@ import Village.exceptions.VillageException;
  * Closed by default and forbidden to creatures.
  */
 public class Shop extends Building {
+    public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness) {
+        super(name, area, capacity, cleanliness, false);
+    }
+
     public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         super(name, area, capacity, cleanliness, open);
     }
@@ -30,14 +34,21 @@ public class Shop extends Building {
         if (occupants.isEmpty()) {
             return;
         }
+        boolean participated = false;
         for (Character c : occupants) {
+            if (!c.isAlive() || (c instanceof Humanoid h && h.isWorking())) {
+                continue;
+            }
             c.activate();
             if (c instanceof Entertainable entertainable) {
                 entertainable.haveFun();
             } else {
                 c.increaseMagic(5);
             }
+            participated = true;
         }
-        deteriorateCleanliness(1);
+        if (participated) {
+            deteriorateCleanliness(1);
+        }
     }
 }

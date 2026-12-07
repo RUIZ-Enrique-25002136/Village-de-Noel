@@ -46,10 +46,13 @@ public class Reserve extends Building {
     }
 
     public void addFood(Food food, int quantity) throws VillageException {
+        if (food == null) {
+            throw new UnauthorizedException("Food cannot be null");
+        }
         if (quantity <= 0) {
             throw new UnauthorizedException("Food quantity to add must be positive");
         }
-        if (getTotalFoodCount() + quantity > maxFoodCapacity) {
+        if ((long) getTotalFoodCount() + quantity > maxFoodCapacity) {
             throw new BuildingFullException(name);
         }
         stock.merge(food, quantity, Integer::sum);
@@ -93,11 +96,11 @@ public class Reserve extends Building {
     }
 
     public boolean hasFood(Food food, int quantity) {
-        return quantity > 0 && getFoodQuantity(food) >= quantity;
+        return food != null && quantity > 0 && getFoodQuantity(food) >= quantity;
     }
 
     public Map<Food, Integer> getStock() {
-        return stock;
+        return Collections.unmodifiableMap(stock);
     }
 
     @Override

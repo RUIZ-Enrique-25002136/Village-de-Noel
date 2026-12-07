@@ -21,6 +21,7 @@ public abstract class Character {
     }
     public abstract void makeSound();
     public void eatFood(Food food){
+        if (food == null) return;
         if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
         else this.hunger -= food.getFoodValue();
     }
@@ -103,6 +104,10 @@ public abstract class Character {
 
     public Building getOccupes() {
         return occupes;
+    }
+
+    public void setOccupes(Building building) {
+        this.occupes = building;
     }
 
     public int getHunger() {

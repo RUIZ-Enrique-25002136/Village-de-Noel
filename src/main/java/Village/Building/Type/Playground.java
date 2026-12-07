@@ -13,9 +13,13 @@ public class Playground extends Building {
     public static final int DEFAULT_DIRT_RATE = 2;
     private final int dirtRate;
 
-    private Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, int dirtRate) {
-        super(name, area, capacity, cleanliness, true);
+    public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, int dirtRate) {
+        super(name, area, capacity, cleanliness, open);
         this.dirtRate = Math.max(1, dirtRate);
+    }
+
+    public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
+        this(name, area, capacity, cleanliness, open, DEFAULT_DIRT_RATE);
     }
 
     public int getDirtRate() {
@@ -38,7 +42,11 @@ public class Playground extends Building {
         if (cleanliness == CleanlinessLevel.POOR) {
             throw new MaintenanceException(name + " requires frequent maintenance before further use");
         }
+        boolean participated = false;
         for (Character c : occupants) {
+            if (!c.isAlive() || (c instanceof Humanoid h && h.isWorking())) {
+                continue;
+            }
             c.activate();
             if (c instanceof Entertainable entertainable) {
                 entertainable.haveFun();
@@ -49,7 +57,10 @@ public class Playground extends Building {
             if (!(c instanceof Entertainable) && !(c instanceof FantasticBeing)) {
                 c.increaseMagic(5);
             }
+            participated = true;
         }
-        deteriorateCleanliness(dirtRate);
+        if (participated) {
+            deteriorateCleanliness(dirtRate);
+        }
     }
 }

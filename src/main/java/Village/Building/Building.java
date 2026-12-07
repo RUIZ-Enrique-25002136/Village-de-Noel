@@ -20,6 +20,15 @@ public abstract class Building implements Iterable<Character> {
     protected ArrayList<Character> occupants;
 
     public Building(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Building name cannot be null or blank");
+        }
+        if (area < 0 || Double.isNaN(area)) {
+            throw new IllegalArgumentException("Building area cannot be negative");
+        }
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Building capacity cannot be negative");
+        }
         this.name = name;
         this.area = area;
         this.capacity = capacity;
@@ -31,6 +40,9 @@ public abstract class Building implements Iterable<Character> {
     public final void admit(Character character) throws VillageException {
         if (character == null) {
             throw new UnauthorizedException("Character cannot be null");
+        }
+        if (!open) {
+            throw new UnauthorizedException(name + " is closed");
         }
         if (!character.isAlive()) {
             throw new UnauthorizedException(character.getName() + " is not alive");
@@ -44,11 +56,20 @@ public abstract class Building implements Iterable<Character> {
         if (occupants.size() >= capacity) {
             throw new BuildingFullException(name);
         }
+        Building previous = character.getOccupes();
+        if (previous != null && previous != this) {
+            previous.remove(character);
+        }
         occupants.add(character);
+        character.setOccupes(this);
     }
 
     public boolean remove(Character c) {
-        return occupants.remove(c);
+        boolean removed = occupants.remove(c);
+        if (removed && c != null && c.getOccupes() == this) {
+            c.setOccupes(null);
+        }
+        return removed;
     }
 
     public abstract boolean canAdmit(Character c);
@@ -98,6 +119,18 @@ public abstract class Building implements Iterable<Character> {
 
     public boolean isOpen() {
         return open;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
+    }
+
+    public void open() {
+        this.open = true;
+    }
+
+    public void close() {
+        this.open = false;
     }
 
     public List<Character> getOccupants() {

@@ -6,6 +6,7 @@ import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Types.PostalElf;
+import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 public class PostOffice extends Building {
@@ -28,13 +29,31 @@ public class PostOffice extends Building {
         if (occupants.isEmpty()) {
             return;
         }
+        if (cleanliness == CleanlinessLevel.POOR) {
+            throw new MaintenanceException(name + " requires maintenance before further work");
+        }
+        boolean anyWorked = false;
         for (Character c : occupants) {
+            if (!c.isAlive()) {
+                continue;
+            }
+            if (c.getFatigue() >= 100) {
+                if (c instanceof Worker worker && worker.isWorking()) {
+                    worker.stopWorking();
+                } else {
+                    c.rest();
+                }
+                continue;
+            }
             c.activate();
             if (c instanceof Worker worker) {
                 worker.work();
             }
             c.increaseFatigue(WORK_FATIGUE_COST);
+            anyWorked = true;
         }
-        deteriorateCleanliness(1);
+        if (anyWorked) {
+            deteriorateCleanliness(1);
+        }
     }
 }

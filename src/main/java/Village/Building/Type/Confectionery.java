@@ -4,8 +4,12 @@ import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Attributes.Food;
 import Village.Character.Character;
+import Village.exceptions.InsufficientFoodException;
 import Village.exceptions.UnauthorizedException;
 import Village.exceptions.VillageException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Confectionery extends Building {
     private Food defaultFood;
@@ -34,25 +38,56 @@ public class Confectionery extends Building {
         if (character == null || !occupants.contains(character)) {
             throw new UnauthorizedException("Character must be inside " + name + " to eat");
         }
+        if (!character.isAlive()) {
+            throw new UnauthorizedException(character.getName() + " is not alive");
+        }
+        if (food == null) {
+            throw new UnauthorizedException("Food cannot be null");
+        }
         character.eatFood(food);
-    }
-
-    public void feedOccupants(Food food) throws VillageException {
-        if (occupants.isEmpty()) {
-            return;
-        }
-        for (Character c : occupants) {
-            c.eatFood(food);
-        }
         deteriorateCleanliness(1);
     }
 
-    public void feedOccupants(Reserve reserve, Food food) throws VillageException {
+    public void feedOccupants(Food food) throws VillageException {
+        if (food == null) {
+            throw new UnauthorizedException("Food cannot be null");
+        }
         if (occupants.isEmpty()) {
             return;
         }
+        boolean fed = false;
         for (Character c : occupants) {
-            reserve.consumeFood(food, 1);
+            if (c.isAlive()) {
+                c.eatFood(food);
+                fed = true;
+            }
+        }
+        if (fed) {
+            deteriorateCleanliness(1);
+        }
+    }
+
+    public void feedOccupants(Reserve reserve, Food food) throws VillageException {
+        if (reserve == null) {
+            throw new UnauthorizedException("Reserve cannot be null");
+        }
+        if (food == null) {
+            throw new UnauthorizedException("Food cannot be null");
+        }
+        List<Character> aliveOccupants = new ArrayList<>();
+        for (Character c : occupants) {
+            if (c.isAlive()) {
+                aliveOccupants.add(c);
+            }
+        }
+        if (aliveOccupants.isEmpty()) {
+            return;
+        }
+        if (!reserve.hasFood(food, aliveOccupants.size())) {
+            throw new InsufficientFoodException(food);
+        }
+        reserve.consumeFood(food, aliveOccupants.size());
+        for (Character c : aliveOccupants) {
             c.eatFood(food);
         }
         deteriorateCleanliness(1);
