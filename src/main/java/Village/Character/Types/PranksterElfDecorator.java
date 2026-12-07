@@ -3,6 +3,7 @@ package Village.Character.Types;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
+import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
 
 import java.util.List;
@@ -15,7 +16,7 @@ public class PranksterElfDecorator extends ChristmasElf {
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
     }
-    public void work() {
+    public void work() throws CharacterRestingException {
         wrappedElf.work();
     }
 

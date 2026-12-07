@@ -8,7 +8,7 @@ public abstract class Humanoid extends Character{
     protected boolean working;
     public Humanoid(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic){
         super(name,gender,age,hunger,fatigue,christmasMagic);
-        boolean working = false;
+        this.working = false;
     }
     public void witnessFatalEncounter(){
         setChristmasMagic(0);

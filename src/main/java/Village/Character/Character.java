@@ -10,7 +10,7 @@ public abstract class Character {
     private Building occupes;
     private int age,hunger,fatigue,christmasMagic;
     private boolean alive = true;
-    private boolean resting = true;
+    private boolean resting = false;
     public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
         this.name = name;
         this.gender = gender;
