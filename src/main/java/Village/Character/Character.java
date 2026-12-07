@@ -1,5 +1,5 @@
 package Village.Character;
-
+import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Exceptions.CharacterRestingException;
@@ -55,6 +55,22 @@ public abstract class Character {
                     && christmasMagic == other.christmasMagic
                     && alive == other.alive;
     }
+    public String getName() {
+        return name;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = Math.max(0, age);
+    }
+
     public int getChristmasMagic(){
         return this.christmasMagic;
     }
@@ -75,16 +91,8 @@ public abstract class Character {
         return alive;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public Building getOccupes() {
         return occupes;
-    }
-
-    public Gender getGender() {
-        return gender;
     }
 
     public int getHunger() {
@@ -95,12 +103,7 @@ public abstract class Character {
         return fatigue;
     }
 
-    public int getAge() {
-        return age;
-    }
-
     public void checkNotResting() throws CharacterRestingException{
         if(resting) throw new CharacterRestingException("L'action n'est pas réalisable le Character se repose");
     }
 }
-
