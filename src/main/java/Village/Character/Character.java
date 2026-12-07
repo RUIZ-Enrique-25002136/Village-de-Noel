@@ -4,6 +4,8 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Exceptions.CharacterRestingException;
 
+import javax.management.BadAttributeValueExpException;
+
 public abstract class Character {
     private String name;
     private Gender gender;
@@ -12,17 +14,22 @@ public abstract class Character {
     private boolean alive = true;
     private boolean resting = true;
     public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
+        if(age > -1 && hunger > -1 && hunger < 101 && fatigue > -1 && fatigue < 101 && christmasMagic < 101 && christmasMagic > -1){
         this.name = name;
         this.gender = gender;
         this.age = age;
         this.fatigue = fatigue;
         this.christmasMagic = christmasMagic;
         this.hunger = hunger;
+        }
+        else throw new IllegalArgumentException("l'age et la faim et la magie de noel sont compris entre 0 et 100");
     }
     public abstract void makeSound();
     public void eatFood(Food food){
+        if(food!= null){
         if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
-        else this.hunger -= food.getFoodValue();
+        else this.hunger -= food.getFoodValue();}
+        else throw new NullPointerException("La nourriture n'existe pas");
     }
     public void rest(){
         this.resting= true;
@@ -34,15 +41,20 @@ public abstract class Character {
         checkNotResting();
         this.occupes = building;
     }
-    public void increaseMagic(int delta){
+    public void increaseMagics(int delta) {
+        if(delta < 0) throw new IllegalArgumentException("Valeur nulle ou négative");
         if(this.christmasMagic + delta> 100) this.christmasMagic = 100;
         else this.christmasMagic += delta;
     }
     public void decreaseMagic(int delta){
+        if(delta < 0) throw new IllegalArgumentException("Valeur nulle ou négative");
         if(this.christmasMagic - delta< 0) this.christmasMagic = 0;
         else this.christmasMagic -= delta;
     }
-    public boolean compareto(Character other){
+    public boolean compareTo(Character other){
+        if(other ==null){
+            return false;
+        }
         if(this == other){
             return true;
         }
