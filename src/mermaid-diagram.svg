@@ -1,0 +1,706 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5697.032444444443 3606.6000000000004" width="5697.032444444443" height="3606.6000000000004" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="cls-inherit" markerWidth="12" markerHeight="10" refX="12" refY="5" orient="auto-start-reverse">
+    <polygon points="0 0, 12 5, 0 10" fill="var(--bg)" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+  <marker id="cls-composition" markerWidth="12" markerHeight="10" refX="0" refY="5" orient="auto-start-reverse">
+    <polygon points="6 0, 12 5, 6 10, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+  <marker id="cls-aggregation" markerWidth="12" markerHeight="10" refX="0" refY="5" orient="auto-start-reverse">
+    <polygon points="6 0, 12 5, 6 10, 0 5" fill="var(--bg)" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+  <marker id="cls-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse">
+    <polyline points="0 0, 8 3, 0 6" fill="none" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+</defs>
+<polyline class="class-relationship" data-from="VillageException" data-to="BuildingFullException" data-type="inheritance" data-marker-at="from" points="1811.9853333333322,1846.3 1811.9853333333322,1886.3 1499.3853333333327,1886.3 1499.3853333333325,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageException" data-to="UnauthorizedCharacterException" data-type="inheritance" data-marker-at="from" points="1771.9186666666656,1846.3 1771.9186666666656,1866.3 459.65933333333305,1866.3 459.6593333333335,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageException" data-to="MaintenanceException" data-type="inheritance" data-marker-at="from" points="1932.1853333333322,1846.3 1932.1853333333324,1856.3 2787.9853333333317,1856.3 2787.9853333333317,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageException" data-to="InsufficientFoodException" data-type="inheritance" data-marker-at="from" points="1852.051999999999,1846.3 1852.0519999999988,2324.3 1112.6473333333324,2324.3 1112.6473333333322,2374.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageException" data-to="CharacterRestingException" data-type="inheritance" data-marker-at="from" points="1892.1186666666656,1846.3 1892.1186666666654,2502.3 3775.873777777776,2502.3 3775.8737777777765,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Character" data-to="Humanoid" data-type="inheritance" data-marker-at="from" points="5253.765777777777,2314.3 5253.765777777777,2354.3 3972.540444444443,2354.3 3972.540444444443,2846.3 4142.89911111111,2846.3 4142.89911111111,2896.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Character" data-to="Creature" data-type="inheritance" data-marker-at="from" points="5296.032444444443,2314.3 5296.032444444443,2374.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Humanoid" data-to="Elf" data-type="inheritance" data-marker-at="from" points="4267.405777777776,3044.3 4267.405777777776,3114.3 4563.234825396824,3114.3 4563.234825396824,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Humanoid" data-to="PostalElf" data-type="inheritance" data-marker-at="from" points="4160.685777777777,3044.3 4160.685777777777,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Humanoid" data-to="ChristmasFairy" data-type="inheritance" data-marker-at="from" points="4214.0457777777765,3044.3 4214.0457777777765,3124.3 4345.363396825395,3124.3 4345.363396825395,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Humanoid" data-to="VisitingChild" data-type="inheritance" data-marker-at="from" points="4107.325777777776,3044.3 4107.325777777776,3054.3 3955.6191111111098,3054.3 3955.6191111111098,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Elf" data-to="PranksterElfDecorator" data-type="inheritance" data-marker-at="from" points="4600.406253968252,3134.3 4600.406253968253,3094.3 4405.54911111111,3094.3 4405.54911111111,2846.3 4699.365777777776,2846.3 4699.365777777777,2836.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="PranksterElfDecorator" data-to="Elf" data-type="aggregation" data-marker-at="from" data-label="wraps" points="4786.09911111111,2836.3 4786.09911111111,3054.3 4711.920539682538,3054.3 4711.920539682538,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-aggregation)" />
+<polyline class="class-relationship" data-from="Creature" data-to="Reindeer" data-type="inheritance" data-marker-at="from" points="5207.09911111111,2482.3 5207.09911111111,2492.3 4054.240444444443,2492.3 4054.240444444443,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Creature" data-to="Lycanthrope" data-type="inheritance" data-marker-at="from" points="5384.965777777777,2482.3 5384.965777777777,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Creature" data-to="LivingSnowman" data-type="inheritance" data-marker-at="from" points="5296.032444444443,2482.3 5296.032444444443,2512.3 4372.765777777777,2512.3 4372.765777777777,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Creature" data-to="NorthernSpirit" data-type="inheritance" data-marker-at="from" points="5340.49911111111,2482.3 5340.499111111109,2542.3 4956.365777777776,2542.3 4956.365777777777,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Worker" data-to="Elf" data-type="realization" data-marker-at="from" points="4674.74911111111,3044.3 4674.749111111109,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Worker" data-to="PostalElf" data-type="realization" data-marker-at="from" points="4614.74911111111,3044.3 4614.74911111111,3074.3 4200.685777777777,3074.3 4200.685777777777,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Worker" data-to="ChristmasFairy" data-type="realization" data-marker-at="from" points="4644.74911111111,3044.3 4644.74911111111,3084.3 4392.263396825396,3084.3 4392.263396825396,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Entertainable" data-to="Elf" data-type="realization" data-marker-at="from" points="4502.015777777776,3044.3 4502.015777777777,3054.3 4637.5776825396815,3054.3 4637.577682539681,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Entertainable" data-to="VisitingChild" data-type="realization" data-marker-at="from" points="4459.282444444443,3044.3 4459.282444444443,3064.3 4018.152444444443,3064.3 4018.152444444443,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="FantasticBeing" data-to="Elf" data-type="realization" data-marker-at="from" points="5625.765777777776,2482.3 5625.765777777777,3114.3 4749.091968253967,3114.3 4749.091968253966,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="FantasticBeing" data-to="ChristmasFairy" data-type="realization" data-marker-at="from" points="5531.965777777777,2482.3 5531.965777777777,2532.3 4882.832444444443,2532.3 4882.832444444443,3104.3 4439.1633968253955,3104.3 4439.1633968253955,3134.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="FantasticBeing" data-to="Lycanthrope" data-type="realization" data-marker-at="from" points="5594.499111111109,2482.3 5594.499111111109,2562.3 5467.29911111111,2562.3 5467.2991111111105,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="FantasticBeing" data-to="LivingSnowman" data-type="realization" data-marker-at="from" points="5500.699111111109,2482.3 5500.699111111109,2522.3 4472.69911111111,2522.3 4472.69911111111,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="FantasticBeing" data-to="NorthernSpirit" data-type="realization" data-marker-at="from" points="5563.232444444443,2482.3 5563.232444444443,2552.3 5018.89911111111,2552.3 5018.89911111111,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Character" data-to="Gender" data-type="association" data-marker-at="to" points="5126.965777777777,2314.3 5126.965777777777,2324.3 2700.2519999999986,2324.3 2700.2519999999986,2374.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Character" data-to="Food" data-type="dependency" data-marker-at="to" data-label="eats" points="5169.232444444444,2314.3 5169.232444444443,2334.3 3814.4811111111094,2334.3 3814.4811111111094,2492.3 1261.7806666666656,2492.3 1261.7806666666656,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Character" data-to="CharacterRestingException" data-type="dependency" data-marker-at="to" data-label="throws" points="5211.49911111111,2314.3 5211.499111111109,2344.3 3869.20711111111,2344.3 3869.2071111111095,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Elf" data-to="PrankType" data-type="dependency" data-marker-at="to" data-label="performs" points="4656.1633968253955,3262.3 4656.1633968253955,3402.6000000000004" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Creature" data-to="Humanoid" data-type="dependency" data-marker-at="to" data-label="may devour" points="5251.565777777777,2482.3 5251.565777777776,2502.3 4231.832444444443,2502.3 4231.832444444443,2896.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="CharacterFactory" data-to="Character" data-type="dependency" data-marker-at="to" data-label="creates" points="5211.499111111109,1442.3 5211.49911111111,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Building" data-to="SantaHouse" data-type="inheritance" data-marker-at="from" points="3526.443555555554,1442.3 3526.443555555554,1492.3 970.592666666666,1492.3 970.592666666666,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="ClockTower" data-type="inheritance" data-marker-at="from" points="3686.7102222222206,1442.3 3686.710222222221,1452.3 4765.065777777776,1452.3 4765.065777777776,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="Reserve" data-type="inheritance" data-marker-at="from" points="3499.732444444443,1442.3 3499.732444444443,1472.3 451.9259999999995,1472.3 451.9259999999995,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="StorageRoom" data-type="inheritance" data-marker-at="from" points="3566.510222222221,1442.3 3566.510222222221,1522.3 1565.0519999999992,1522.3 1565.051999999999,1652.9666666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="DormitoryChalet" data-type="inheritance" data-marker-at="from" points="3606.5768888888874,1442.3 3606.5768888888874,1552.3 2660.2519999999986,1552.3 2660.2519999999986,1670.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="Enclosure" data-type="inheritance" data-marker-at="from" points="3633.2879999999986,1442.3 3633.2879999999986,1572.3 3029.318666666665,1572.3 3029.318666666665,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="Confectionery" data-type="inheritance" data-marker-at="from" points="3473.0213333333318,1442.3 3473.021333333332,1452.3 153.60000000000036,1452.3 153.6,1680.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="ToyWorkshop" data-type="inheritance" data-marker-at="from" points="3659.99911111111,1442.3 3659.9991111111094,1592.3 3458.2086666666655,1592.3 3458.208666666665,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="PostOffice" data-type="inheritance" data-marker-at="from" points="3539.7991111111096,1442.3 3539.7991111111096,1502.3 1199.925999999999,1502.3 1199.925999999999,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="MagicSchool" data-type="inheritance" data-marker-at="from" points="3579.865777777776,1442.3 3579.865777777776,1532.3 2125.851999999999,1532.3 2125.851999999999,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="ToyShop" data-type="inheritance" data-marker-at="from" points="3513.087999999999,1442.3 3513.087999999999,1482.3 665.5259999999998,1482.3 665.5259999999995,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="Playground" data-type="inheritance" data-marker-at="from" points="3593.221333333332,1442.3 3593.221333333332,1542.3 2393.0519999999988,1542.3 2393.0519999999988,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Building" data-to="CleanlinessLevel" data-type="association" data-marker-at="to" points="3646.643555555554,1442.3 3646.6435555555545,1582.3 3243.7636666666654,1582.3 3243.7636666666654,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Building" data-to="Character" data-type="aggregation" data-marker-at="from" data-label="occupants" data-from-cardinality="0..1" data-to-cardinality="*" points="3673.3546666666653,1442.3 3673.3546666666653,1856.3 5148.09911111111,1856.3 5148.09911111111,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-aggregation)" />
+<polyline class="class-relationship" data-from="Building" data-to="BuildingFullException" data-type="dependency" data-marker-at="to" data-label="throws" points="3553.1546666666654,1442.3 3553.1546666666654,1512.3 1397.251999999999,1512.3 1397.251999999999,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Building" data-to="UnauthorizedCharacterException" data-type="dependency" data-marker-at="to" data-label="throws" points="3486.3768888888876,1442.3 3486.3768888888876,1462.3 350.9259999999995,1462.3 350.92600000000016,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Building" data-to="MaintenanceException" data-type="dependency" data-marker-at="to" data-label="throws" points="3619.9324444444433,1442.3 3619.932444444443,1562.3 2874.7186666666653,1562.3 2874.7186666666653,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="DormitoryChalet" data-to="Gender" data-type="association" data-marker-at="to" data-label="allowedGender" points="2660.2519999999986,1778.3 2660.2519999999986,2374.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="StorageRoom" data-to="Food" data-type="association" data-marker-at="to" data-label="stores" data-from-cardinality="1" data-to-cardinality="*" points="1607.3186666666656,1820.9666666666667 1607.3186666666656,1876.3 1211.5806666666658,1876.3 1211.5806666666658,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="StorageRoom" data-to="InsufficientFoodException" data-type="dependency" data-marker-at="to" data-label="throws" points="1522.7853333333323,1820.9666666666667 1522.7853333333323,1856.3 1023.713999999999,1856.3 1023.7139999999989,2374.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Confectionery" data-to="Food" data-type="dependency" data-marker-at="to" data-label="serves" points="153.6,1768.3 153.60000000000036,2492.3 1161.3806666666655,2492.3 1161.3806666666658,2572.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="SortingStrategy" data-to="QuickSort" data-type="realization" data-marker-at="from" points="3922.9657777777766,1027.6333333333332 3922.9657777777766,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="SortingStrategy" data-to="MergeSort" data-type="realization" data-marker-at="from" points="3801.032444444443,1027.6333333333332 3801.032444444443,1044.3 3236.7657777777767,1044.3 3236.7657777777763,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="SantaClaus" data-type="composition" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="1" points="5080.89911111111,596.3 5080.89911111111,616.3 3539.7991111111096,616.3 3539.79911111111,666.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-composition)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="SantaHouse" data-type="composition" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="1" points="5002.999111111109,596.3 5002.999111111109,606.3 894.8593333333324,606.3 894.8593333333326,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-composition)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="ClockTower" data-type="composition" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="1" points="5392.499111111109,596.3 5392.499111111109,656.3 4951.59911111111,656.3 4951.59911111111,1452.3 4905.065777777776,1452.3 4905.065777777776,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-composition)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="Building" data-type="composition" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="*" points="5236.69911111111,596.3 5236.69911111111,636.3 4467.59911111111,636.3 4467.59911111111,1054.3 3619.932444444443,1054.3 3619.9324444444433,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-composition)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="Character" data-type="aggregation" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="*" points="5470.39911111111,596.3 5470.39911111111,1856.3 5274.89911111111,1856.3 5274.89911111111,1906.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-aggregation)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="VillageObserver" data-type="aggregation" data-marker-at="from" data-from-cardinality="1" data-to-cardinality="*" points="5314.59911111111,596.3 5314.59911111111,646.3 4781.79911111111,646.3 4781.79911111111,746.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-aggregation)" />
+<polyline class="class-relationship" data-from="SantaVillage" data-to="SortingStrategy" data-type="dependency" data-marker-at="to" data-label="sorts with" points="5158.79911111111,596.3 5158.79911111111,626.3 3861.99911111111,626.3 3861.99911111111,943.6333333333333" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="SantaClaus" data-to="Building" data-type="dependency" data-marker-at="to" data-label="manages" points="3539.79911111111,870.3 3539.7991111111096,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="SimulationEngine" data-to="SantaVillage" data-type="association" data-marker-at="to" data-label="drives thread" points="5236.69911111111,208 5236.69911111111,348.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="VillageObserver" data-to="ClockTower" data-type="realization" data-marker-at="from" points="4835.065777777776,830.3 4835.065777777776,1602.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageObserver" data-to="VillageView" data-type="realization" data-marker-at="from" points="4728.532444444443,830.3 4728.532444444443,880.3 4618.59911111111,880.3 4618.59911111111,930.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageView" data-to="ConsoleView" data-type="realization" data-marker-at="from" points="4665.265777777777,1034.3 4665.265777777777,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="VillageView" data-to="JavaFXView" data-type="realization" data-marker-at="from" points="4571.932444444443,1034.3 4571.932444444443,1064.3 4305.665777777776,1064.3 4305.665777777776,1094.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<g class="class-node" data-id="Gender" data-label="Gender" data-annotation="enumeration">
+  <rect x="2620.2519999999986" y="2374.3" width="120" height="104" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2620.2519999999986" y="2374.3" width="120" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2680.2519999999986" y="2386.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="2680.2519999999986" y="2404.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Gender</text>
+  <line x1="2620.2519999999986" y1="2422.3" x2="2740.2519999999986" y2="2422.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2628.2519999999986" y="2436.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MALE</tspan></text>
+  <text x="2628.2519999999986" y="2456.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FEMALE</tspan></text>
+  <line x1="2620.2519999999986" y1="2470.3" x2="2740.2519999999986" y2="2470.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="CleanlinessLevel" data-label="CleanlinessLevel" data-annotation="enumeration">
+  <rect x="3182.9186666666656" y="1602.3" width="121.69" height="124" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3182.9186666666656" y="1602.3" width="121.69" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3243.7636666666654" y="1614.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="3243.7636666666654" y="1632.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CleanlinessLevel</text>
+  <line x1="3182.9186666666656" y1="1650.3" x2="3304.6086666666656" y2="1650.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3190.9186666666656" y="1664.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">POOR</tspan></text>
+  <text x="3190.9186666666656" y="1684.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FAIR</tspan></text>
+  <text x="3190.9186666666656" y="1704.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">GOOD</tspan></text>
+  <line x1="3182.9186666666656" y1="1718.3" x2="3304.6086666666656" y2="1718.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="Food" data-label="Food" data-annotation="enumeration">
+  <rect x="1111.1806666666657" y="2572.3" width="200.79999999999998" height="264" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1111.1806666666657" y="2572.3" width="200.79999999999998" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1211.5806666666658" y="2584.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="1211.5806666666658" y="2602.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Food</text>
+  <line x1="1111.1806666666657" y1="2620.3" x2="1311.9806666666657" y2="2620.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1119.1806666666657" y="2634.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">COOKIE</tspan></text>
+  <text x="1119.1806666666657" y="2654.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">HOT_CHOCOLATE</tspan></text>
+  <text x="1119.1806666666657" y="2674.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MARSHMALLOW</tspan></text>
+  <text x="1119.1806666666657" y="2694.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">OATMEAL</tspan></text>
+  <text x="1119.1806666666657" y="2714.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CANDY_CANE</tspan></text>
+  <text x="1119.1806666666657" y="2734.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CANDY</tspan></text>
+  <text x="1119.1806666666657" y="2754.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">nutritionalValue</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1119.1806666666657" y="2774.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">treat</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <line x1="1111.1806666666657" y1="2788.3" x2="1311.9806666666657" y2="2788.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1119.1806666666657" y="2802.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getNutritionalValue()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1119.1806666666657" y="2822.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">isTreat()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="PrankType" data-label="PrankType" data-annotation="enumeration">
+  <rect x="4578.863396825395" y="3402.6000000000004" width="154.6" height="164" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4578.863396825395" y="3402.6000000000004" width="154.6" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4656.1633968253955" y="3414.6000000000004" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="4656.1633968253955" y="3432.6000000000004" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PrankType</text>
+  <line x1="4578.863396825395" y1="3450.6000000000004" x2="4733.463396825396" y2="3450.6000000000004" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4586.863396825395" y="3464.6000000000004" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MAGIC_MILK</tspan></text>
+  <text x="4586.863396825395" y="3484.6000000000004" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SOCK_SOUP</tspan></text>
+  <text x="4586.863396825395" y="3504.6000000000004" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UNROLLED_TOILET_PAPER</tspan></text>
+  <text x="4586.863396825395" y="3524.6000000000004" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">GOOGLY_EYES</tspan></text>
+  <text x="4586.863396825395" y="3544.6000000000004" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ZIPLINE</tspan></text>
+  <line x1="4578.863396825395" y1="3558.6000000000004" x2="4733.463396825396" y2="3558.6000000000004" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="VillageException" data-label="VillageException" data-annotation="abstract">
+  <rect x="1731.851999999999" y="1762.3" width="240.4" height="84" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1731.851999999999" y="1762.3" width="240.4" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1852.051999999999" y="1774.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="1852.051999999999" y="1792.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">VillageException</text>
+  <line x1="1731.851999999999" y1="1810.3" x2="1972.251999999999" y2="1810.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1731.851999999999" y1="1818.3" x2="1972.251999999999" y2="1818.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1739.851999999999" y="1832.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">VillageException(String message)</tspan></text>
+</g>
+<g class="class-node" data-id="BuildingFullException" data-label="BuildingFullException">
+  <rect x="1295.1186666666658" y="1906.3" width="306.4" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1295.1186666666658" y="1906.3" width="306.4" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1448.3186666666659" y="1922.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">BuildingFullException</text>
+  <line x1="1295.1186666666658" y1="1938.3" x2="1601.518666666666" y2="1938.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1295.1186666666658" y1="1946.3" x2="1601.518666666666" y2="1946.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1303.1186666666658" y="1960.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">BuildingFullException(String buildingName)</tspan></text>
+</g>
+<g class="class-node" data-id="UnauthorizedCharacterException" data-label="UnauthorizedCharacterException">
+  <rect x="242.1926666666668" y="1906.3" width="326.2" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="242.1926666666668" y="1906.3" width="326.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="405.29266666666683" y="1922.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">UnauthorizedCharacterException</text>
+  <line x1="242.1926666666668" y1="1938.3" x2="568.3926666666669" y2="1938.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="242.1926666666668" y1="1946.3" x2="568.3926666666669" y2="1946.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="250.1926666666668" y="1960.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">UnauthorizedCharacterException(String reason)</tspan></text>
+</g>
+<g class="class-node" data-id="MaintenanceException" data-label="MaintenanceException">
+  <rect x="2701.2519999999986" y="1906.3" width="260.2" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2701.2519999999986" y="1906.3" width="260.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2831.3519999999985" y="1922.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MaintenanceException</text>
+  <line x1="2701.2519999999986" y1="1938.3" x2="2961.4519999999984" y2="1938.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2701.2519999999986" y1="1946.3" x2="2961.4519999999984" y2="1946.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2709.2519999999986" y="1960.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">MaintenanceException(String reason)</tspan></text>
+</g>
+<g class="class-node" data-id="InsufficientFoodException" data-label="InsufficientFoodException">
+  <rect x="934.7806666666656" y="2374.3" width="266.79999999999995" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="934.7806666666656" y="2374.3" width="266.79999999999995" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1068.1806666666657" y="2390.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">InsufficientFoodException</text>
+  <line x1="934.7806666666656" y1="2406.3" x2="1201.5806666666656" y2="2406.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="934.7806666666656" y1="2414.3" x2="1201.5806666666656" y2="2414.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="942.7806666666656" y="2428.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">InsufficientFoodException(Food food)</tspan></text>
+</g>
+<g class="class-node" data-id="CharacterRestingException" data-label="CharacterRestingException">
+  <rect x="3682.540444444443" y="2572.3" width="280" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3682.540444444443" y="2572.3" width="280" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3822.540444444443" y="2588.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CharacterRestingException</text>
+  <line x1="3682.540444444443" y1="2604.3" x2="3962.540444444443" y2="2604.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3682.540444444443" y1="2612.3" x2="3962.540444444443" y2="2612.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3690.540444444443" y="2626.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">CharacterRestingException(String name)</tspan></text>
+</g>
+<g class="class-node" data-id="Worker" data-label="Worker" data-annotation="interface">
+  <rect x="4584.74911111111" y="2960.3" width="120" height="84" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4584.74911111111" y="2960.3" width="120" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4644.74911111111" y="2972.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="4644.74911111111" y="2990.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Worker</text>
+  <line x1="4584.74911111111" y1="3008.3" x2="4704.74911111111" y2="3008.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4584.74911111111" y1="3016.3" x2="4704.74911111111" y2="3016.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4592.74911111111" y="3030.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">work()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Entertainable" data-label="Entertainable" data-annotation="interface">
+  <rect x="4416.54911111111" y="2960.3" width="128.2" height="84" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4416.54911111111" y="2960.3" width="128.2" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4480.64911111111" y="2972.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="4480.64911111111" y="2990.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Entertainable</text>
+  <line x1="4416.54911111111" y1="3008.3" x2="4544.749111111109" y2="3008.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4416.54911111111" y1="3016.3" x2="4544.749111111109" y2="3016.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4424.54911111111" y="3030.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">haveFun()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="FantasticBeing" data-label="FantasticBeing">
+  <rect x="5469.432444444443" y="2394.3" width="187.6" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="5469.432444444443" y="2394.3" width="187.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5563.232444444443" y="2410.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">FantasticBeing</text>
+  <line x1="5469.432444444443" y1="2426.3" x2="5657.032444444443" y2="2426.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5477.432444444443" y="2440.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sealed&gt;&gt;</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">&lt;&lt;interface,</tspan></text>
+  <line x1="5469.432444444443" y1="2454.3" x2="5657.032444444443" y2="2454.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5477.432444444443" y="2468.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Character" data-label="Character">
+  <rect x="5084.69911111111" y="1906.3" width="253.6" height="408" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="5084.69911111111" y="1906.3" width="253.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5211.49911111111" y="1922.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Character</text>
+  <line x1="5084.69911111111" y1="1938.3" x2="5338.2991111111105" y2="1938.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5092.69911111111" y="1952.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sealed&gt;&gt;</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">&lt;&lt;abstract,</tspan></text>
+  <text x="5092.69911111111" y="1972.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">name</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="5092.69911111111" y="1992.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">gender</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Gender</tspan></text>
+  <text x="5092.69911111111" y="2012.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">age</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="5092.69911111111" y="2032.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">hunger</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="5092.69911111111" y="2052.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">fatigue</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="5092.69911111111" y="2072.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">resting</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="5092.69911111111" y="2092.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">christmasMagic</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="5092.69911111111" y="2112.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">alive</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <line x1="5084.69911111111" y1="2126.3" x2="5338.2991111111105" y2="2126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5092.69911111111" y="2140.3" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">makeSound()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* void</tspan></text>
+  <text x="5092.69911111111" y="2160.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">moveTo(Building destination)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2180.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">eat(Food food)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2200.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">rest()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2220.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">activate()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2240.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">increaseMagic(int delta)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2260.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">decreaseMagic(int delta)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5092.69911111111" y="2280.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getEffectiveMagic()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="5092.69911111111" y="2300.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">compareTo(Character other)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+</g>
+<g class="class-node" data-id="Humanoid" data-label="Humanoid">
+  <rect x="4053.9657777777766" y="2896.3" width="266.79999999999995" height="148" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4053.9657777777766" y="2896.3" width="266.79999999999995" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4187.365777777776" y="2912.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Humanoid</text>
+  <line x1="4053.9657777777766" y1="2928.3" x2="4320.765777777777" y2="2928.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4061.9657777777766" y="2942.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sealed&gt;&gt;</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">&lt;&lt;abstract,</tspan></text>
+  <text x="4061.9657777777766" y="2962.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">working</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <line x1="4053.9657777777766" y1="2976.3" x2="4320.765777777777" y2="2976.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4061.9657777777766" y="2990.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">perceivePrank(PrankType prank)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4061.9657777777766" y="3010.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">witnessFatalEncounter()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4061.9657777777766" y="3030.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">beDevoured()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Creature" data-label="Creature">
+  <rect x="5162.6324444444435" y="2374.3" width="266.79999999999995" height="108" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="5162.6324444444435" y="2374.3" width="266.79999999999995" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5296.032444444443" y="2390.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Creature</text>
+  <line x1="5162.6324444444435" y1="2406.3" x2="5429.432444444444" y2="2406.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5170.6324444444435" y="2420.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sealed&gt;&gt;</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">&lt;&lt;abstract,</tspan></text>
+  <line x1="5162.6324444444435" y1="2434.3" x2="5429.432444444444" y2="2434.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5170.6324444444435" y="2448.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">perceivePrank(PrankType prank)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5170.6324444444435" y="2468.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">devour(Humanoid target)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="Elf" data-label="Elf">
+  <rect x="4526.063396825395" y="3134.3" width="260.2" height="128" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4526.063396825395" y="3134.3" width="260.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4656.1633968253955" y="3150.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Elf</text>
+  <line x1="4526.063396825395" y1="3166.3" x2="4786.263396825395" y2="3166.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4526.063396825395" y1="3174.3" x2="4786.263396825395" y2="3174.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4534.063396825395" y="3188.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">work()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4534.063396825395" y="3208.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">haveFun()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4534.063396825395" y="3228.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4534.063396825395" y="3248.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performPrank(PrankType prank)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="PranksterElfDecorator" data-label="PranksterElfDecorator" data-annotation="decorator">
+  <rect x="4612.6324444444435" y="2712.3" width="260.2" height="124" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4612.6324444444435" y="2712.3" width="260.2" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4742.732444444444" y="2724.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;decorator&gt;&gt;</text>
+  <text x="4742.732444444444" y="2742.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PranksterElfDecorator</text>
+  <line x1="4612.6324444444435" y1="2760.3" x2="4872.832444444443" y2="2760.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4620.6324444444435" y="2774.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">wrappedElf</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Elf</tspan></text>
+  <line x1="4612.6324444444435" y1="2788.3" x2="4872.832444444443" y2="2788.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4620.6324444444435" y="2802.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performPrank(PrankType prank)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4620.6324444444435" y="2822.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">revertToElf()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Elf</tspan></text>
+</g>
+<g class="class-node" data-id="PostalElf" data-label="PostalElf">
+  <rect x="4120.685777777777" y="3134.3" width="120" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4120.685777777777" y="3134.3" width="120" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4180.685777777777" y="3150.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PostalElf</text>
+  <line x1="4120.685777777777" y1="3166.3" x2="4240.685777777777" y2="3166.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4120.685777777777" y1="3174.3" x2="4240.685777777777" y2="3174.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4128.685777777777" y="3188.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">work()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="ChristmasFairy" data-label="ChristmasFairy">
+  <rect x="4298.463396825396" y="3134.3" width="187.6" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4298.463396825396" y="3134.3" width="187.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4392.263396825396" y="3150.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ChristmasFairy</text>
+  <line x1="4298.463396825396" y1="3166.3" x2="4486.063396825396" y2="3166.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4298.463396825396" y1="3174.3" x2="4486.063396825396" y2="3174.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4306.463396825396" y="3188.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">work()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4306.463396825396" y="3208.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="VisitingChild" data-label="VisitingChild">
+  <rect x="3893.0857777777765" y="3134.3" width="187.6" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3893.0857777777765" y="3134.3" width="187.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3986.8857777777766" y="3150.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">VisitingChild</text>
+  <line x1="3893.0857777777765" y1="3166.3" x2="4080.6857777777764" y2="3166.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3893.0857777777765" y1="3174.3" x2="4080.6857777777764" y2="3174.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3901.0857777777765" y="3188.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">haveFun()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="3901.0857777777765" y="3208.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getEffectiveMagic()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+</g>
+<g class="class-node" data-id="Reindeer" data-label="Reindeer">
+  <rect x="3983.540444444443" y="2572.3" width="141.39999999999998" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3983.540444444443" y="2572.3" width="141.39999999999998" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4054.240444444443" y="2588.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Reindeer</text>
+  <line x1="3983.540444444443" y1="2604.3" x2="4124.940444444443" y2="2604.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3983.540444444443" y1="2612.3" x2="4124.940444444443" y2="2612.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3991.540444444443" y="2626.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">makeSound()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Lycanthrope" data-label="Lycanthrope">
+  <rect x="5302.6324444444435" y="2572.3" width="247" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="5302.6324444444435" y="2572.3" width="247" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5426.1324444444435" y="2588.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Lycanthrope</text>
+  <line x1="5302.6324444444435" y1="2604.3" x2="5549.6324444444435" y2="2604.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="5302.6324444444435" y1="2612.3" x2="5549.6324444444435" y2="2612.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5310.6324444444435" y="2626.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5310.6324444444435" y="2646.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canInfiltrateHumanoids()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="LivingSnowman" data-label="LivingSnowman">
+  <rect x="4272.832444444443" y="2572.3" width="299.8" height="128" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4272.832444444443" y="2572.3" width="299.8" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4422.732444444443" y="2588.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">LivingSnowman</text>
+  <line x1="4272.832444444443" y1="2604.3" x2="4572.6324444444435" y2="2604.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4280.832444444443" y="2618.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">indoorDuration</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="4280.832444444443" y="2638.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">meltingThreshold</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <line x1="4272.832444444443" y1="2652.3" x2="4572.6324444444435" y2="2652.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4280.832444444443" y="2666.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4280.832444444443" y="2686.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">updateMelting(boolean openBuilding)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="NorthernSpirit" data-label="NorthernSpirit">
+  <rect x="4893.832444444443" y="2572.3" width="187.6" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4893.832444444443" y="2572.3" width="187.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4987.6324444444435" y="2588.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">NorthernSpirit</text>
+  <line x1="4893.832444444443" y1="2604.3" x2="5081.432444444444" y2="2604.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4893.832444444443" y1="2612.3" x2="5081.432444444444" y2="2612.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4901.832444444443" y="2626.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">actFantastically()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="CharacterFactory" data-label="CharacterFactory" data-annotation="factory">
+  <rect x="4962.59911111111" y="1338.3" width="497.79999999999995" height="104" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4962.59911111111" y="1338.3" width="497.79999999999995" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5211.499111111109" y="1350.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;factory&gt;&gt;</text>
+  <text x="5211.499111111109" y="1368.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CharacterFactory</text>
+  <line x1="4962.59911111111" y1="1386.3" x2="5460.39911111111" y2="1386.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4962.59911111111" y1="1394.3" x2="5460.39911111111" y2="1394.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4970.59911111111" y="1408.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">createHumanoid(String type, String name, Gender g, int age)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">$ Humanoid</tspan></text>
+  <text x="4970.59911111111" y="1428.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">createCreature(String type, String name, Gender g, int age)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">$ Creature</tspan></text>
+</g>
+<g class="class-node" data-id="Building" data-label="Building">
+  <rect x="3459.6657777777764" y="1094.3" width="240.4" height="348" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3459.6657777777764" y="1094.3" width="240.4" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3579.865777777776" y="1110.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Building</text>
+  <line x1="3459.6657777777764" y1="1126.3" x2="3700.0657777777765" y2="1126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3467.6657777777764" y="1140.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sealed&gt;&gt;</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">&lt;&lt;abstract,</tspan></text>
+  <text x="3467.6657777777764" y="1160.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">name</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="3467.6657777777764" y="1180.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">area</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">double</tspan></text>
+  <text x="3467.6657777777764" y="1200.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">capacity</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="3467.6657777777764" y="1220.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">cleanliness</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">CleanlinessLevel</tspan></text>
+  <text x="3467.6657777777764" y="1240.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">open</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="3467.6657777777764" y="1260.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">occupants</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">ArrayList~Character~</tspan></text>
+  <line x1="3459.6657777777764" y1="1274.3" x2="3700.0657777777765" y2="1274.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3467.6657777777764" y="1288.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">displayDetails()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="3467.6657777777764" y="1308.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">admit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="3467.6657777777764" y="1328.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">remove(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="3467.6657777777764" y="1348.3" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* boolean</tspan></text>
+  <text x="3467.6657777777764" y="1368.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">maintain()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="3467.6657777777764" y="1388.3" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* void</tspan></text>
+  <text x="3467.6657777777764" y="1408.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">iterator()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Iterator~Character~</tspan></text>
+  <text x="3467.6657777777764" y="1428.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getOccupantCount()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+</g>
+<g class="class-node" data-id="SantaHouse" data-label="SantaHouse" data-annotation="singleton">
+  <rect x="819.1259999999993" y="1602.3" width="227.2" height="124" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="819.1259999999993" y="1602.3" width="227.2" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="932.7259999999993" y="1614.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;singleton&gt;&gt;</text>
+  <text x="932.7259999999993" y="1632.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">SantaHouse</text>
+  <line x1="819.1259999999993" y1="1650.3" x2="1046.3259999999993" y2="1650.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="827.1259999999993" y="1664.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">instance</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">SantaHouse</tspan></text>
+  <line x1="819.1259999999993" y1="1678.3" x2="1046.3259999999993" y2="1678.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="827.1259999999993" y="1692.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getInstance()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">$ SantaHouse</tspan></text>
+  <text x="827.1259999999993" y="1712.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="ClockTower" data-label="ClockTower" data-annotation="singleton">
+  <rect x="4695.065777777776" y="1602.3" width="280" height="244" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4695.065777777776" y="1602.3" width="280" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4835.065777777776" y="1614.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;singleton&gt;&gt;</text>
+  <text x="4835.065777777776" y="1632.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ClockTower</text>
+  <line x1="4695.065777777776" y1="1650.3" x2="4975.065777777776" y2="1650.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4703.065777777776" y="1664.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">instance</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">ClockTower</tspan></text>
+  <text x="4703.065777777776" y="1684.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">currentTime</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">LocalTime</tspan></text>
+  <text x="4703.065777777776" y="1704.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">totalMagic</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <line x1="4695.065777777776" y1="1718.3" x2="4975.065777777776" y2="1718.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4703.065777777776" y="1732.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getInstance()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">$ ClockTower</tspan></text>
+  <text x="4703.065777777776" y="1752.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getCurrentTime()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">LocalTime</tspan></text>
+  <text x="4703.065777777776" y="1772.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getTotalMagic()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="4703.065777777776" y="1792.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">onVillageUpdated(SantaVillage v)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4703.065777777776" y="1812.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">run()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4703.065777777776" y="1832.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="StorageRoom" data-label="StorageRoom">
+  <rect x="1438.251999999999" y="1652.9666666666667" width="253.6" height="168" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1438.251999999999" y="1652.9666666666667" width="253.6" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1565.051999999999" y="1668.9666666666667" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">StorageRoom</text>
+  <line x1="1438.251999999999" y1="1684.9666666666667" x2="1691.851999999999" y2="1684.9666666666667" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1446.251999999999" y="1698.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">maxCapacity</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1446.251999999999" y="1718.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">stock</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">EnumMap</tspan></text>
+  <line x1="1438.251999999999" y1="1732.9666666666667" x2="1691.851999999999" y2="1732.9666666666667" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1446.251999999999" y="1746.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">addFood(Food f, int qty)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="1446.251999999999" y="1766.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">consumeFood(Food f, int qty)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="1446.251999999999" y="1786.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">maintain()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="1446.251999999999" y="1806.9666666666667" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+</g>
+<g class="class-node" data-id="DormitoryChalet" data-label="DormitoryChalet">
+  <rect x="2546.6519999999987" y="1670.3" width="227.2" height="108" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2546.6519999999987" y="1670.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2660.2519999999986" y="1686.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">DormitoryChalet</text>
+  <line x1="2546.6519999999987" y1="1702.3" x2="2773.8519999999985" y2="1702.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2554.6519999999987" y="1716.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">allowedGender</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Gender</tspan></text>
+  <line x1="2546.6519999999987" y1="1730.3" x2="2773.8519999999985" y2="1730.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2554.6519999999987" y="1744.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="2554.6519999999987" y="1764.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Enclosure" data-label="Enclosure&lt;T&gt;">
+  <rect x="2915.7186666666653" y="1602.3" width="227.2" height="108" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2915.7186666666653" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3029.318666666665" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Enclosure&lt;T&gt;</text>
+  <line x1="2915.7186666666653" y1="1634.3" x2="3142.918666666665" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2923.7186666666653" y="1648.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">creatureType</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Class~T~</tspan></text>
+  <line x1="2915.7186666666653" y1="1662.3" x2="3142.918666666665" y2="1662.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2923.7186666666653" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="2923.7186666666653" y="1696.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Confectionery" data-label="Confectionery">
+  <rect x="40" y="1680.3" width="227.2" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="1680.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="153.6" y="1696.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Confectionery</text>
+  <line x1="40" y1="1712.3" x2="267.2" y2="1712.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="40" y1="1720.3" x2="267.2" y2="1720.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="48" y="1734.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="48" y="1754.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="ToyWorkshop" data-label="ToyWorkshop">
+  <rect x="3344.608666666665" y="1602.3" width="227.2" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3344.608666666665" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3458.208666666665" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ToyWorkshop</text>
+  <line x1="3344.608666666665" y1="1634.3" x2="3571.808666666665" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3344.608666666665" y1="1642.3" x2="3571.808666666665" y2="1642.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3352.608666666665" y="1656.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="3352.608666666665" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="PostOffice" data-label="PostOffice">
+  <rect x="1086.325999999999" y="1602.3" width="227.2" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1086.325999999999" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1199.925999999999" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PostOffice</text>
+  <line x1="1086.325999999999" y1="1634.3" x2="1313.5259999999992" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1086.325999999999" y1="1642.3" x2="1313.5259999999992" y2="1642.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1094.325999999999" y="1656.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1094.325999999999" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="MagicSchool" data-label="MagicSchool">
+  <rect x="2012.251999999999" y="1602.3" width="227.2" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2012.251999999999" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2125.851999999999" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MagicSchool</text>
+  <line x1="2012.251999999999" y1="1634.3" x2="2239.451999999999" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2012.251999999999" y1="1642.3" x2="2239.451999999999" y2="1642.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2020.251999999999" y="1656.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="2020.251999999999" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="ToyShop" data-label="ToyShop">
+  <rect x="551.9259999999995" y="1602.3" width="227.2" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="551.9259999999995" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="665.5259999999995" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ToyShop</text>
+  <line x1="551.9259999999995" y1="1634.3" x2="779.1259999999995" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="551.9259999999995" y1="1642.3" x2="779.1259999999995" y2="1642.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="559.9259999999995" y="1656.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="559.9259999999995" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Playground" data-label="Playground">
+  <rect x="2279.451999999999" y="1602.3" width="227.2" height="108" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2279.451999999999" y="1602.3" width="227.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2393.0519999999988" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Playground</text>
+  <line x1="2279.451999999999" y1="1634.3" x2="2506.6519999999987" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2287.451999999999" y="1648.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">dirtRate</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <line x1="2279.451999999999" y1="1662.3" x2="2506.6519999999987" y2="1662.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2287.451999999999" y="1676.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">canAdmit(Character c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="2287.451999999999" y="1696.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">performActivities()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="SortingStrategy" data-label="SortingStrategy&lt;T&gt;" data-annotation="interface">
+  <rect x="3679.09911111111" y="943.6333333333333" width="365.8" height="84" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3679.09911111111" y="943.6333333333333" width="365.8" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3861.99911111111" y="955.6333333333333" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="3861.99911111111" y="973.6333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">SortingStrategy&lt;T&gt;</text>
+  <line x1="3679.09911111111" y1="991.6333333333333" x2="4044.89911111111" y2="991.6333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3679.09911111111" y1="999.6333333333333" x2="4044.89911111111" y2="999.6333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3687.09911111111" y="1013.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">sort(List~T~ items, Comparator~T~ comparator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="QuickSort" data-label="QuickSort&lt;T&gt;">
+  <rect x="3740.0657777777765" y="1094.3" width="365.8" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3740.0657777777765" y="1094.3" width="365.8" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3922.9657777777766" y="1110.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">QuickSort&lt;T&gt;</text>
+  <line x1="3740.0657777777765" y1="1126.3" x2="4105.865777777776" y2="1126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3740.0657777777765" y1="1134.3" x2="4105.865777777776" y2="1134.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3748.0657777777765" y="1148.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">sort(List~T~ items, Comparator~T~ comparator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="MergeSort" data-label="MergeSort&lt;T&gt;">
+  <rect x="3053.865777777776" y="1094.3" width="365.8" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3053.865777777776" y="1094.3" width="365.8" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3236.7657777777763" y="1110.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MergeSort&lt;T&gt;</text>
+  <line x1="3053.865777777776" y1="1126.3" x2="3419.6657777777764" y2="1126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="3053.865777777776" y1="1134.3" x2="3419.6657777777764" y2="1134.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3061.865777777776" y="1148.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">sort(List~T~ items, Comparator~T~ comparator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="SantaClaus" data-label="SantaClaus" data-annotation="singleton">
+  <rect x="3313.99911111111" y="666.3" width="451.59999999999997" height="204" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3313.99911111111" y="666.3" width="451.59999999999997" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3539.79911111111" y="678.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;singleton&gt;&gt;</text>
+  <text x="3539.79911111111" y="696.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">SantaClaus</text>
+  <line x1="3313.99911111111" y1="714.3" x2="3765.59911111111" y2="714.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3321.99911111111" y="728.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">instance</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">SantaClaus</tspan></text>
+  <line x1="3313.99911111111" y1="742.3" x2="3765.59911111111" y2="742.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3321.99911111111" y="756.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">SantaClaus()</tspan></text>
+  <text x="3321.99911111111" y="776.3" class="mono" dy="0.35em" font-size="11" font-weight="400" text-decoration="underline"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getInstance()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">$ SantaClaus</tspan></text>
+  <text x="3321.99911111111" y="796.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">inspectBuilding(Building b)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="3321.99911111111" y="816.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">maintainBuilding(Building b)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="3321.99911111111" y="836.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">transferCharacter(Character c, Building src, Building dst)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="3321.99911111111" y="856.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">feedOccupants(Confectionery c, StorageRoom r, Food f)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="SantaVillage" data-label="SantaVillage">
+  <rect x="4925.09911111111" y="348.3" width="623.1999999999999" height="248" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4925.09911111111" y="348.3" width="623.1999999999999" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5236.69911111111" y="364.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">SantaVillage</text>
+  <line x1="4925.09911111111" y1="380.3" x2="5548.29911111111" y2="380.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4933.09911111111" y="394.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">name</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="4933.09911111111" y="414.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">buildings</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">ArrayList~Building~</tspan></text>
+  <text x="4933.09911111111" y="434.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">residents</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">HashSet~Character~</tspan></text>
+  <text x="4933.09911111111" y="454.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">observers</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~VillageObserver~</tspan></text>
+  <line x1="4925.09911111111" y1="468.3" x2="5548.29911111111" y2="468.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4933.09911111111" y="482.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">addObserver(VillageObserver o)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4933.09911111111" y="502.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">notifyObservers()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4933.09911111111" y="522.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">simulateTick()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4933.09911111111" y="542.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">handleFatalEncounter(Building b)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4933.09911111111" y="562.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getSortedResidents(SortingStrategy~Character~ s, Comparator~Character~ c)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Character~</tspan></text>
+  <text x="4933.09911111111" y="582.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">computeTotalMagic()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+</g>
+<g class="class-node" data-id="SimulationEngine" data-label="SimulationEngine">
+  <rect x="5139.59911111111" y="40" width="194.2" height="168" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="5139.59911111111" y="40" width="194.2" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="5236.69911111111" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">SimulationEngine</text>
+  <line x1="5139.59911111111" y1="72" x2="5333.79911111111" y2="72" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5147.59911111111" y="86" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">village</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">SantaVillage</tspan></text>
+  <text x="5147.59911111111" y="106" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">boolean running</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">volatile</tspan></text>
+  <text x="5147.59911111111" y="126" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">tickIntervalMs</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <line x1="5139.59911111111" y1="140" x2="5333.79911111111" y2="140" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5147.59911111111" y="154" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">start()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5147.59911111111" y="174" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">stop()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="5147.59911111111" y="194" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">run()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="VillageObserver" data-label="VillageObserver" data-annotation="interface">
+  <rect x="4621.999111111109" y="746.3" width="319.59999999999997" height="84" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4621.999111111109" y="746.3" width="319.59999999999997" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4781.79911111111" y="758.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="4781.79911111111" y="776.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">VillageObserver</text>
+  <line x1="4621.999111111109" y1="794.3" x2="4941.59911111111" y2="794.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4621.999111111109" y1="802.3" x2="4941.59911111111" y2="802.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4629.999111111109" y="816.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">onVillageUpdated(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="VillageView" data-label="VillageView" data-annotation="interface">
+  <rect x="4478.59911111111" y="930.3" width="280" height="104" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4478.59911111111" y="930.3" width="280" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4618.59911111111" y="942.3" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="4618.59911111111" y="960.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">VillageView</text>
+  <line x1="4478.59911111111" y1="978.3" x2="4758.59911111111" y2="978.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4478.59911111111" y1="986.3" x2="4758.59911111111" y2="986.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4486.59911111111" y="1000.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">render(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4486.59911111111" y="1020.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">displayError(VillageException e)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="ConsoleView" data-label="ConsoleView">
+  <rect x="4505.465777777777" y="1094.3" width="319.59999999999997" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4505.465777777777" y="1094.3" width="319.59999999999997" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4665.265777777777" y="1110.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ConsoleView</text>
+  <line x1="4505.465777777777" y1="1126.3" x2="4825.065777777777" y2="1126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4505.465777777777" y1="1134.3" x2="4825.065777777777" y2="1134.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4513.465777777777" y="1148.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">render(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4513.465777777777" y="1168.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">onVillageUpdated(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="JavaFXView" data-label="JavaFXView">
+  <rect x="4145.865777777776" y="1094.3" width="319.59999999999997" height="88" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="4145.865777777776" y="1094.3" width="319.59999999999997" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="4305.665777777776" y="1110.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">JavaFXView</text>
+  <line x1="4145.865777777776" y1="1126.3" x2="4465.465777777777" y2="1126.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="4145.865777777776" y1="1134.3" x2="4465.465777777777" y2="1134.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4153.865777777776" y="1148.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">render(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="4153.865777777776" y="1168.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">onVillageUpdated(SantaVillage village)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="Reserve" data-label="Reserve">
+  <rect x="391.9259999999995" y="1602.3" width="120" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="391.9259999999995" y="1602.3" width="120" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="451.9259999999995" y="1618.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Reserve</text>
+  <line x1="391.9259999999995" y1="1634.3" x2="511.9259999999995" y2="1634.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="391.9259999999995" y1="1642.3" x2="511.9259999999995" y2="1642.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="4764.42411111111" y="2962.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">wraps</text>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="3797.5581111111096" y="2420.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">eats</text>
+<text x="3846.344111111109" y="2420.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">throws</text>
+<text x="4627.954396825396" y="3324.4500000000003" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">performs</text>
+<text x="4197.3864444444425" y="2696.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">may devour</text>
+<text x="5186.260111111109" y="1716.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">creates</text>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="3641.5816666666656" y="1716.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">occupants</text>
+<text x="3659.3546666666653" y="1456.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">0..1</text>
+<text x="5134.09911111111" y="1892.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">*</text>
+<text x="1374.388999999999" y="1716.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">throws</text>
+<text x="328.0629999999998" y="1716.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">throws</text>
+<text x="2851.855666666665" y="1716.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">throws</text>
+<text x="2617.786999999999" y="2102.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">allowedGender</text>
+<text x="1234.8496666666658" y="2102.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">stores</text>
+<text x="1593.3186666666656" y="1834.9666666666667" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="1197.5806666666658" y="2558.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">*</text>
+<text x="1000.850999999999" y="2102.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">throws</text>
+<text x="129.54899999999958" y="2102.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">serves</text>
+
+
+<text x="5066.89911111111" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="3525.79911111111" y="652.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="4988.999111111109" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="880.8593333333326" y="1588.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="5378.499111111109" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="4891.065777777776" y="1588.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="5222.69911111111" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="3605.9324444444433" y="1080.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">*</text>
+<text x="5456.39911111111" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="5260.89911111111" y="1892.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">*</text>
+<text x="5300.59911111111" y="610.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">1</text>
+<text x="4767.79911111111" y="732.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">*</text>
+<text x="3832.8991111111095" y="760.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">sorts with</text>
+<text x="3569.0081111111094" y="974.3" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">manages</text>
+<text x="5198.09511111111" y="270.15" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">drives thread</text>
+
+
+
+
+</svg>
