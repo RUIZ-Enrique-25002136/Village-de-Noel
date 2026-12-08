@@ -3,7 +3,6 @@ import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Exceptions.CharacterRestingException;
-
 import javax.management.BadAttributeValueExpException;
 
 public abstract class Character {
@@ -91,7 +90,19 @@ public abstract class Character {
     }
 
     public void setChristmasMagic(int christmasMagic) {
-        this.christmasMagic = Math.clamp(christmasMagic,0,100);
+        this.christmasMagic = Math.clamp(christmasMagic, 0, 100);
+    }
+
+    public void decreaseFatigue(int delta) {
+        if (delta > 0) {
+            this.fatigue = Math.max(0, this.fatigue - delta);
+        }
+    }
+
+    public void increaseFatigue(int delta) {
+        if (delta > 0) {
+            this.fatigue = Math.min(100, this.fatigue + delta);
+        }
     }
     public boolean isResting(){
         return resting;
@@ -106,6 +117,10 @@ public abstract class Character {
 
     public Building getOccupes() {
         return occupes;
+    }
+
+    public void setOccupes(Building building) {
+        this.occupes = building;
     }
 
     public int getHunger() {

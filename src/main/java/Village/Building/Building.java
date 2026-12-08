@@ -3,6 +3,7 @@ package Village.Building;
 import Village.Character.Character;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Humanoid;
+import Village.Character.Types.PranksterElfDecorator;
 import Village.exceptions.BuildingFullException;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.UnauthorizedException;
@@ -12,6 +13,8 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
 
 public abstract class Building implements Iterable<Character> {
     protected String name;
@@ -22,10 +25,19 @@ public abstract class Building implements Iterable<Character> {
     protected ArrayList<Character> occupants;
 
     public Building(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Building name cannot be null or blank");
+        }
+        if (area <= 0 || !Double.isFinite(area)) {
+            throw new IllegalArgumentException("Building area must be a finite non-negative number");
+        }
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Building capacity cannot be negative");
+        }
         this.name = name;
         this.area = area;
         this.capacity = capacity;
-        this.cleanliness = cleanliness;
+        this.cleanliness = cleanliness != null ? cleanliness : CleanlinessLevel.GOOD;
         this.open = open;
         this.occupants = new ArrayList<>();
     }
@@ -34,22 +46,98 @@ public abstract class Building implements Iterable<Character> {
         if (character == null) {
             throw new UnauthorizedException("Character cannot be null");
         }
-        if (occupants.size() >= capacity) {
-            throw new BuildingFullException(name);
+        if (!open) {
+            throw new UnauthorizedException(name + " is closed");
+        }
+        if (!character.isAlive()) {
+            throw new UnauthorizedException(character.getName() + " is not alive");
+        }
+        if (containsCharacter(character)) {
+            throw new UnauthorizedException(character.getName() + " is already in " + name);
         }
         if (!canAdmit(character)) {
             throw new UnauthorizedException(character.getName() + " cannot enter " + name);
         }
+        if (occupants.size() >= capacity) {
+            throw new BuildingFullException(name);
+        }
+        Building previous = character.getOccupes();
+        if (previous != null && previous != this) {
+            previous.remove(character);
+        }
         occupants.add(character);
+        character.setOccupes(this);
+    }
+
+    protected static Character unwrapCharacter(Character c) {
+        Character current = c;
+        while (current instanceof PranksterElfDecorator decorator) {
+            current = decorator.unwrap();
+        }
+        return current;
+    }
+
+    private boolean containsCharacter(Character character) {
+        Character target = unwrapCharacter(character);
+        for (Character occupant : occupants) {
+            if (unwrapCharacter(occupant) == target) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean remove(Character c) {
-        return occupants.remove(c);
+        if (c == null) {
+            return false;
+        }
+        Character target = unwrapCharacter(c);
+        Iterator<Character> iterator = occupants.iterator();
+        while (iterator.hasNext()) {
+            Character occupant = iterator.next();
+            if (occupant == c || unwrapCharacter(occupant) == target) {
+                iterator.remove();
+                if (occupant.getOccupes() == this) {
+                    occupant.setOccupes(null);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     public abstract boolean canAdmit(Character c);
 
+    public boolean needsMaintenance() {
+        return cleanliness.needsMaintenance();
+    }
+
+    protected void deteriorateCleanliness(int steps) {
+        for (int i = 0; i < steps; i++) {
+            this.cleanliness = this.cleanliness.deteriorate();
+        }
+    }
+
+    public List<Character> removeDeadOccupants() {
+        List<Character> removed = new ArrayList<>();
+        Iterator<Character> iterator = occupants.iterator();
+        while (iterator.hasNext()) {
+            Character c = iterator.next();
+            if (c == null || !c.isAlive()) {
+                iterator.remove();
+                if (c != null) {
+                    if (c.getOccupes() == this) {
+                        c.setOccupes(null);
+                    }
+                    removed.add(c);
+                }
+            }
+        }
+        return removed;
+    }
+
     public void maintain() throws MaintenanceException {
+        removeDeadOccupants();
         if (!occupants.isEmpty()) {
             throw new MaintenanceException(name + " must be empty for maintenance");
         }
@@ -75,7 +163,73 @@ public abstract class Building implements Iterable<Character> {
         return Collections.unmodifiableList(occupants).iterator();
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public CleanlinessLevel getCleanliness() {
+        return cleanliness;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public List<Character> evictOccupants() {
+        List<Character> evicted = new ArrayList<>(occupants);
+        for (Character c : evicted) {
+            remove(c);
+        }
+        return evicted;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
+        if (!open) {
+            evictOccupants();
+        }
+    }
+
+    public void open() {
+        setOpen(true);
+    }
+
+    public void close() {
+        setOpen(false);
+    }
+
+    public List<Character> getOccupants() {
+        return Collections.unmodifiableList(occupants);
+    }
+
     public int getOccupantsCount() {
         return occupants.size();
+    }
+
+    public String displayDetails() {
+        return String.format(
+                Locale.ROOT,
+                "%s (%s) [area=%.1f, capacity=%d/%d, cleanliness=%s, open=%s]",
+                name,
+                getClass().getSimpleName(),
+                area,
+                occupants.size(),
+                capacity,
+                cleanliness.getLabel(),
+                open ? "yes" : "no"
+        );
+    }
+
+    @Override
+    public String toString() {
+        return displayDetails();
     }
 }

@@ -1,9 +1,9 @@
 package Village.Character.Types;
 
 import Village.Building.Building;
+import Village.Character.Attributes.Food;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
-import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
 
 import java.util.List;
@@ -17,18 +17,60 @@ public class PranksterElfDecorator extends ChristmasElf {
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
     }
+
+    @Override
     public void work() {
         wrappedElf.work();
     }
 
     @Override
-    public void moveToBuiliding(Building b)  {
-        wrappedElf.moveToBuiliding(b);
+    public void stopWorking() {
+        wrappedElf.stopWorking();
     }
 
     @Override
-    public int getHunger() {
-        return wrappedElf.getHunger();
+    public boolean isWorking() {
+        return wrappedElf.isWorking();
+    }
+
+    @Override
+    public void actFantastically() {
+        wrappedElf.actFantastically();
+    }
+
+    @Override
+    public void makeSound() {
+        wrappedElf.makeSound();
+    }
+
+    @Override
+    public int getChristmasMagic() {
+        return wrappedElf.getChristmasMagic();
+    }
+
+    @Override
+    public void setChristmasMagic(int christmasMagic) {
+        wrappedElf.setChristmasMagic(christmasMagic);
+    }
+
+    @Override
+    public void rest() {
+        wrappedElf.rest();
+    }
+
+    @Override
+    public void activate() {
+        wrappedElf.activate();
+    }
+
+    @Override
+    public boolean isResting() {
+        return wrappedElf.isResting();
+    }
+
+    @Override
+    public void setRest() {
+        wrappedElf.setRest();
     }
 
     @Override
@@ -37,18 +79,23 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public Building getOccupes() {
-        return wrappedElf.getOccupes();
+    public void increaseFatigue(int delta) {
+        wrappedElf.increaseFatigue(delta);
     }
 
     @Override
-    public void increaseMagic(int amount) {
-        wrappedElf.increaseMagic(amount);
+    public void decreaseFatigue(int delta) {
+        wrappedElf.decreaseFatigue(delta);
     }
 
     @Override
-    public void decreaseMagic(int amount) {
-        wrappedElf.decreaseMagic(amount);
+    public int getHunger() {
+        return wrappedElf.getHunger();
+    }
+
+    @Override
+    public void eatFood(Food food) {
+        wrappedElf.eatFood(food);
     }
 
     @Override
@@ -62,8 +109,28 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public void perceivePrank(PrankType prank) {
-        wrappedElf.perceivePrank(prank);
+    public Building getOccupes() {
+        return wrappedElf.getOccupes();
+    }
+
+    @Override
+    public void setOccupes(Building building) {
+        wrappedElf.setOccupes(building);
+    }
+
+    @Override
+    public void moveToBuiliding(Building building) {
+        wrappedElf.moveToBuiliding(building);
+    }
+
+    @Override
+    public void increaseMagic(int delta) {
+        wrappedElf.increaseMagic(delta);
+    }
+
+    @Override
+    public void decreaseMagic(int delta) {
+        wrappedElf.decreaseMagic(delta);
     }
 
     @Override
@@ -72,19 +139,26 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public void performPrank(PrankType prank, List<Humanoid> humanoids, List<Creature> creatures) {
-        if(prank != null && humanoids != null && creatures !=null){
-        System.out.println(getName() + " fait une farce : " + prank);
-        setChristmasMagic(getChristmasMagic() + 50);
-
-        for (Humanoid h : humanoids) {
-            if(h.isAlive()) h.perceivePrank(prank);
-        }
-
-        for (Creature c : creatures) {
-            if(c.isAlive()) c.perceivePrank(prank);
-        }
+    public void perceivePrank(PrankType prank) {
+        wrappedElf.perceivePrank(prank);
     }
+
+    @Override
+    public void performPrank(PrankType prank, List<Humanoid> humanoids, List<Creature> creatures) {
+        if (prank != null && humanoids != null && creatures != null) {
+            System.out.println(getName() + " fait une farce : " + prank);
+            setChristmasMagic(getChristmasMagic() + 50);
+
+            for (Humanoid h : humanoids) {
+                if (h.isWorking() && h.isAlive()) {
+                    h.perceivePrank(prank);
+                }
+            }
+
+            for (Creature c : creatures) {
+                if (c.isAlive()) c.perceivePrank(prank);
+            }
+        }
     }
 
     public ChristmasElf unwrap() {
