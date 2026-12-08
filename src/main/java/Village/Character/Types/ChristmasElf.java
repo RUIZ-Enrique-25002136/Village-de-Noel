@@ -5,9 +5,7 @@ import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Capacities.Worker;
 import Village.Character.Creature;
-import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
-import Village.exceptions.NotAliveException;
 
 import java.util.List;
 
@@ -24,8 +22,8 @@ public class ChristmasElf extends Humanoid implements Worker, FantasticBeing {
 
     @Override
     public void makeSound() {
-        System.out.println("brouah");
-    }
+        System.out.println("brouah");}
+
 
     @Override
     public void work() {

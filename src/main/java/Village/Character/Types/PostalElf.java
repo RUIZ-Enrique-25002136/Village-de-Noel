@@ -1,11 +1,8 @@
 package Village.Character.Types;
 
 import Village.Character.Attributes.Gender;
-import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.Worker;
-import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
-import Village.exceptions.NotAliveException;
 
 public class PostalElf extends Humanoid implements Worker {
 
@@ -24,7 +21,7 @@ public class PostalElf extends Humanoid implements Worker {
 
     @Override
     public boolean isWorking() {
-        return working;
+        return !working;
     }
 
     @Override
@@ -32,7 +29,7 @@ public class PostalElf extends Humanoid implements Worker {
         if(!isResting()){
         working = true;
         System.out.println("Fiouuuuuuuuuuuuuuu");
-    setChristmasMagic(getChristmasMagic() +10);}
+        setChristmasMagic(getChristmasMagic() +10);}
     else System.out.println("Le personnage se repose, veuillez le faire arrêter de se reposer");
     }
 }
