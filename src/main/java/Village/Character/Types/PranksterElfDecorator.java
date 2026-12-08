@@ -78,8 +78,7 @@ public class PranksterElfDecorator extends ChristmasElf {
         setChristmasMagic(getChristmasMagic() + 50);
 
         for (Humanoid h : humanoids) {
-            if (h.isWorking() && h.isAlive()) {
-                h.perceivePrank(prank);            }
+            if(h.isAlive()) h.perceivePrank(prank);
         }
 
         for (Creature c : creatures) {

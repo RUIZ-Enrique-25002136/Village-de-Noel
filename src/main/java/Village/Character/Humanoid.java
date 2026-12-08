@@ -13,9 +13,8 @@ public abstract class Humanoid extends Character{
     }
     public void perceivePrank(PrankType prank){
 
-        if(!working && isAlive() && prank != null){
-            setChristmasMagic(getChristmasMagic() + prank.getMagicValue());
-        }
+        if(!working && prank != null){
+                    increaseMagic(prank.getMagicValue());        }
 
     }
 
@@ -24,7 +23,7 @@ public abstract class Humanoid extends Character{
     };
 
     public void setRest() {
-        if (isWorking())
+        if (!isWorking())
         rest();
         else System.out.println("Le personnage travaille");
 
