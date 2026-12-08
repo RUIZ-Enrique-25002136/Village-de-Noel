@@ -5,7 +5,6 @@ import Village.Building.CleanlinessLevel;
 import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
-import Village.Character.Exceptions.CharacterWorkingException;
 import Village.Character.Humanoid;
 import Village.exceptions.VillageException;
 
@@ -49,11 +48,7 @@ public class Cottage extends Building {
                 if (humanoid instanceof Worker worker && worker.isWorking()) {
                     worker.stopWorking();
                 } else {
-                    try {
-                        humanoid.setRest();
-                    } catch (CharacterWorkingException e) {
-                        continue;
-                    }
+                    humanoid.setRest();
                 }
                 humanoid.decreaseFatigue(REST_FATIGUE_RECOVERY);
                 anyRested = true;
