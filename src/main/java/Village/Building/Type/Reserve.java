@@ -20,10 +20,22 @@ public class Reserve extends Building {
     private final int maxFoodCapacity;
     private final EnumMap<Food, Integer> stock;
 
+    public Reserve(String name, double area) {
+        this(name, area, DEFAULT_MAX_FOOD_CAPACITY);
+    }
+
     public Reserve(String name, double area, int maxFoodCapacity) {
         super(name, area, 0, CleanlinessLevel.GOOD, false);
-        this.maxFoodCapacity = Math.max(0, maxFoodCapacity);
+        if (maxFoodCapacity < 0) {
+            throw new IllegalArgumentException("Max food capacity cannot be negative");
+        }
+        this.maxFoodCapacity = maxFoodCapacity;
         this.stock = new EnumMap<>(Food.class);
+    }
+
+    @Override
+    public void setOpen(boolean open) {
+        this.open = false;
     }
 
     @Override
@@ -60,7 +72,7 @@ public class Reserve extends Building {
 
     public void consumeFood(Food food, int quantity) throws VillageException {
         if (food == null) {
-            throw new InsufficientFoodException(null);
+            throw new UnauthorizedException("Food cannot be null");
         }
         if (quantity <= 0) {
             throw new UnauthorizedException("Food quantity to consume must be positive");

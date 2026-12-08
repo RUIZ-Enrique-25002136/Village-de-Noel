@@ -3,6 +3,8 @@ package Village.Building.Type;
 import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Character;
+import Village.Character.Types.PranksterElfDecorator;
+import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 import java.time.LocalTime;
@@ -16,8 +18,8 @@ public class ClockTower extends Building {
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static volatile ClockTower instance;
 
-    private LocalTime currentTime;
-    private int totalMagic;
+    private volatile LocalTime currentTime;
+    private volatile int totalMagic;
 
     private ClockTower() {
         super("Clock Tower", 80.0, 0, CleanlinessLevel.GOOD, false);
@@ -42,7 +44,23 @@ public class ClockTower extends Building {
     }
 
     @Override
+    public void setOpen(boolean open) {
+        this.open = false;
+    }
+
+    @Override
+    public boolean needsMaintenance() {
+        return false;
+    }
+
+    @Override
+    public void maintain() throws MaintenanceException {
+        throw new MaintenanceException(name + " does not require maintenance");
+    }
+
+    @Override
     public void performActivities() throws VillageException {
+
         updateTime();
     }
 
@@ -61,7 +79,8 @@ public class ClockTower extends Building {
     }
 
     public String giveTime() {
-        return currentTime.format(TIME_FORMATTER);
+        LocalTime time = currentTime;
+        return time.format(TIME_FORMATTER);
     }
 
     public int getTotalMagic() {
@@ -92,12 +111,21 @@ public class ClockTower extends Building {
         Set<Character> uniqueCharacters = Collections.newSetFromMap(new IdentityHashMap<>());
         int sum = 0;
         for (Character c : characters) {
-            if (c != null && c.isAlive() && uniqueCharacters.add(c)) {
-                sum += c.getChristmasMagic();
+            Character actual = unwrapDecorator(c);
+            if (actual != null && actual.isAlive() && uniqueCharacters.add(actual)) {
+                sum += actual.getChristmasMagic();
             }
         }
         this.totalMagic = sum;
         return this.totalMagic;
+    }
+
+    private Character unwrapDecorator(Character c) {
+        Character current = c;
+        while (current instanceof PranksterElfDecorator decorator) {
+            current = decorator.unwrap();
+        }
+        return current;
     }
 
     @Override

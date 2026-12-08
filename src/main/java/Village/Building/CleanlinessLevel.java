@@ -3,7 +3,7 @@ package Village.Building;
 public enum CleanlinessLevel {
     POOR(0,"Poor"),
     FAIR(1,"Fair"),
-    GOOD(2,"GOOD");
+    GOOD(2, "Good");
 
     private final String label;
     private final int score;
@@ -20,7 +20,7 @@ public enum CleanlinessLevel {
     public int getScore() {
         return score;
     }
-    public boolean needsMaintenace(){
+    public boolean needsMaintenance(){
         return this != GOOD;
     }
     public CleanlinessLevel deteriorate(){

@@ -3,6 +3,7 @@ package Village.Building.Type;
 import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Character;
+import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 public class SantaHouse extends Building {
@@ -26,6 +27,21 @@ public class SantaHouse extends Building {
     @Override
     public boolean canAdmit(Character c) {
         return false;
+    }
+
+    @Override
+    public void setOpen(boolean open) {
+        this.open = false;
+    }
+
+    @Override
+    public boolean needsMaintenance() {
+        return false;
+    }
+
+    @Override
+    public void maintain() throws MaintenanceException {
+        throw new MaintenanceException(name + " does not require maintenance");
     }
 
     @Override

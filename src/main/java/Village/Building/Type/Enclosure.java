@@ -4,7 +4,12 @@ import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Character;
 import Village.Character.Creature;
+import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Enclosure<T extends Creature> extends Building {
     private static final int REST_FATIGUE_RECOVERY = 20;
@@ -19,6 +24,18 @@ public class Enclosure<T extends Creature> extends Building {
         return creatureType;
     }
 
+    public List<T> getCreatures() {
+        List<T> creatures = new ArrayList<>();
+        for (Character c : occupants) {
+            if (c != null) {
+                @SuppressWarnings("unchecked")
+                T creature = (T) c;
+                creatures.add(creature);
+            }
+        }
+        return Collections.unmodifiableList(creatures);
+    }
+
     @Override
     public boolean canAdmit(Character c) {
         if (!(c instanceof Creature) || !c.isAlive()) {
@@ -27,21 +44,33 @@ public class Enclosure<T extends Creature> extends Building {
         if (creatureType != null && !creatureType.isInstance(c)) {
             return false;
         }
-        if (!occupants.isEmpty() && !occupants.get(0).getClass().equals(c.getClass())) {
-            return false;
+        for (Character occupant : occupants) {
+            if (occupant != null && occupant.isAlive()) {
+                return occupant.getClass().equals(c.getClass());
+            }
         }
         return true;
     }
 
     @Override
     public void performActivities() throws VillageException {
-        if (occupants.isEmpty()) {
+        if (!open || occupants.isEmpty()) {
             return;
         }
+        if (cleanliness == CleanlinessLevel.POOR) {
+            throw new MaintenanceException(name + " requires maintenance before further use");
+        }
+        boolean anyRested = false;
         for (Character c : occupants) {
+            if (!c.isAlive()) {
+                continue;
+            }
             c.rest();
             c.decreaseFatigue(REST_FATIGUE_RECOVERY);
+            anyRested = true;
         }
-        deteriorateCleanliness(1);
+        if (anyRested) {
+            deteriorateCleanliness(1);
+        }
     }
 }

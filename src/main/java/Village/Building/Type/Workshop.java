@@ -4,7 +4,6 @@ import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
-import Village.Character.Creature;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.ChristmasFairy;
 import Village.exceptions.MaintenanceException;
@@ -19,15 +18,12 @@ public class Workshop extends Building {
 
     @Override
     public boolean canAdmit(Character c) {
-        if (c == null || !c.isAlive() || c instanceof Creature) {
-            return false;
-        }
-        return c instanceof ChristmasElf || c instanceof ChristmasFairy;
+        return (c instanceof ChristmasElf || c instanceof ChristmasFairy) && c.isAlive();
     }
 
     @Override
     public void performActivities() throws VillageException {
-        if (occupants.isEmpty()) {
+        if (!open || occupants.isEmpty()) {
             return;
         }
         if (cleanliness == CleanlinessLevel.POOR) {
@@ -39,7 +35,7 @@ public class Workshop extends Building {
                 continue;
             }
             if (c.getFatigue() >= 100) {
-                if (c instanceof Worker worker && worker.isWorking()) {
+                if (c instanceof Worker worker) {
                     worker.stopWorking();
                 } else {
                     c.rest();

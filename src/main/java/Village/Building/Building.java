@@ -1,6 +1,7 @@
 package Village.Building;
 
 import Village.Character.Character;
+import Village.Character.Types.PranksterElfDecorator;
 import Village.exceptions.BuildingFullException;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.UnauthorizedException;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 
 public abstract class Building implements Iterable<Character> {
     protected String name;
@@ -23,8 +25,8 @@ public abstract class Building implements Iterable<Character> {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Building name cannot be null or blank");
         }
-        if (area < 0 || Double.isNaN(area)) {
-            throw new IllegalArgumentException("Building area cannot be negative");
+        if (area <= 0 || !Double.isFinite(area)) {
+            throw new IllegalArgumentException("Building area must be a finite non-negative number");
         }
         if (capacity < 0) {
             throw new IllegalArgumentException("Building capacity cannot be negative");
@@ -47,7 +49,7 @@ public abstract class Building implements Iterable<Character> {
         if (!character.isAlive()) {
             throw new UnauthorizedException(character.getName() + " is not alive");
         }
-        if (occupants.contains(character)) {
+        if (containsCharacter(character)) {
             throw new UnauthorizedException(character.getName() + " is already in " + name);
         }
         if (!canAdmit(character)) {
@@ -64,18 +66,47 @@ public abstract class Building implements Iterable<Character> {
         character.setOccupes(this);
     }
 
-    public boolean remove(Character c) {
-        boolean removed = occupants.remove(c);
-        if (removed && c != null && c.getOccupes() == this) {
-            c.setOccupes(null);
+    protected static Character unwrapCharacter(Character c) {
+        Character current = c;
+        while (current instanceof PranksterElfDecorator decorator) {
+            current = decorator.unwrap();
         }
-        return removed;
+        return current;
+    }
+
+    private boolean containsCharacter(Character character) {
+        Character target = unwrapCharacter(character);
+        for (Character occupant : occupants) {
+            if (unwrapCharacter(occupant) == target) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean remove(Character c) {
+        if (c == null) {
+            return false;
+        }
+        Character target = unwrapCharacter(c);
+        Iterator<Character> iterator = occupants.iterator();
+        while (iterator.hasNext()) {
+            Character occupant = iterator.next();
+            if (occupant == c || unwrapCharacter(occupant) == target) {
+                iterator.remove();
+                if (occupant.getOccupes() == this) {
+                    occupant.setOccupes(null);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     public abstract boolean canAdmit(Character c);
 
     public boolean needsMaintenance() {
-        return cleanliness.needsMaintenace();
+        return cleanliness.needsMaintenance();
     }
 
     protected void deteriorateCleanliness(int steps) {
@@ -84,7 +115,26 @@ public abstract class Building implements Iterable<Character> {
         }
     }
 
+    public List<Character> removeDeadOccupants() {
+        List<Character> removed = new ArrayList<>();
+        Iterator<Character> iterator = occupants.iterator();
+        while (iterator.hasNext()) {
+            Character c = iterator.next();
+            if (c == null || !c.isAlive()) {
+                iterator.remove();
+                if (c != null) {
+                    if (c.getOccupes() == this) {
+                        c.setOccupes(null);
+                    }
+                    removed.add(c);
+                }
+            }
+        }
+        return removed;
+    }
+
     public void maintain() throws MaintenanceException {
+        removeDeadOccupants();
         if (!occupants.isEmpty()) {
             throw new MaintenanceException(name + " must be empty for maintenance");
         }
@@ -95,7 +145,6 @@ public abstract class Building implements Iterable<Character> {
     }
 
     public abstract void performActivities() throws VillageException;
-
     @Override
     public Iterator<Character> iterator() {
         return Collections.unmodifiableList(occupants).iterator();
@@ -121,16 +170,27 @@ public abstract class Building implements Iterable<Character> {
         return open;
     }
 
+    public List<Character> evictOccupants() {
+        List<Character> evicted = new ArrayList<>(occupants);
+        for (Character c : evicted) {
+            remove(c);
+        }
+        return evicted;
+    }
+
     public void setOpen(boolean open) {
         this.open = open;
+        if (!open) {
+            evictOccupants();
+        }
     }
 
     public void open() {
-        this.open = true;
+        setOpen(true);
     }
 
     public void close() {
-        this.open = false;
+        setOpen(false);
     }
 
     public List<Character> getOccupants() {
@@ -143,6 +203,7 @@ public abstract class Building implements Iterable<Character> {
 
     public String displayDetails() {
         return String.format(
+                Locale.ROOT,
                 "%s (%s) [area=%.1f, capacity=%d/%d, cleanliness=%s, open=%s]",
                 name,
                 getClass().getSimpleName(),

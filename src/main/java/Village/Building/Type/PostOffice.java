@@ -4,7 +4,6 @@ import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
-import Village.Character.Creature;
 import Village.Character.Types.PostalElf;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
@@ -18,15 +17,12 @@ public class PostOffice extends Building {
 
     @Override
     public boolean canAdmit(Character c) {
-        if (c == null || !c.isAlive() || c instanceof Creature) {
-            return false;
-        }
-        return c instanceof PostalElf;
+        return c instanceof PostalElf && c.isAlive();
     }
 
     @Override
     public void performActivities() throws VillageException {
-        if (occupants.isEmpty()) {
+        if (!open || occupants.isEmpty()) {
             return;
         }
         if (cleanliness == CleanlinessLevel.POOR) {
@@ -38,7 +34,7 @@ public class PostOffice extends Building {
                 continue;
             }
             if (c.getFatigue() >= 100) {
-                if (c instanceof Worker worker && worker.isWorking()) {
+                if (c instanceof Worker worker) {
                     worker.stopWorking();
                 } else {
                     c.rest();

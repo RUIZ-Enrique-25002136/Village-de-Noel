@@ -15,7 +15,10 @@ public class Playground extends Building {
 
     public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, int dirtRate) {
         super(name, area, capacity, cleanliness, open);
-        this.dirtRate = Math.max(1, dirtRate);
+        if (dirtRate < 1) {
+            throw new IllegalArgumentException("Dirt rate must be at least 1");
+        }
+        this.dirtRate = dirtRate;
     }
 
     public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
@@ -36,7 +39,7 @@ public class Playground extends Building {
 
     @Override
     public void performActivities() throws VillageException {
-        if (occupants.isEmpty()) {
+        if (!open || occupants.isEmpty()) {
             return;
         }
         if (cleanliness == CleanlinessLevel.POOR) {
@@ -50,11 +53,9 @@ public class Playground extends Building {
             c.activate();
             if (c instanceof Entertainable entertainable) {
                 entertainable.haveFun();
-            }
-            if (c instanceof FantasticBeing fantasticBeing) {
+            } else if (c instanceof FantasticBeing fantasticBeing) {
                 fantasticBeing.actFantastically();
-            }
-            if (!(c instanceof Entertainable) && !(c instanceof FantasticBeing)) {
+            } else {
                 c.increaseMagic(5);
             }
             participated = true;

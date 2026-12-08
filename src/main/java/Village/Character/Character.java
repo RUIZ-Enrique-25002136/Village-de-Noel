@@ -3,7 +3,6 @@ import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Exceptions.CharacterRestingException;
-
 import javax.management.BadAttributeValueExpException;
 
 public abstract class Character {

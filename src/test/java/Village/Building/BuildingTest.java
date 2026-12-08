@@ -25,6 +25,10 @@ public class BuildingTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new Workshop("W", Double.NaN, 5, CleanlinessLevel.GOOD, true));
         assertThrows(IllegalArgumentException.class,
+                () -> new Workshop("W", Double.POSITIVE_INFINITY, 5, CleanlinessLevel.GOOD, true));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Workshop("W", Double.NEGATIVE_INFINITY, 5, CleanlinessLevel.GOOD, true));
+        assertThrows(IllegalArgumentException.class,
                 () -> new Workshop("W", 50.0, -1, CleanlinessLevel.GOOD, true));
     }
 
@@ -226,5 +230,193 @@ public class BuildingTest {
         assertSame(ct, ClockTower.getInstance());
         assertFalse(ct.canAdmit(rudolph));
         assertEquals(110, ct.computeTotalMagic(List.of(school, enclosure)));
+    }
+
+    @Test
+    void cleanlinessLabelNeedsMaintenanceAndDeadOccupantCleanup() throws VillageException {
+        assertEquals("Good", CleanlinessLevel.GOOD.getLabel());
+        assertFalse(CleanlinessLevel.GOOD.needsMaintenance());
+        assertTrue(CleanlinessLevel.FAIR.needsMaintenance());
+        assertTrue(CleanlinessLevel.POOR.needsMaintenance());
+
+        Workshop workshop = new Workshop("Cleanup Workshop", 100.0, 3, CleanlinessLevel.POOR, true);
+        ChristmasElf aliveElf = new ChristmasElf("Alive", Gender.MALE, 100, 10, 10, 20);
+        ChristmasElf deadElf = new ChristmasElf("Dead", Gender.FEMALE, 100, 10, 10, 20);
+
+        workshop.admit(aliveElf);
+        workshop.admit(deadElf);
+        deadElf.setAlive(false);
+
+        List<Village.Character.Character> removed = workshop.removeDeadOccupants();
+        assertEquals(List.of(deadElf), removed);
+        assertNull(deadElf.getOccupes());
+        assertEquals(1, workshop.getOccupantsCount());
+        assertEquals(workshop, aliveElf.getOccupes());
+
+        // Living occupant still prevents maintenance
+        assertThrows(MaintenanceException.class, workshop::maintain);
+
+        // Removing the living occupant and leaving a dead occupant allows maintain() to clean up and succeed
+        workshop.remove(aliveElf);
+        ChristmasElf anotherDead = new ChristmasElf("Dead2", Gender.MALE, 100, 10, 10, 20);
+        workshop.admit(anotherDead);
+        anotherDead.setAlive(false);
+
+        workshop.maintain();
+        assertEquals(CleanlinessLevel.GOOD, workshop.getCleanliness());
+        assertEquals(0, workshop.getOccupantsCount());
+        assertNull(anotherDead.getOccupes());
+    }
+
+    @Test
+    void closingBuildingEvictsOccupantsAndSkipsActivities() throws VillageException {
+        Shop shop = new Shop("Closed Shop", 80.0, 2, CleanlinessLevel.GOOD, true);
+        ChildVisitor child = new ChildVisitor("Alice", Gender.FEMALE, 8, 10, 10, 20);
+        shop.admit(child);
+        assertEquals(1, shop.getOccupantsCount());
+
+        shop.close();
+        assertFalse(shop.isOpen());
+        assertEquals(0, shop.getOccupantsCount());
+        assertNull(child.getOccupes());
+        shop.performActivities();
+        assertEquals(20, child.getChristmasMagic());
+        assertEquals(CleanlinessLevel.GOOD, shop.getCleanliness());
+
+        Workshop workshop = new Workshop("Closed Workshop", 100.0, 2, CleanlinessLevel.POOR, true);
+        ChristmasElf elf = new ChristmasElf("Buddy", Gender.MALE, 100, 10, 10, 20);
+        workshop.admit(elf);
+        workshop.setOpen(false);
+        assertFalse(workshop.isOpen());
+        assertEquals(0, workshop.getOccupantsCount());
+        assertNull(elf.getOccupes());
+        assertDoesNotThrow(workshop::performActivities);
+
+        Playground playground = new Playground("Closed PG", 100.0, 2, CleanlinessLevel.POOR, false);
+        assertDoesNotThrow(playground::performActivities);
+
+        Confectionery confectionery = new Confectionery("Closed Sweet", 60.0, 2, CleanlinessLevel.GOOD, false, Food.COOKIE);
+        assertDoesNotThrow(confectionery::performActivities);
+        assertThrows(UnauthorizedException.class, () -> confectionery.serve(elf, Food.COOKIE));
+    }
+
+    @Test
+    void nonEnterableBuildingsStayClosedAndRejectMaintenance() {
+        ClockTower ct = ClockTower.getInstance();
+        ct.open();
+        ct.setOpen(true);
+        assertFalse(ct.isOpen());
+        assertFalse(ct.needsMaintenance());
+        assertThrows(MaintenanceException.class, ct::maintain);
+
+        SantaHouse sh = SantaHouse.getInstance();
+        sh.open();
+        sh.setOpen(true);
+        assertFalse(sh.isOpen());
+        assertFalse(sh.needsMaintenance());
+        assertThrows(MaintenanceException.class, sh::maintain);
+
+        Reserve reserve = new Reserve("Default Reserve", 40.0);
+        assertEquals(Reserve.DEFAULT_MAX_FOOD_CAPACITY, reserve.getMaxFoodCapacity());
+        reserve.open();
+        reserve.setOpen(true);
+        assertFalse(reserve.isOpen());
+        assertFalse(reserve.needsMaintenance());
+        assertThrows(MaintenanceException.class, reserve::maintain);
+        assertThrows(IllegalArgumentException.class, () -> new Reserve("Bad", 10.0, -1));
+        assertThrows(UnauthorizedException.class, () -> reserve.consumeFood(null, 1));
+    }
+
+    @Test
+    void clockTowerDeduplicatesDecoratedElves() {
+        ClockTower ct = ClockTower.getInstance();
+        ChristmasElf elf = new ChristmasElf("Decorated", Gender.MALE, 100, 10, 10, 45);
+        PranksterElfDecorator decorator = new PranksterElfDecorator(elf);
+        assertEquals(45, ct.computeTotalMagicFromCharacters(List.of(elf, decorator)));
+    }
+
+    @Test
+    void playgroundValidationAndSubclassesRespectPoorAndDeadOccupants() throws VillageException {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Playground("Bad PG", 50.0, 2, CleanlinessLevel.GOOD, true, 0));
+
+        Reserve reserve = new Reserve("Linked Reserve", 50.0, 10);
+        reserve.addFood(Food.COOKIE, 2);
+        Confectionery confectionery = new Confectionery("Linked Sweet", 60.0, 2, CleanlinessLevel.GOOD, true, Food.COOKIE, reserve);
+        assertThrows(IllegalArgumentException.class, () -> confectionery.setDefaultFood(null));
+        ChristmasElf elf = new ChristmasElf("SweetElf", Gender.MALE, 100, 30, 10, 20);
+        confectionery.admit(elf);
+        confectionery.performActivities();
+        assertEquals(1, reserve.getFoodQuantity(Food.COOKIE));
+        assertEquals(20, elf.getHunger());
+        confectionery.performActivities();
+        assertEquals(CleanlinessLevel.POOR, confectionery.getCleanliness());
+        assertThrows(MaintenanceException.class, confectionery::performActivities);
+
+        Cottage cottage = new Cottage("Flex Cottage", 90.0, 2, CleanlinessLevel.GOOD, true, null);
+        ChristmasElf deadFemale = new ChristmasElf("DeadF", Gender.FEMALE, 100, 10, 10, 20);
+        cottage.admit(deadFemale);
+        deadFemale.setAlive(false);
+        assertNull(cottage.getAllowedGender());
+        ChristmasElf idleMale = new ChristmasElf("IdleM", Gender.MALE, 100, 10, 40, 20);
+        cottage.admit(idleMale);
+        cottage.performActivities();
+        assertTrue(idleMale.isResting());
+        assertEquals(20, idleMale.getFatigue());
+        cottage.performActivities();
+        assertThrows(MaintenanceException.class, cottage::performActivities);
+
+        Enclosure<Reindeer> enclosure = new Enclosure<>("Pen", 100.0, 2, CleanlinessLevel.GOOD, true, Reindeer.class);
+        Reindeer deadReindeer = new Reindeer("Old", Gender.MALE, 10, 10, 30, 20);
+        enclosure.admit(deadReindeer);
+        deadReindeer.setAlive(false);
+        enclosure.performActivities();
+        assertEquals(CleanlinessLevel.GOOD, enclosure.getCleanliness());
+        assertEquals(30, deadReindeer.getFatigue());
+        Reindeer liveReindeer = new Reindeer("Comet", Gender.MALE, 5, 10, 30, 20);
+        enclosure.admit(liveReindeer);
+        assertEquals(2, enclosure.getCreatures().size());
+        enclosure.performActivities();
+        enclosure.performActivities();
+        assertThrows(MaintenanceException.class, enclosure::performActivities);
+
+        School school = new School("School", 80.0, 3, CleanlinessLevel.GOOD, true);
+        ChristmasElf workingElf = new ChristmasElf("Working", Gender.MALE, 100, 10, 10, 20);
+        workingElf.work(); // 30 magic
+        ChristmasElf deadSchoolElf = new ChristmasElf("DeadSchool", Gender.FEMALE, 100, 10, 10, 20);
+        school.admit(workingElf);
+        school.admit(deadSchoolElf);
+        deadSchoolElf.setAlive(false);
+        school.performActivities();
+        assertEquals(30, workingElf.getChristmasMagic());
+        assertEquals(20, deadSchoolElf.getChristmasMagic());
+        assertEquals(CleanlinessLevel.GOOD, school.getCleanliness());
+
+        Shop shop = new Shop("Poor Shop", 80.0, 2, CleanlinessLevel.POOR, true);
+        ChildVisitor child = new ChildVisitor("Tom", Gender.MALE, 7, 10, 10, 20);
+        shop.admit(child);
+        assertThrows(MaintenanceException.class, shop::performActivities);
+    }
+
+    @Test
+    void admitPreventsDecoratorDuplicatesAndDisplayDetailsUsesRootLocale() throws VillageException {
+        Workshop workshop = new Workshop("Deco Workshop", 100.5, 2, CleanlinessLevel.GOOD, true);
+        Shop shop = new Shop("Deco Shop", 80.0, 2, CleanlinessLevel.GOOD, true);
+        ChristmasElf baseElf = new ChristmasElf("Buddy", Gender.MALE, 100, 10, 10, 30);
+        PranksterElfDecorator decorator = new PranksterElfDecorator(baseElf);
+
+        assertTrue(workshop.displayDetails().contains("area=100.5"));
+
+        workshop.admit(baseElf);
+        assertThrows(UnauthorizedException.class, () -> workshop.admit(decorator));
+
+        shop.admit(decorator);
+        assertEquals(0, workshop.getOccupantsCount());
+        assertEquals(1, shop.getOccupantsCount());
+        assertThrows(UnauthorizedException.class, () -> shop.admit(baseElf));
+
+        assertTrue(shop.remove(baseElf));
+        assertEquals(0, shop.getOccupantsCount());
+        assertNull(baseElf.getOccupes());
     }
 }
