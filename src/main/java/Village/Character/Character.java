@@ -12,7 +12,7 @@ public abstract class Character {
     private Building occupes;
     private int age,hunger,fatigue,christmasMagic;
     private boolean alive = true;
-    private boolean resting = true;
+    private boolean resting = false;
     public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
         if(age > -1 && hunger > -1 && hunger < 101 && fatigue > -1 && fatigue < 101 && christmasMagic < 101 && christmasMagic > -1){
         this.name = name;

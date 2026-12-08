@@ -27,9 +27,12 @@ public class ChristmasElf extends Humanoid implements Worker, FantasticBeing {
 
     @Override
     public void work() {
+        if(!isResting()){
         this.working = true;
         System.out.println("distribue les cadeaux...");
-        setChristmasMagic(getChristmasMagic() +10);
+        setChristmasMagic(getChristmasMagic() +10);}
+        else System.out.println("Le personnage se repose, veuillez le faire arrêter de se reposer");
+
     }
 
     @Override

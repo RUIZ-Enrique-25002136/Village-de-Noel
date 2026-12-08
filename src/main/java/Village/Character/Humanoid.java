@@ -21,15 +21,12 @@ public abstract class Humanoid extends Character{
 
     public boolean isWorking() {
         return working;
-    }
-    public void checkNotWorking() throws CharacterWorkingException {
-        if(working) throw new CharacterWorkingException("Le personnage travaille, impossible.");
+    };
 
-    }
-
-    public void setRest() throws CharacterWorkingException {
-        checkNotWorking();
+    public void setRest() {
+        if (!isWorking())
         rest();
+        else System.out.println("Le personnage travaille");
 
     }
 
