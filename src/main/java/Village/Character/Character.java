@@ -26,30 +26,28 @@ public abstract class Character {
     }
     public abstract void makeSound();
     public void eatFood(Food food){
-        if(food!= null){
+        if(food!= null && isAlive()){
         if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
         else this.hunger -= food.getFoodValue();}
         else throw new NullPointerException("La nourriture n'existe pas");
     }
     public void rest(){
+
         this.resting= true;
     }
     public void activate(){
+
         this.resting = false;
     }
-    public void moveToBuiliding(Building building) throws CharacterRestingException {
-        checkNotResting();
+    public void moveToBuiliding(Building building)  {
         this.occupes = building;
     }
-    public void increaseMagics(int delta) {
-        if(delta < 0) throw new IllegalArgumentException("Valeur nulle ou négative");
-        if(this.christmasMagic + delta> 100) this.christmasMagic = 100;
-        else this.christmasMagic += delta;
+    public void increaseMagic(int delta) {
+        christmasMagic = Math.clamp(christmasMagic + delta,0,100);
+
     }
     public void decreaseMagic(int delta){
-        if(delta < 0) throw new IllegalArgumentException("Valeur nulle ou négative");
-        if(this.christmasMagic - delta< 0) this.christmasMagic = 0;
-        else this.christmasMagic -= delta;
+        christmasMagic = Math.clamp(christmasMagic - delta,0,100);
     }
     public boolean compareTo(Character other){
         if(other ==null){
@@ -88,9 +86,7 @@ public abstract class Character {
     }
 
     public void setChristmasMagic(int christmasMagic) {
-        if(christmasMagic < 101 && christmasMagic > -1)this.christmasMagic = christmasMagic;
-        else if (christmasMagic < 0) this.christmasMagic = 0;
-        else christmasMagic = 100;
+        this.christmasMagic = Math.clamp(christmasMagic,0,100);
     }
     public boolean isResting(){
         return resting;
@@ -115,7 +111,4 @@ public abstract class Character {
         return fatigue;
     }
 
-    public void checkNotResting() throws CharacterRestingException{
-        if(resting) throw new CharacterRestingException("L'action n'est pas réalisable le Character se repose");
-    }
 }

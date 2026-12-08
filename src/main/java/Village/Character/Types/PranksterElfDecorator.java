@@ -1,7 +1,6 @@
 package Village.Character.Types;
 
 import Village.Building.Building;
-import Village.Character.Attributes.Food;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
 import Village.Character.Exceptions.CharacterRestingException;
@@ -23,7 +22,7 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public void moveToBuiliding(Building b) throws CharacterRestingException {
+    public void moveToBuiliding(Building b)  {
         wrappedElf.moveToBuiliding(b);
     }
 
@@ -74,12 +73,12 @@ public class PranksterElfDecorator extends ChristmasElf {
 
     @Override
     public void performPrank(PrankType prank, List<Humanoid> humanoids, List<Creature> creatures) {
-        if(prank != null){
+        if(prank != null && humanoids != null && creatures !=null){
         System.out.println(getName() + " fait une farce : " + prank);
         setChristmasMagic(getChristmasMagic() + 50);
 
         for (Humanoid h : humanoids) {
-            if (!h.isWorking() && h.isAlive()) {
+            if (h.isWorking() && h.isAlive()) {
                 h.perceivePrank(prank);            }
         }
 

@@ -9,9 +9,8 @@ public class ChildVisitor extends Character implements Entertainable {
         super(name,gender,age,hunger,fatigue,christmasMagic);
     }
     public void haveFun(){
-        setChristmasMagic(getChristmasMagic() +10);
+      setChristmasMagic(getChristmasMagic() +10);
     }
-    public void makeSound(){
-        System.out.println("NANANANANERE");
+    public void makeSound(){System.out.println("NANANANANERE");
     }
 }

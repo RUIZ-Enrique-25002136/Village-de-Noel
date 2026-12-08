@@ -13,7 +13,7 @@ public abstract class Creature extends Character {
         setChristmasMagic(getChristmasMagic() - prank.getMagicValue());
     }
     public boolean devour(Humanoid target){
-        if(target != null && target.isAlive() && this.isAlive()){
+        if(target != null && target.isAlive() && !this.isResting()){
         Random random = new Random();
         int p = random.nextInt(100) + 1;
         if (target.isResting()) {
