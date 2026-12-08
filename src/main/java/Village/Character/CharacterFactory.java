@@ -13,11 +13,7 @@ public class CharacterFactory {
             case "ELF" -> k = new ChristmasElf(name,gender,age,0,0,0);
             case "POSTALELF" -> k = new PostalElf(name,gender,age,0,0,0);
             case "FAIRY" -> k = new ChristmasFairy(name,gender,age,0,0,0);
-            case "SNOWMAN" ->  new LivingSnowman(name,gender,age,0,0,0);
-            case "WEREWOLF" -> new Lycanthrope(name,gender,age,0,0,0,ageCategory,strength,impetuosityFactor);
-            case "NORTHERNSPIRIT" -> new NorthernSpirit(name,gender,age,0,0,0);
             case "CHILD" -> k = new ChildVisitor(name,gender,age,0,0,0);
-            case "REINDEER" -> new Reindeer(name,gender,age,0,0,0);
             case "PRANKSTERELF" -> k =  new  PranksterElfDecorator(new ChristmasElf(name,gender,age,0,0,0));
             default -> throw new IllegalArgumentException("Type de personnage inconnu.");
         }
