@@ -27,12 +27,12 @@ public class ChristmasFairy extends Humanoid implements Worker, FantasticBeing {
     }
 
     @Override
-    public void work() throws CharacterRestingException {
-        if(isAlive()){
-            checkNotResting();
-            this.working = true;
+    public void work() {
+            if(!isResting()){
+            working = true;
             System.out.println("exhause les souhaits des enfants...");
-            setChristmasMagic(getChristmasMagic() +10);
+            setChristmasMagic(getChristmasMagic() + 10);}
+            else System.out.println("Le personnage se repose, veuillez le faire arrêter de se reposer");
         }
         else throw new NotAliveException("Le personnage est mort");
     }

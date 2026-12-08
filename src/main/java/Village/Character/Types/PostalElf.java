@@ -28,13 +28,11 @@ public class PostalElf extends Humanoid implements Worker {
     }
 
     @Override
-    public void work() throws CharacterRestingException {
-        if(isAlive()){
-            checkNotResting();
-            this.working = true;
-            System.out.println("FIOUUUUUUUUUUUUUUUUUU");
-            setChristmasMagic(getChristmasMagic() +10);
-        }
-        else throw new NotAliveException("Le personnage est mort");
+    public void work() {
+        if(!isResting()){
+        working = true;
+        System.out.println("Fiouuuuuuuuuuuuuuu");
+    setChristmasMagic(getChristmasMagic() +10);}
+    else System.out.println("Le personnage se repose, veuillez le faire arrêter de se reposer");
     }
 }
