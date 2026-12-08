@@ -52,12 +52,6 @@ public class Colony {
         }
     }
 
-    public void moveSolitaryLycanthrope(Lycanthrope lycanthrope, String newTerritory) {
-        if (lycanthrope != null && lycanthrope.isSolitary() && lycanthrope.isAlive()) {
-            lycanthrope.setTerritory(newTerritory);
-        }
-    }
-
     public List<Lycanthrope> getAllLycanthropes() {
         pruneSolitaryLycanthropes();
         List<Lycanthrope> all = new ArrayList<>();

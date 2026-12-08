@@ -22,7 +22,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private DominationRank rank;
     private double impetuosityFactor;
     private Pack pack;
-    private String territory;
     private boolean failedAlphaChallenge;
 
     public Lycanthrope(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic,
@@ -90,14 +89,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
 
     public boolean isSolitary() {
         return pack == null;
-    }
-
-    public String getTerritory() {
-        return territory;
-    }
-
-    public void setTerritory(String territory) {
-        this.territory = territory;
     }
 
     public boolean hasFailedAlphaChallenge() {
