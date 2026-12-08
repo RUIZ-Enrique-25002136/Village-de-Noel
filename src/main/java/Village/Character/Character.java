@@ -13,7 +13,7 @@ public abstract class Character {
     private boolean alive = true;
     private boolean resting = false;
     public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
-        if(age > -1 && hunger > -1 && hunger < 101 && fatigue > -1 && fatigue < 101 && christmasMagic < 101 && christmasMagic > -1){
+        if(age > -1 && hunger > -1 && hunger < 101 && fatigue > -1 && fatigue < 101 && christmasMagic < 101 && christmasMagic > -1 && name != null && gender != null){
         this.name = name;
         this.gender = gender;
         this.age = age;
@@ -40,7 +40,12 @@ public abstract class Character {
         this.resting = false;
     }
     public void moveToBuiliding(Building building)  {
+        if(building.canAdmit(this)){
+        this.occupes.remove(this);
         this.occupes = building;
+        building.admit(this);
+        }
+
     }
     public void increaseMagic(int delta) {
         christmasMagic = Math.clamp(christmasMagic + delta,0,100);
@@ -48,6 +53,7 @@ public abstract class Character {
     }
     public void decreaseMagic(int delta){
         christmasMagic = Math.clamp(christmasMagic - delta,0,100);
+
     }
     public boolean compareTo(Character other){
         if(other ==null){

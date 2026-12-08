@@ -14,8 +14,9 @@ public enum SantaClausSingleton {
        b.maintain();
    }
    public void transferCharacter(Character c, Building src, Building dest) throws VillageException {
-       src.remove(c);
-       if(dest.canAdmit(c)) dest.admit(c);
+       if(c != null && dest.canAdmit(c)){
+           src.remove(c);
+           dest.admit(c);}
    }
    public void feedOccupants(){}
 
