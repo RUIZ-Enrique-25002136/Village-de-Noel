@@ -21,7 +21,7 @@ public class PostalElf extends Humanoid implements Worker {
 
     @Override
     public boolean isWorking() {
-        return working;
+        return !working;
     }
 
     @Override

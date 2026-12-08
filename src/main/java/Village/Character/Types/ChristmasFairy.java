@@ -21,7 +21,7 @@ public class ChristmasFairy extends Humanoid implements Worker, FantasticBeing {
 
     @Override
     public boolean isWorking() {
-        return working;
+        return !working;
     }
 
     @Override
