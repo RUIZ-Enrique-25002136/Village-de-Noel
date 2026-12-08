@@ -2,11 +2,13 @@ package Village.Building;
 
 import Village.Character.Character;
 import Village.Building.CleanlinessLevel;
+import Village.Character.Humanoid;
 import Village.exceptions.BuildingFullException;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.UnauthorizedException;
 import Village.exceptions.VillageException;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -59,6 +61,15 @@ public abstract class Building implements Iterable<Character> {
 
     public abstract void performActivities() throws VillageException;
 
+    public ArrayList<Humanoid> getHumanoid(){
+        ArrayList<Humanoid> humanoids = new ArrayList<>();
+            for (Character c: occupants ){
+                if(c instanceof Humanoid){
+                    humanoids.add((Humanoid) c);
+                }
+            }
+        return humanoids;
+    }
     @Override
     public Iterator<Character> iterator() {
         return Collections.unmodifiableList(occupants).iterator();
