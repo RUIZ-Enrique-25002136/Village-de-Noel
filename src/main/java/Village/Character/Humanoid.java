@@ -13,9 +13,8 @@ public abstract class Humanoid extends Character{
     }
     public void perceivePrank(PrankType prank){
 
-        if(!working && isAlive() && prank != null){
-            setChristmasMagic(getChristmasMagic() + prank.getMagicValue());
-        }
+        if(!working && prank != null){
+                    increaseMagic(prank.getMagicValue());        }
 
     }
 

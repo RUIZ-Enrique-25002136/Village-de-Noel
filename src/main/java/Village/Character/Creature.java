@@ -9,8 +9,7 @@ public abstract class Creature extends Character {
     public Creature(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic) {
         super(name,gender,age,hunger,fatigue,christmasMagic);
     }
-    public void perceivePrank(PrankType prank){
-        setChristmasMagic(getChristmasMagic() - prank.getMagicValue());
+    public void perceivePrank(PrankType prank){decreaseMagic(prank.getMagicValue());
     }
     public boolean devour(Humanoid target){
         if(target != null && target.isAlive() && !this.isResting()){
