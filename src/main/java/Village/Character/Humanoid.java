@@ -23,7 +23,7 @@ public abstract class Humanoid extends Character{
     };
 
     public void setRest() {
-        if (isWorking())
+        if (!isWorking())
         rest();
         else System.out.println("Le personnage travaille");
 
