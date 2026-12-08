@@ -25,11 +25,9 @@ public abstract class Character {
     }
     public abstract void makeSound();
     public void eatFood(Food food){
-        if (food != null) {
-            this.hunger = Math.clamp(this.hunger - food.getFoodValue(), 0, 100);
-        } else {
-            System.out.println("La nourriture n'existe pas");
-        }
+        if(food!= null){
+        hunger = Math.clamp(hunger - food.getFoodValue(),0,100);}
+        else System.out.println("La nourriture n'existe pas");
     }
     public void rest(){
 
