@@ -28,6 +28,7 @@ public class Colony {
     }
 
     public List<Lycanthrope> getSolitaryLycanthropes() {
+        pruneSolitaryLycanthropes();
         return Collections.unmodifiableList(solitaryLycanthropes);
     }
 
@@ -35,7 +36,12 @@ public class Colony {
         return stepCount;
     }
 
+    private void pruneSolitaryLycanthropes() {
+        solitaryLycanthropes.removeIf(l -> l == null || !l.isAlive() || !l.isSolitary());
+    }
+
     public void addSolitaryLycanthrope(Lycanthrope lycanthrope) {
+        pruneSolitaryLycanthropes();
         if (lycanthrope != null && lycanthrope.isAlive()) {
             if (lycanthrope.getPack() != null) {
                 lycanthrope.leavePack();
@@ -46,21 +52,18 @@ public class Colony {
         }
     }
 
-    public void moveSolitaryLycanthrope(Lycanthrope lycanthrope, String newTerritory) {
-        if (lycanthrope != null && lycanthrope.isSolitary() && lycanthrope.isAlive()) {
-            lycanthrope.setTerritory(newTerritory);
-        }
-    }
-
     public List<Lycanthrope> getAllLycanthropes() {
+        pruneSolitaryLycanthropes();
         List<Lycanthrope> all = new ArrayList<>();
-        for (Lycanthrope member : pack.getMembers()) {
-            if (member.isAlive()) {
-                all.add(member);
+        if (pack != null) {
+            for (Lycanthrope member : pack.getMembers()) {
+                if (member.isAlive() && !all.contains(member)) {
+                    all.add(member);
+                }
             }
         }
         for (Lycanthrope solitary : solitaryLycanthropes) {
-            if (solitary.isAlive()) {
+            if (solitary.isAlive() && solitary.isSolitary() && !all.contains(solitary)) {
                 all.add(solitary);
             }
         }
@@ -91,9 +94,10 @@ public class Colony {
 
     public void simulateStep() {
         stepCount++;
+        pruneSolitaryLycanthropes();
         System.out.println("\n>>> Simulation - step " + stepCount + " <<<");
         //checkAndCreateNewPacks();
-        if (isMatingSeason()) {
+        if (isMatingSeason() && pack != null) {
             System.out.println("mating season has arrived !");
             pack.reproduce();
         }
@@ -134,7 +138,7 @@ public class Colony {
                 }
             }
         }
-        solitaryLycanthropes.removeIf(l -> !l.isAlive());
+        pruneSolitaryLycanthropes();
     }
 
 }

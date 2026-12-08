@@ -22,7 +22,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private DominationRank rank;
     private double impetuosityFactor;
     private Pack pack;
-    private String territory;
     private boolean failedAlphaChallenge;
 
     public Lycanthrope(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic,
@@ -43,7 +42,12 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     public void setAgeCategory(AgeCategory ageCategory) {
-        this.ageCategory = ageCategory;
+        if (ageCategory != null) {
+            this.ageCategory = ageCategory;
+            if (this.pack != null) {
+                this.pack.ensureAlphaCouple();
+            }
+        }
     }
 
     public int getStrength() {
@@ -90,14 +94,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return pack == null;
     }
 
-    public String getTerritory() {
-        return territory;
-    }
-
-    public void setTerritory(String territory) {
-        this.territory = territory;
-    }
-
     public boolean hasFailedAlphaChallenge() {
         return failedAlphaChallenge;
     }
@@ -136,13 +132,27 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     private Howl howl(HowlType type) {
-        Howl howl = new Howl(this, type, false);
-        howl.displayCharacteristics();
-        return howl;
+        if (type != null) {
+            Howl howl = new Howl(this, type, false);
+            howl.displayCharacteristics();
+            return howl;
+        } else {
+            Howl howl = new Howl(this, HowlType.PACK_BELONGING, false);
+            howl.displayCharacteristics();
+            return howl;
+        }
     }
 
     public Howl howl(HowlType type, Collection<Lycanthrope> listeners) {
-        Howl howl = howl(type);
+        if (!isAlive() || isResting()) {
+            return null;
+        }
+        Howl howl;
+        if (type != null) {
+            howl = howl(type);
+        } else {
+            howl = howl(HowlType.PACK_BELONGING);
+        }
         if (listeners != null) {
             for (Lycanthrope listener : listeners) {
                 if (listener != null && listener != this) {
@@ -177,7 +187,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     public boolean attemptDomination(Lycanthrope target) {
-        if (!isAlive() || target == null || !target.isAlive() || target == this) {
+        if (!isAlive() || isResting() || target == null || !target.isAlive() || target == this) {
             return false;
         }
         if (this.pack == null || this.pack != target.getPack()) {
@@ -187,7 +197,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
             return false;
         }
         if (this.pack.isAlphaMale(target)
-                && (getGender() != Gender.MALE || this.ageCategory != AgeCategory.ADULT)) {
+                && (getGender() != Gender.MALE || this.ageCategory != AgeCategory.ADULT || this.failedAlphaChallenge)) {
             return false;
         }
         if (!considersInferiorOrEqual(target)) {
@@ -215,7 +225,9 @@ public class Lycanthrope extends Creature implements FantasticBeing {
             return true;
         }
 
-        target.howl(HowlType.AGGRESSION);
+        if (target.canHear()) {
+            target.howl(HowlType.AGGRESSION);
+        }
         this.dominationFactor -= 1;
         if (this.pack.isAlphaMale(target)) {
             this.failedAlphaChallenge = true;
@@ -234,28 +246,48 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    @Override
+    public void setAlive(boolean alive) {
+        super.setAlive(alive);
+        if (!alive && this.pack != null && this.pack.isAlpha(this)) {
+            this.pack.ensureAlphaCouple();
+        }
+    }
+
     public void ageUp() {
         if (!isAlive()) {
             return;
         }
         AgeCategory previousCategory = this.ageCategory;
         setAge(getAge() + 1);
-        this.ageCategory = AgeCategory.fromAge(getAge());
-        if (previousCategory == AgeCategory.YOUNG && this.ageCategory == AgeCategory.ADULT) {
-            this.strength = Math.max(this.strength + 8, 15 + RANDOM.nextInt(10));
-        } else if (previousCategory == AgeCategory.ADULT && this.ageCategory == AgeCategory.OLD) {
-            this.strength = Math.max(5, this.strength - 3);
+        AgeCategory computedCategory = AgeCategory.fromAge(getAge());
+        if (computedCategory.ordinal() > this.ageCategory.ordinal()) {
+            if (previousCategory == AgeCategory.YOUNG && computedCategory == AgeCategory.OLD) {
+                this.strength = Math.max(this.strength + 8, 15 + RANDOM.nextInt(10));
+                this.strength = Math.max(5, this.strength - 3);
+            } else if (previousCategory == AgeCategory.YOUNG && computedCategory == AgeCategory.ADULT) {
+                this.strength = Math.max(this.strength + 8, 15 + RANDOM.nextInt(10));
+            } else if (previousCategory == AgeCategory.ADULT && computedCategory == AgeCategory.OLD) {
+                this.strength = Math.max(5, this.strength - 3);
+            }
+            this.ageCategory = computedCategory;
+            if (this.pack != null) {
+                this.pack.ensureAlphaCouple();
+            }
         }
     }
 
     public boolean transformToHuman() {
-        if (!isAlive()) {
+        if (!isAlive() || isResting()) {
             return false;
         }
         actFantastically();
         double leaveProbability = Math.clamp(getLevel() / 200.0, 0.05, 0.60);
         if (RANDOM.nextDouble() < leaveProbability) {
-            System.out.println(getName() + " transformed into a human and leaved his pack");
+            String message = isSolitary()
+                    ? getName() + " transformed into a human and left forever"
+                    : getName() + " transformed into a human and left his pack";
+            System.out.println(message);
             leavePack();
             setAlive(false);
             return true;
