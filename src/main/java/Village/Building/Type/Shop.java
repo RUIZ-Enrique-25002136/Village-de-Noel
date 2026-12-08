@@ -1,0 +1,58 @@
+package Village.Building.Type;
+
+import Village.Building.Building;
+import Village.Building.CleanlinessLevel;
+import Village.Character.Capacities.Entertainable;
+import Village.Character.Character;
+import Village.Character.Creature;
+import Village.Character.Humanoid;
+import Village.exceptions.MaintenanceException;
+import Village.exceptions.VillageException;
+
+/**
+ * Toy shop serving as an entertainment venue.
+ * Closed by default and forbidden to creatures.
+ */
+public class Shop extends Building {
+    public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness) {
+        super(name, area, capacity, cleanliness, false);
+    }
+
+    public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
+        super(name, area, capacity, cleanliness, open);
+    }
+
+    @Override
+    public boolean canAdmit(Character c) {
+        if (c == null || !c.isAlive() || c instanceof Creature) {
+            return false;
+        }
+        return c instanceof Entertainable || c instanceof Humanoid;
+    }
+
+    @Override
+    public void performActivities() throws VillageException {
+        if (!open || occupants.isEmpty()) {
+            return;
+        }
+        if (cleanliness == CleanlinessLevel.POOR) {
+            throw new MaintenanceException(name + " requires maintenance before further use");
+        }
+        boolean participated = false;
+        for (Character c : occupants) {
+            if (!c.isAlive() || (c instanceof Humanoid h && h.isWorking())) {
+                continue;
+            }
+            c.activate();
+            if (c instanceof Entertainable entertainable) {
+                entertainable.haveFun();
+            } else {
+                c.increaseMagic(5);
+            }
+            participated = true;
+        }
+        if (participated) {
+            deteriorateCleanliness(1);
+        }
+    }
+}
