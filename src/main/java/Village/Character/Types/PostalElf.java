@@ -3,7 +3,9 @@ package Village.Character.Types;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.Worker;
+import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
+import Village.exceptions.NotAliveException;
 
 public class PostalElf extends Humanoid implements Worker {
 

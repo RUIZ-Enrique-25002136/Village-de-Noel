@@ -5,7 +5,9 @@ import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Capacities.Worker;
 import Village.Character.Creature;
+import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
+import Village.exceptions.NotAliveException;
 
 import java.util.List;
 

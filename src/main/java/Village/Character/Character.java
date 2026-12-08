@@ -88,7 +88,7 @@ public abstract class Character {
     }
 
     public void setChristmasMagic(int christmasMagic) {
-        if(christmasMagic < 100 && christmasMagic > 0)this.christmasMagic = christmasMagic;
+        if(christmasMagic < 101 && christmasMagic > -1)this.christmasMagic = christmasMagic;
         else if (christmasMagic < 0) this.christmasMagic = 0;
         else christmasMagic = 100;
     }
