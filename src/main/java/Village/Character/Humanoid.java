@@ -14,9 +14,11 @@ public abstract class Humanoid extends Character{
         setChristmasMagic(0);
     }
     public void perceivePrank(PrankType prank){
-        if(!working){
+
+        if(!working && isAlive() && prank != null){
             setChristmasMagic(getChristmasMagic() + prank.getMagicValue());
         }
+
     }
 
     public boolean isWorking() {
@@ -27,7 +29,7 @@ public abstract class Humanoid extends Character{
 
     }
 
-    public void setRest() throws CharacterWorkingException {
+    public void setRest(boolean resting) throws CharacterWorkingException {
         checkNotWorking();
         rest();
 
