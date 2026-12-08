@@ -6,12 +6,13 @@ import Village.Character.Creature;
 import Village.Character.Humanoid;
 
 import java.util.List;
+import java.util.Objects;
 
 public class PranksterElfDecorator extends ChristmasElf {
     private final ChristmasElf wrappedElf;
 
     public PranksterElfDecorator(ChristmasElf wrappedElf) {
-        super(wrappedElf.getName(), wrappedElf.getGender(), wrappedElf.getAge(),
+        super(Objects.requireNonNull(wrappedElf.getName()), wrappedElf.getGender(), wrappedElf.getAge(),
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
     }
@@ -51,18 +52,19 @@ public class PranksterElfDecorator extends ChristmasElf {
 
     @Override
     public void performPrank(PrankType prank, List<Humanoid> humanoids, List<Creature> creatures) {
+        if(prank != null){
         System.out.println(getName() + " fait une farce : " + prank);
         setChristmasMagic(getChristmasMagic() + 50);
 
         for (Humanoid h : humanoids) {
-            if (!h.isWorking()) {
-                h.setChristmasMagic(h.getChristmasMagic() + prank.getMagicValue());
-            }
+            if (!h.isWorking() && h.isAlive()) {
+                h.perceivePrank(prank);            }
         }
 
         for (Creature c : creatures) {
-            c.setChristmasMagic(c.getChristmasMagic() - prank.getMagicValue());
+            if(c.isAlive()) c.perceivePrank(prank);
         }
+    }
     }
 
     public ChristmasElf unwrap() {
