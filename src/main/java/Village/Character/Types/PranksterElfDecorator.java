@@ -5,7 +5,6 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
 import Village.Character.Exceptions.CharacterRestingException;
-import Village.Character.Exceptions.CharacterWorkingException;
 import Village.Character.Humanoid;
 
 import java.util.List;
@@ -19,29 +18,8 @@ public class PranksterElfDecorator extends ChristmasElf {
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
     }
-    @Override
-    public void rest() {
-        wrappedElf.rest();
-    }
-
-    @Override
-    public boolean isResting() {
-        return wrappedElf.isResting();
-    }
-
-    @Override
-    public void setRest(boolean resting) throws CharacterWorkingException {
-        wrappedElf.setRest(resting);
-    }
-
-    @Override
-    public void eatFood(Food food) {
-        wrappedElf.eatFood(food);
-    }
-
-    @Override
-    public void activate() {
-        wrappedElf.activate();
+    public void work() {
+        wrappedElf.work();
     }
 
     @Override

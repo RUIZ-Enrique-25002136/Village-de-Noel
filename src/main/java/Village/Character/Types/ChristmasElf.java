@@ -5,7 +5,9 @@ import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Capacities.Worker;
 import Village.Character.Creature;
+import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Humanoid;
+import Village.exceptions.NotAliveException;
 
 import java.util.List;
 
@@ -26,10 +28,14 @@ public class ChristmasElf extends Humanoid implements Worker, FantasticBeing {
     }
 
     @Override
-    public void work() {
+    public void work() throws CharacterRestingException {
+        if(isAlive()){
+            checkNotResting();
         this.working = true;
         System.out.println("distribue les cadeaux...");
         setChristmasMagic(getChristmasMagic() +10);
+        }
+        else throw new NotAliveException("Le personnage est mort");
     }
 
     @Override
