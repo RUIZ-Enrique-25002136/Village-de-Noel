@@ -22,14 +22,13 @@ public abstract class Character {
         this.christmasMagic = christmasMagic;
         this.hunger = hunger;
         }
-        else throw new IllegalArgumentException("l'age et la faim et la magie de noel sont compris entre 0 et 100");
+        else System.out.println("Argument invalides");
     }
     public abstract void makeSound();
     public void eatFood(Food food){
-        if(food!= null && isAlive()){
-        if(this.hunger - food.getFoodValue()< 0) this.hunger = 0;
-        else this.hunger -= food.getFoodValue();}
-        else throw new NullPointerException("La nourriture n'existe pas");
+        if(food!= null){
+        hunger = Math.clamp(hunger - food.getValue(),0,100);
+        else System.out.println("La nourriture n'existe pas");
     }
     public void rest(){
 
