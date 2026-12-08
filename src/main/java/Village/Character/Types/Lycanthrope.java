@@ -136,13 +136,24 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     private Howl howl(HowlType type) {
-        Howl howl = new Howl(this, type, false);
-        howl.displayCharacteristics();
-        return howl;
+        if (type != null) {
+            Howl howl = new Howl(this, type, false);
+            howl.displayCharacteristics();
+            return howl;
+        } else {
+            Howl howl = new Howl(this, HowlType.PACK_BELONGING, false);
+            howl.displayCharacteristics();
+            return howl;
+        }
     }
 
     public Howl howl(HowlType type, Collection<Lycanthrope> listeners) {
-        Howl howl = howl(type);
+        Howl howl;
+        if (type != null) {
+            howl = howl(type);
+        } else {
+            howl = howl(HowlType.PACK_BELONGING);
+        }
         if (listeners != null) {
             for (Lycanthrope listener : listeners) {
                 if (listener != null && listener != this) {

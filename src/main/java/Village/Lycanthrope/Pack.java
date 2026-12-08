@@ -11,27 +11,21 @@ import java.util.List;
 
 public class Pack {
     private final String name;
-    private final String territory;
     private AlphaCouple alphaCouple;
     private final List<Lycanthrope> members;
 
-    public Pack(String name, String territory) {
+    public Pack(String name) {
         this.name = name;
-        this.territory = territory;
         this.members = new ArrayList<>();
     }
 
-    public Pack(String name, String territory, List<Lycanthrope> initialMembers) {
-        this(name, territory);
+    public Pack(String name, List<Lycanthrope> initialMembers) {
+        this(name);
         createHierarchy(initialMembers);
     }
 
     public String getName() {
         return name;
-    }
-
-    public String getTerritory() {
-        return territory;
     }
 
     public AlphaCouple getAlphaCouple() {
@@ -56,7 +50,7 @@ public class Pack {
 
 
     public void displayCharacteristics() {
-        System.out.println("=== Pack : " + name + " (Territory : " + territory + ", Members : " + members.size() + ") ===");
+        System.out.println("=== Pack : " + name + " Members : " + members.size() + ") ===");
         if (alphaCouple != null) {
             alphaCouple.displayCharacteristics();
         }
@@ -64,7 +58,6 @@ public class Pack {
     }
 
     public void displayLycanthropes() {
-        displayCharacteristics();
         for (Lycanthrope member : members) {
             member.displayCharacteristics();
         }
@@ -88,7 +81,6 @@ public class Pack {
                     candidate.leavePack();
                 }
                 candidate.setPack(this);
-                candidate.setTerritory(this.territory);
                 candidate.setFailedAlphaChallenge(false);
                 members.add(candidate);
             }
@@ -177,7 +169,6 @@ public class Pack {
         List<Lycanthrope> pups = alphaCouple.reproduce(hasBeta);
         for (Lycanthrope pup : pups) {
             pup.setPack(this);
-            pup.setTerritory(this.territory);
             members.add(pup);
         }
         System.out.println("Pack " + name + " : birth of " + pups.size() + " Young lycanthropes.");
@@ -217,7 +208,6 @@ public class Pack {
             lycanthrope.leavePack();
         }
         lycanthrope.setPack(this);
-        lycanthrope.setTerritory(this.territory);
         lycanthrope.setFailedAlphaChallenge(false);
         if (lycanthrope.getRank() == null) {
             boolean hasBeta = members.stream().anyMatch(m -> m.getRank() == DominationRank.BETA);
@@ -237,11 +227,6 @@ public class Pack {
         if (lycanthrope == null || !members.remove(lycanthrope)) {
             return;
         }
-        if (lycanthrope.getPack() == this) {
-            lycanthrope.setPack(null);
-            lycanthrope.setRank(null);
-        }
-
         if (alphaCouple != null && (alphaCouple.getMale() == lycanthrope || alphaCouple.getFemale() == lycanthrope)) {
             if (alphaCouple.getMale() == lycanthrope) {
                 Lycanthrope newAlphaMale = findStrongestMale();
@@ -267,6 +252,10 @@ public class Pack {
                     }
                 }
             }
+        }
+        if (lycanthrope.getPack() == this) {
+            lycanthrope.setPack(null);
+            lycanthrope.setRank(null);
         }
     }
 
