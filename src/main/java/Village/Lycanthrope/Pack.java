@@ -2,6 +2,7 @@ package Village.Lycanthrope;
 
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.Lycanthrope;
+import Village.Building.Type.Enclosure;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,6 +13,7 @@ import java.util.List;
 public class Pack {
     private final String name;
     private AlphaCouple alphaCouple;
+    private Enclosure<Lycanthrope> enclosure;
     private final List<Lycanthrope> members;
 
     public Pack(String name) {
@@ -22,6 +24,25 @@ public class Pack {
     public Pack(String name, List<Lycanthrope> initialMembers) {
         this(name);
         createHierarchy(initialMembers);
+    }
+
+    public Pack(String name, List<Lycanthrope> initialMembers, Enclosure<Lycanthrope> enclosure) {
+        this(name, initialMembers);
+        if (isEnclosureAvaible(enclosure)) {
+            this.enclosure = enclosure;
+        }
+    }
+
+    public Enclosure<Lycanthrope> getEnclosure() { return enclosure; }
+
+    public boolean isEnclosureAvaible(Enclosure<Lycanthrope> enclosure) {
+        return enclosure.getCreatures().stream().allMatch(l -> l.getPack() == null);
+    }
+
+    public void setEnclosure(Enclosure<Lycanthrope> enclosure) {
+        if (isEnclosureAvaible(enclosure)) {
+            this.enclosure = enclosure;
+        }
     }
 
     public String getName() {
