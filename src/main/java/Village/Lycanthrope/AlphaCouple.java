@@ -34,9 +34,8 @@ public class AlphaCouple {
         System.out.println("  Female α : " + female);
     }
 
-    public List<Lycanthrope> reproduce(boolean packHasBeta) {
+    public List<Lycanthrope> reproduce() {
         int litterSize = 1 + RANDOM.nextInt(7);
-        DominationRank pupRank = packHasBeta ? DominationRank.GAMMA : DominationRank.BETA;
         List<Lycanthrope> pups = new ArrayList<>(litterSize);
         for (int i = 1; i <= litterSize; i++) {
             Gender gender = RANDOM.nextBoolean() ? Gender.MALE : Gender.FEMALE;
@@ -45,7 +44,7 @@ public class AlphaCouple {
             double impetuosity = 0.7 + (RANDOM.nextDouble() * 0.6);
             Lycanthrope pup = new Lycanthrope(pupName, gender, 0, 0, 0, 50,
                     AgeCategory.YOUNG, strength, impetuosity);
-            pup.setRank(pupRank);
+            pup.setRank(DominationRank.DELTA);
             pups.add(pup);
         }
         return pups;

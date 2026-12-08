@@ -140,7 +140,8 @@ public class Pack {
         }
 
         if (oldFemale != null && members.contains(oldFemale)) {
-            DominationRank spouseRank = (oldMale != null && oldMale != newAlphaMale && oldMale.getRank() != null)
+            DominationRank spouseRank = (oldMale != null && oldMale != newAlphaMale
+                    && oldMale.getRank() != null && oldMale.getRank() != DominationRank.ALPHA)
                     ? oldMale.getRank()
                     : DominationRank.BETA;
             oldFemale.setRank(spouseRank);
@@ -154,22 +155,12 @@ public class Pack {
 
     public List<Lycanthrope> reproduce() {
         if (alphaCouple == null
-                || !members.contains(alphaCouple.getMale())
-                || !members.contains(alphaCouple.getFemale())
-                || !alphaCouple.getMale().isAlive()
-                || !alphaCouple.getFemale().isAlive()) {
+                || !isValidAlpha(alphaCouple.getMale())
+                || !isValidAlpha(alphaCouple.getFemale())) {
             return Collections.emptyList();
         }
 
-        boolean hasBeta = false;
-        for (Lycanthrope member : members) {
-            if (member.getRank() == DominationRank.BETA) {
-                hasBeta = true;
-                break;
-            }
-        }
-
-        List<Lycanthrope> pups = alphaCouple.reproduce(hasBeta);
+        List<Lycanthrope> pups = alphaCouple.reproduce();
         for (Lycanthrope pup : pups) {
             pup.setPack(this);
             members.add(pup);
@@ -213,62 +204,86 @@ public class Pack {
         lycanthrope.setPack(this);
         lycanthrope.setFailedAlphaChallenge(false);
         if (lycanthrope.getRank() == null) {
-            boolean hasBeta = members.stream().anyMatch(m -> m.getRank() == DominationRank.BETA);
-            lycanthrope.setRank(hasBeta ? DominationRank.GAMMA : DominationRank.BETA);
+            if (lycanthrope.getAgeCategory() == AgeCategory.YOUNG) {
+                lycanthrope.setRank(DominationRank.DELTA);
+            } else {
+                boolean hasBeta = members.stream().anyMatch(m -> m.getRank() == DominationRank.BETA);
+                lycanthrope.setRank(hasBeta ? DominationRank.GAMMA : DominationRank.BETA);
+            }
         }
         members.add(lycanthrope);
 
-        if (alphaCouple == null) {
-            Lycanthrope male = findStrongestMale();
-            if (male != null && findHighestLevelFemale() != null) {
-                constituteAlphaCouple(male);
-            }
-        }
+        ensureAlphaCouple();
     }
 
     public void removeLycanthrope(Lycanthrope lycanthrope) {
         if (lycanthrope == null || !members.remove(lycanthrope)) {
             return;
         }
-        if (alphaCouple != null && (alphaCouple.getMale() == lycanthrope || alphaCouple.getFemale() == lycanthrope)) {
-            if (alphaCouple.getMale() == lycanthrope) {
-                Lycanthrope newAlphaMale = findStrongestMale();
-                if (newAlphaMale != null && findHighestLevelFemale() != null) {
-                    constituteAlphaCouple(newAlphaMale);
-                } else {
-                    Lycanthrope formerFemale = alphaCouple.getFemale();
-                    alphaCouple = null;
-                    if (members.contains(formerFemale)) {
-                        formerFemale.setRank(DominationRank.BETA);
-                    }
-                }
-            } else {
-                Lycanthrope existingMale = alphaCouple.getMale();
-                Lycanthrope newAlphaFemale = findHighestLevelFemale();
-                if (newAlphaFemale != null && members.contains(existingMale)) {
-                    newAlphaFemale.setRank(DominationRank.ALPHA);
-                    alphaCouple = new AlphaCouple(existingMale, newAlphaFemale);
-                } else {
-                    alphaCouple = null;
-                    if (members.contains(existingMale)) {
-                        existingMale.setRank(DominationRank.BETA);
-                    }
-                }
-            }
-        }
         if (lycanthrope.getPack() == this) {
             lycanthrope.setPack(null);
             lycanthrope.setRank(null);
         }
+        ensureAlphaCouple();
     }
 
     public void ensureAlphaCouple() {
         if (alphaCouple != null) {
-            return;
+            Lycanthrope currentMale = alphaCouple.getMale();
+            Lycanthrope currentFemale = alphaCouple.getFemale();
+            boolean maleValid = isValidAlpha(currentMale);
+            boolean femaleValid = isValidAlpha(currentFemale);
+
+            if (maleValid && femaleValid) {
+                return;
+            }
+
+            if (!maleValid && femaleValid) {
+                Lycanthrope newAlphaMale = findStrongestMale();
+                if (newAlphaMale != null && findHighestLevelFemale() != null) {
+                    constituteAlphaCouple(newAlphaMale);
+                    return;
+                }
+                alphaCouple = null;
+                demoteIfAlpha(currentMale);
+                demoteIfAlpha(currentFemale);
+                return;
+            }
+
+            if (maleValid) {
+                demoteIfAlpha(currentFemale);
+                Lycanthrope newAlphaFemale = findHighestLevelFemale();
+                if (newAlphaFemale != null) {
+                    newAlphaFemale.setRank(DominationRank.ALPHA);
+                    alphaCouple = new AlphaCouple(currentMale, newAlphaFemale);
+                } else {
+                    alphaCouple = null;
+                    demoteIfAlpha(currentMale);
+                }
+                return;
+            }
+
+            alphaCouple = null;
+            demoteIfAlpha(currentMale);
+            demoteIfAlpha(currentFemale);
         }
+
         Lycanthrope male = findStrongestMale();
         if (male != null && findHighestLevelFemale() != null) {
             constituteAlphaCouple(male);
+        }
+    }
+
+    private boolean isValidAlpha(Lycanthrope lycanthrope) {
+        return lycanthrope != null
+                && members.contains(lycanthrope)
+                && lycanthrope.isAlive()
+                && lycanthrope.getAgeCategory() == AgeCategory.ADULT;
+    }
+
+    private void demoteIfAlpha(Lycanthrope member) {
+        if (member != null && members.contains(member) && member.getRank() == DominationRank.ALPHA) {
+            member.setRank(DominationRank.BETA);
         }
     }
 

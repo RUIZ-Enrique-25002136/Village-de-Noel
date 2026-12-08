@@ -44,6 +44,9 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     public void setAgeCategory(AgeCategory ageCategory) {
         if (ageCategory != null) {
             this.ageCategory = ageCategory;
+            if (this.pack != null) {
+                this.pack.ensureAlphaCouple();
+            }
         }
     }
 
@@ -243,6 +246,14 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    @Override
+    public void setAlive(boolean alive) {
+        super.setAlive(alive);
+        if (!alive && this.pack != null && this.pack.isAlpha(this)) {
+            this.pack.ensureAlphaCouple();
+        }
+    }
+
     public void ageUp() {
         if (!isAlive()) {
             return;
@@ -260,6 +271,9 @@ public class Lycanthrope extends Creature implements FantasticBeing {
                 this.strength = Math.max(5, this.strength - 3);
             }
             this.ageCategory = computedCategory;
+            if (this.pack != null) {
+                this.pack.ensureAlphaCouple();
+            }
         }
     }
 
