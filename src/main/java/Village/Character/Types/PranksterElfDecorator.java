@@ -2,7 +2,9 @@ package Village.Character.Types;
 
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
+import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
+import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
 import Village.exceptions.VillageException;
@@ -160,6 +162,51 @@ public class PranksterElfDecorator extends ChristmasElf {
                 if (c.isAlive()) c.perceivePrank(prank);
             }
         }
+    }
+
+    @Override
+    public boolean compareTo(Character other) {
+        return wrappedElf.compareTo(other);
+    }
+
+    @Override
+    public void passTime() {
+        wrappedElf.passTime();
+    }
+
+    @Override
+    public void die() {
+        wrappedElf.die();
+    }
+
+    @Override
+    public void increaseHunger(int delta) {
+        wrappedElf.increaseHunger(delta);
+    }
+
+    @Override
+    public void decreaseHunger(int delta) {
+        wrappedElf.decreaseHunger(delta);
+    }
+
+    @Override
+    public boolean isStarving() {
+        return wrappedElf.isStarving();
+    }
+
+    @Override
+    public boolean isExhausted() {
+        return wrappedElf.isExhausted();
+    }
+
+    @Override
+    public void setGender(Gender gender) {
+        wrappedElf.setGender(gender);
+    }
+
+    @Override
+    public String toString() {
+        return wrappedElf.toString();
     }
 
     public ChristmasElf unwrap() {
