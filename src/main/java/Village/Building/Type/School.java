@@ -8,7 +8,19 @@ import Village.Character.Humanoid;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
+/**
+ * École de magie du village réservée aux êtres fantastiques ({@link FantasticBeing}).
+ */
 public class School extends Building {
+    /**
+     * Construit une école de magie.
+     *
+     * @param name        nom de l'école
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     */
     public School(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         super(name, area, capacity, cleanliness, open);
     }

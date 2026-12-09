@@ -11,19 +11,44 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Enclos générique destiné au repos d'une espèce de {@link Creature}.
+ * <p>
+ * Garantit l'homogénéité d'espèce : tous les occupants doivent correspondre
+ * au type paramétré (si fourni) et à la classe concrète du premier occupant vivant.
+ * </p>
+ *
+ * @param <T> le type de créature hébergé par cet enclos
+ */
 public class Enclosure<T extends Creature> extends Building {
     private static final int REST_FATIGUE_RECOVERY = 20;
     private final Class<T> creatureType;
 
+    /**
+     * Construit un enclos pour un type donné de créatures.
+     *
+     * @param name         nom de l'enclos
+     * @param area         superficie
+     * @param capacity     capacité d'accueil
+     * @param cleanliness  niveau de propreté initial
+     * @param open         ouverture initiale
+     * @param creatureType classe attendue des créatures (peut être {@code null} pour auto-détection)
+     */
     public Enclosure(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, Class<T> creatureType) {
         super(name, area, capacity, cleanliness, open);
         this.creatureType = creatureType;
     }
 
+    /** @return la classe de créature configurée pour cet enclos */
     public Class<T> getCreatureType() {
         return creatureType;
     }
 
+    /**
+     * Retourne la liste typée des créatures actuellement dans l'enclos.
+     *
+     * @return une vue non modifiable des créatures occupantes
+     */
     public List<T> getCreatures() {
         List<T> creatures = new ArrayList<>();
         for (Character c : occupants) {

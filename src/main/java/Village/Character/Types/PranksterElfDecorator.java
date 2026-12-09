@@ -12,9 +12,20 @@ import Village.exceptions.VillageException;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Décorateur (pattern Decorator) ajoutant à un {@link ChristmasElf} la capacité
+ * d'effectuer des farces tout en déléguant l'ensemble de son état et cycle de vie
+ * à l'instance enveloppée.
+ */
 public class PranksterElfDecorator extends ChristmasElf {
+    /** Lutin de Noël décoré vers lequel l'état et les comportements de base sont délégués. */
     private final ChristmasElf wrappedElf;
 
+    /**
+     * Construit un décorateur farceur autour d'un {@link ChristmasElf} existant.
+     *
+     * @param wrappedElf le lutin à décorer (non nul)
+     */
     public PranksterElfDecorator(ChristmasElf wrappedElf) {
         super(Objects.requireNonNull(wrappedElf.getName()), wrappedElf.getGender(), wrappedElf.getAge(),
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
@@ -146,6 +157,14 @@ public class PranksterElfDecorator extends ChristmasElf {
         wrappedElf.perceivePrank(prank);
     }
 
+    /**
+     * Réalise une farce qui augmente fortement la magie du décorateur
+     * et affecte les humanoïdes au travail ainsi que les créatures vivantes.
+     *
+     * @param prank     la farce réalisée
+     * @param humanoids liste des humanoïdes présents
+     * @param creatures liste des créatures présentes
+     */
     @Override
     public void performPrank(PrankType prank, List<Humanoid> humanoids, List<Creature> creatures) {
         if (prank != null && humanoids != null && creatures != null) {
@@ -164,54 +183,67 @@ public class PranksterElfDecorator extends ChristmasElf {
         }
     }
 
+    /** @return {@code true} si les attributs du lutin enveloppé correspondent à {@code other} */
     @Override
     public boolean compareTo(Character other) {
         return wrappedElf.compareTo(other);
     }
 
+    /** Délègue l'écoulement d'un tour de simulation au lutin enveloppé. */
     @Override
     public void passTime() {
         wrappedElf.passTime();
     }
 
+    /** Délègue la vérification de mort au lutin enveloppé. */
     @Override
     public void die() {
         wrappedElf.die();
     }
 
+    /** Délègue l'augmentation de la faim au lutin enveloppé. */
     @Override
     public void increaseHunger(int delta) {
         wrappedElf.increaseHunger(delta);
     }
 
+    /** Délègue la diminution de la faim au lutin enveloppé. */
     @Override
     public void decreaseHunger(int delta) {
         wrappedElf.decreaseHunger(delta);
     }
 
+    /** @return {@code true} si le lutin enveloppé est affamé */
     @Override
     public boolean isStarving() {
         return wrappedElf.isStarving();
     }
 
+    /** @return {@code true} si le lutin enveloppé est épuisé */
     @Override
     public boolean isExhausted() {
         return wrappedElf.isExhausted();
     }
 
+    /** Délègue la modification du genre au lutin enveloppé. */
     @Override
     public void setGender(Gender gender) {
         wrappedElf.setGender(gender);
     }
 
+    /** @return la représentation textuelle du lutin enveloppé */
     @Override
     public String toString() {
         return wrappedElf.toString();
     }
+
+    /** Délègue l'affectation de la faim au lutin enveloppé. */
     @Override
     public void setHunger(int hunger) {
         wrappedElf.setHunger(hunger);
     }
+
+    /** @return le {@link ChristmasElf} sous-jacent décoré par cette instance */
     public ChristmasElf unwrap() {
         return wrappedElf;
     }

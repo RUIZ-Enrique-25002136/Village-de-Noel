@@ -1,5 +1,8 @@
 package Village.Lycanthrope;
 
+/**
+ * Énumération des types de hurlements qu'un lycanthrope peut émettre.
+ */
 public enum HowlType {
     PACK_BELONGING("Pack belonging"),
     DOMINATION("Domination"),
@@ -12,6 +15,7 @@ public enum HowlType {
         this.label = label;
     }
 
+    /** @return le libellé descriptif du type de hurlement */
     public String getLabel() {
         return label;
     }

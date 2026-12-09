@@ -6,6 +6,13 @@ import Village.Character.Character;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
+/**
+ * Maison du Père Noël (Singleton thread-safe).
+ * <p>
+ * Sanctuaire privé toujours fermé : aucun personnage ne peut y entrer
+ * et aucune maintenance n'y est requise.
+ * </p>
+ */
 public class SantaHouse extends Building {
     private static volatile SantaHouse instance;
 
@@ -13,6 +20,11 @@ public class SantaHouse extends Building {
         super("Santa's House", 200.0, 0, CleanlinessLevel.GOOD, false);
     }
 
+    /**
+     * Retourne l'instance unique de la Maison du Père Noël.
+     *
+     * @return l'instance singleton {@link SantaHouse}
+     */
     public static SantaHouse getInstance() {
         if (instance == null) {
             synchronized (SantaHouse.class) {

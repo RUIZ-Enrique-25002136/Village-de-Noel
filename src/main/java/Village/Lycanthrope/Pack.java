@@ -10,22 +10,44 @@ import java.util.Comparator;
 import java.util.List;
 
 
+/**
+ * Représente une meute de {@link Lycanthrope}s organisée autour d'une hiérarchie
+ * de domination et d'un couple alpha ({@link AlphaCouple}).
+ */
 public class Pack {
     private final String name;
     private AlphaCouple alphaCouple;
     private Enclosure<Lycanthrope> enclosure;
     private final List<Lycanthrope> members;
 
+    /**
+     * Construit une meute vide.
+     *
+     * @param name nom de la meute
+     */
     public Pack(String name) {
         this.name = name;
         this.members = new ArrayList<>();
     }
 
+    /**
+     * Construit une meute et établit immédiatement sa hiérarchie à partir des membres initiaux.
+     *
+     * @param name           nom de la meute
+     * @param initialMembers liste initiale de lycanthropes
+     */
     public Pack(String name, List<Lycanthrope> initialMembers) {
         this(name);
         createHierarchy(initialMembers);
     }
 
+    /**
+     * Construit une meute associée à un enclos s'il est disponible.
+     *
+     * @param name           nom de la meute
+     * @param initialMembers liste initiale de lycanthropes
+     * @param enclosure      enclos potentiel de la meute
+     */
     public Pack(String name, List<Lycanthrope> initialMembers, Enclosure<Lycanthrope> enclosure) {
         this(name, initialMembers);
         if (isEnclosureAvaible(enclosure)) {
@@ -33,43 +55,62 @@ public class Pack {
         }
     }
 
+    /** @return l'enclos associé à la meute, ou {@code null} */
     public Enclosure<Lycanthrope> getEnclosure() { return enclosure; }
 
+    /**
+     * Vérifie que tous les occupants actuels de l'enclos sont solitaires (sans meute).
+     *
+     * @param enclosure l'enclos à vérifier
+     * @return {@code true} si l'enclos est disponible pour cette meute
+     */
     public boolean isEnclosureAvaible(Enclosure<Lycanthrope> enclosure) {
         return enclosure.getCreatures().stream().allMatch(l -> l.getPack() == null);
     }
 
+    /**
+     * Associe un enclos à la meute s'il est disponible.
+     *
+     * @param enclosure l'enclos à assigner
+     */
     public void setEnclosure(Enclosure<Lycanthrope> enclosure) {
         if (isEnclosureAvaible(enclosure)) {
             this.enclosure = enclosure;
         }
     }
 
+    /** @return le nom de la meute */
     public String getName() {
         return name;
     }
 
+    /** @return le couple alpha courant, ou {@code null} s'il n'y en a pas */
     public AlphaCouple getAlphaCouple() {
         return alphaCouple;
     }
 
+    /** @return une vue non modifiable des membres actuels de la meute */
     public List<Lycanthrope> getMembers() {
         return Collections.unmodifiableList(members);
     }
 
+    /** @return {@code true} si le lycanthrope donné est le mâle alpha */
     public boolean isAlphaMale(Lycanthrope lycanthrope) {
         return alphaCouple != null && alphaCouple.getMale() == lycanthrope;
     }
 
+    /** @return {@code true} si le lycanthrope donné est la femelle alpha */
     public boolean isAlphaFemale(Lycanthrope lycanthrope) {
         return alphaCouple != null && alphaCouple.getFemale() == lycanthrope;
     }
 
+    /** @return {@code true} si le lycanthrope donné fait partie du couple alpha */
     public boolean isAlpha(Lycanthrope lycanthrope) {
         return isAlphaMale(lycanthrope) || isAlphaFemale(lycanthrope);
     }
 
 
+    /** Affiche l'en-tête de la meute, son couple alpha et tous ses membres. */
     public void displayCharacteristics() {
         System.out.println("=== Pack : " + name + " Members : " + members.size() + ") ===");
         if (alphaCouple != null) {
@@ -78,12 +119,20 @@ public class Pack {
         displayLycanthropes();
     }
 
+    /** Affiche les caractéristiques détaillées de chaque membre de la meute. */
     public void displayLycanthropes() {
         for (Lycanthrope member : members) {
             member.displayCharacteristics();
         }
     }
 
+    /**
+     * Reconstruit entièrement la meute et sa hiérarchie à partir d'une liste de candidats :
+     * sélection du couple alpha, classement des subordonnés par force décroissante
+     * et désignation des omégas.
+     *
+     * @param candidates les lycanthropes candidats à l'intégration
+     */
     public void createHierarchy(List<Lycanthrope> candidates) {
         List<Lycanthrope> snapshot = candidates != null ? new ArrayList<>(candidates) : Collections.emptyList();
 
@@ -135,6 +184,12 @@ public class Pack {
         declareOmegaLycanthropes();
     }
 
+    /**
+     * Constitue un nouveau couple alpha autour du mâle adulte désigné et de la femelle
+     * adulte de plus haut niveau, en rétrogradant l'ancien couple s'il reste membre.
+     *
+     * @param newAlphaMale le nouveau mâle alpha (vivant, adulte, mâle, membre de la meute)
+     */
     public void constituteAlphaCouple(Lycanthrope newAlphaMale) {
         if (newAlphaMale == null
                 || !newAlphaMale.isAlive()
@@ -174,6 +229,12 @@ public class Pack {
         this.alphaCouple = new AlphaCouple(newAlphaMale, newAlphaFemale);
     }
 
+    /**
+     * Fait se reproduire le couple alpha si les deux partenaires sont valides,
+     * puis intègre les louveteaux à la meute.
+     *
+     * @return la liste des nouveaux-nés (vide si aucun couple alpha valide)
+     */
     public List<Lycanthrope> reproduce() {
         if (alphaCouple == null
                 || !isValidAlpha(alphaCouple.getMale())
@@ -191,6 +252,10 @@ public class Pack {
     }
 
 
+    /**
+     * Attribue le rang {@link DominationRank#OMEGA} aux adultes non-alpha
+     * dont la force est inférieure à 75 % de la force moyenne des membres vivants.
+     */
     public void declareOmegaLycanthropes() {
         double totalStrength = 0;
         int aliveCount = 0;
@@ -215,6 +280,12 @@ public class Pack {
         }
     }
 
+    /**
+     * Ajoute un lycanthrope vivant à la meute (en le retirant de son éventuelle meute
+     * précédente), lui assigne un rang par défaut et réévalue le couple alpha.
+     *
+     * @param lycanthrope le lycanthrope à intégrer
+     */
     public void addLycanthrope(Lycanthrope lycanthrope) {
         if (lycanthrope == null || !lycanthrope.isAlive() || members.contains(lycanthrope)) {
             return;
@@ -237,6 +308,11 @@ public class Pack {
         ensureAlphaCouple();
     }
 
+    /**
+     * Retire un lycanthrope de la meute et réévalue le couple alpha si nécessaire.
+     *
+     * @param lycanthrope le membre à retirer
+     */
     public void removeLycanthrope(Lycanthrope lycanthrope) {
         if (lycanthrope == null || !members.remove(lycanthrope)) {
             return;
@@ -248,6 +324,10 @@ public class Pack {
         ensureAlphaCouple();
     }
 
+    /**
+     * Vérifie la validité du couple alpha courant et le reconstitue ou le dissout
+     * si l'un des deux partenaires est mort, retiré ou n'est plus adulte.
+     */
     public void ensureAlphaCouple() {
         if (alphaCouple != null) {
             Lycanthrope currentMale = alphaCouple.getMale();

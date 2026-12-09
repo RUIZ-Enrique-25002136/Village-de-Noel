@@ -10,6 +10,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Représente une colonie regroupant plusieurs meutes ({@link Pack}) et des lycanthropes
+ * solitaires, et orchestrant les étapes de simulation biologique et sociale.
+ */
 public class Colony {
     private static final Random RANDOM = new Random();
     private final String name;
@@ -19,6 +23,12 @@ public class Colony {
     private final int matingSeasonInterval;
     private int nextPackNumber;
 
+    /**
+     * Construit une colonie sans meute initiale.
+     *
+     * @param name                 nom de la colonie
+     * @param matingSeasonInterval intervalle en étapes entre deux saisons des amours (>= 1)
+     */
     public Colony(String name, int matingSeasonInterval) {
         this.name = name;
         this.packs = new ArrayList<>();
@@ -28,11 +38,25 @@ public class Colony {
         this.nextPackNumber = 1;
     }
 
+    /**
+     * Construit une colonie avec une meute initiale.
+     *
+     * @param name                 nom de la colonie
+     * @param matingSeasonInterval intervalle entre saisons des amours
+     * @param pack                 meute initiale à ajouter
+     */
     public Colony(String name, int matingSeasonInterval, Pack pack) {
         this(name, matingSeasonInterval);
         addPack(pack);
     }
 
+    /**
+     * Construit une colonie avec un ensemble variable de meutes initiales.
+     *
+     * @param name                 nom de la colonie
+     * @param matingSeasonInterval intervalle entre saisons des amours
+     * @param packs                meutes initiales à ajouter
+     */
     public Colony(String name, int matingSeasonInterval, Pack... packs) {
         this(name, matingSeasonInterval);
         if (packs != null) {
@@ -42,18 +66,27 @@ public class Colony {
         }
     }
 
+    /** @return le nom de la colonie */
     public String getName() {
         return name;
     }
 
+    /** @return une vue non modifiable des meutes de la colonie */
     public List<Pack> getPacks() {
-        return packs;
+        return Collections.unmodifiableList(packs);
     }
 
+    /** @return le nombre de meutes actives dans la colonie */
     public int getPackCount() {
         return packs.size();
     }
 
+    /**
+     * Recherche une meute par son nom exact.
+     *
+     * @param packName le nom de la meute recherchée
+     * @return la meute correspondante, ou {@code null} si introuvable
+     */
     public Pack getPack(String packName) {
         if (packName == null) {
             return null;
@@ -66,6 +99,12 @@ public class Colony {
         return null;
     }
 
+    /**
+     * Ajoute une meute à la colonie si elle est non nulle et absente.
+     *
+     * @param pack la meute à ajouter
+     * @return {@code true} si la meute a été ajoutée
+     */
     public boolean addPack(Pack pack) {
         if (pack == null || packs.contains(pack)) {
             return false;
@@ -75,6 +114,12 @@ public class Colony {
         return true;
     }
 
+    /**
+     * Ajoute plusieurs meutes à la colonie.
+     *
+     * @param packsToAdd collection de meutes à ajouter
+     * @return le nombre de meutes effectivement ajoutées
+     */
     public int addPacks(Collection<Pack> packsToAdd) {
         if (packsToAdd == null) {
             return 0;
@@ -88,6 +133,12 @@ public class Colony {
         return added;
     }
 
+    /**
+     * Retire une meute de la colonie sans modifier ses membres.
+     *
+     * @param pack la meute à retirer
+     * @return {@code true} si la meute était présente et a été retirée
+     */
     public boolean removePack(Pack pack) {
         if (pack == null) {
             return false;
@@ -95,6 +146,12 @@ public class Colony {
         return packs.remove(pack);
     }
 
+    /**
+     * Dissout une meute et transforme ses membres vivants en lycanthropes solitaires.
+     *
+     * @param pack la meute à dissoudre
+     * @return {@code true} si la meute a été dissoute
+     */
     public boolean dissolvePack(Pack pack) {
         if (pack == null || !packs.remove(pack)) {
             return false;
@@ -112,6 +169,13 @@ public class Colony {
         return true;
     }
 
+    /**
+     * Intègre un lycanthrope vivant dans une meute appartenant à la colonie.
+     *
+     * @param lycanthrope le lycanthrope à intégrer
+     * @param pack        la meute cible
+     * @return {@code true} si l'intégration a réussi
+     */
     public boolean addLycanthropeToPack(Lycanthrope lycanthrope, Pack pack) {
         if (lycanthrope == null || !lycanthrope.isAlive() || pack == null || !packs.contains(pack)) {
             return false;
@@ -121,11 +185,13 @@ public class Colony {
         return lycanthrope.getPack() == pack;
     }
 
+    /** @return une vue non modifiable des lycanthropes solitaires vivants */
     public List<Lycanthrope> getSolitaryLycanthropes() {
         pruneSolitaryLycanthropes();
         return Collections.unmodifiableList(solitaryLycanthropes);
     }
 
+    /** @return le nombre d'étapes de simulation déjà exécutées */
     public int getStepCount() {
         return stepCount;
     }
@@ -134,6 +200,11 @@ public class Colony {
         solitaryLycanthropes.removeIf(l -> l == null || !l.isAlive() || !l.isSolitary());
     }
 
+    /**
+     * Enregistre un lycanthrope vivant comme solitaire (en le retirant de sa meute si besoin).
+     *
+     * @param lycanthrope le lycanthrope solitaire à ajouter
+     */
     public void addSolitaryLycanthrope(Lycanthrope lycanthrope) {
         pruneSolitaryLycanthropes();
         if (lycanthrope != null && lycanthrope.isAlive()) {
@@ -146,6 +217,11 @@ public class Colony {
         }
     }
 
+    /**
+     * Agrège tous les lycanthropes vivants de la colonie (membres des meutes et solitaires).
+     *
+     * @return la liste complète sans doublons des lycanthropes vivants
+     */
     public List<Lycanthrope> getAllLycanthropes() {
         pruneSolitaryLycanthropes();
         List<Lycanthrope> all = new ArrayList<>();
@@ -167,6 +243,7 @@ public class Colony {
         return all;
     }
 
+    /** Affiche les caractéristiques de toutes les meutes de la colonie. */
     public void displayPacks() {
         System.out.println("=== Colonie : " + name + " (" + packs.size() + " meute(s)) ===");
         for (Pack pack : packs) {
@@ -176,6 +253,7 @@ public class Colony {
         }
     }
 
+    /** Affiche l'ensemble des lycanthropes vivants de la colonie. */
     public void displayAllLycanthropes() {
         System.out.println("==================================================");
         System.out.println("Colonie : " + name + " (Étape " + stepCount + ", Meutes : " + packs.size() + ")");
@@ -186,6 +264,12 @@ public class Colony {
     }
 
 
+    /**
+     * Diffuse un hurlement émis par un lycanthrope à toute la colonie.
+     *
+     * @param emitter le lycanthrope émetteur
+     * @param type    le type de hurlement
+     */
     public void broadcastHowl(Lycanthrope emitter, HowlType type) {
         if (emitter == null || !emitter.isAlive()) {
             return;
@@ -193,10 +277,17 @@ public class Colony {
         emitter.howl(type, getAllLycanthropes());
     }
 
+    /** @return {@code true} si l'étape courante correspond à la saison des amours */
     public boolean isMatingSeason() {
         return stepCount > 0 && stepCount % matingSeasonInterval == 0;
     }
 
+    /**
+     * Apparie les solitaires adultes (mâles et femelles triés par force décroissante)
+     * pour fonder de nouvelles meutes.
+     *
+     * @return la liste non modifiable des nouvelles meutes créées
+     */
     public List<Pack> checkAndCreateNewPacks() {
         pruneSolitaryLycanthropes();
         List<Lycanthrope> adultMales = new ArrayList<>();
@@ -244,6 +335,11 @@ public class Colony {
     }
 
 
+    /**
+     * Exécute un cycle complet de simulation sur la colonie :
+     * formation de nouvelles meutes, reproduction saisonnière, vieillissement,
+     * hurlements aléatoires et transformations éventuelles en humain.
+     */
     public void simulateStep() {
         stepCount++;
         pruneSolitaryLycanthropes();

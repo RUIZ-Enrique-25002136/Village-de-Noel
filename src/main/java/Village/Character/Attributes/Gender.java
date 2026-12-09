@@ -1,5 +1,8 @@
 package Village.Character.Attributes;
 
+/**
+ * Énumération représentant le genre des personnages du village.
+ */
 public enum Gender {
     MALE("M"),
     FEMALE("F"),
@@ -10,6 +13,7 @@ public enum Gender {
         this.sex = sex;
     }
 
+    /** @return le libellé abrégé associé au genre */
     public String getSex(){
         return sex;
     }

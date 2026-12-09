@@ -12,25 +12,66 @@ import Village.exceptions.VillageException;
 
 import java.util.*;
 
+/**
+ * Représente le modèle central du Village du Père Noël.
+ * <p>
+ * Agrège les bâtiments, les personnages, le Père Noël et les observateurs (pattern Observer)
+ * afin d'orchestrer les cycles de simulation et les événements du village.
+ * </p>
+ */
 public class SantaVillage {
+    /** Instance unique du Père Noël supervisant le village. */
     private SantaClausSingleton santa = SantaClausSingleton.getInstance();
+    /** Liste des bâtiments présents dans le village. */
     private ArrayList<Building> buildings = new ArrayList<>();
+    /** Liste des personnages enregistrés dans le village. */
     private ArrayList<Character> characters = new ArrayList<>();
+    /** Capacité maximale de référence du village. */
     private static final int MAX_CAPACITY = 100;
+    /** Surface maximale de référence du village. */
     private static final int MAX_AREA = 100;
+    /** Générateur pseudo-aléatoire partagé pour les événements du village. */
     private final static Random r = new Random();
+    /** Observateurs notifiés lors des mises à jour du village. */
     private List<VillageObserver> observers = new ArrayList<>();
+
+    /**
+     * Enregistre un observateur auprès du village.
+     *
+     * @param villageObserver l'observateur à ajouter
+     */
     public void addObserver(VillageObserver villageObserver){
         if(observers != null)observers.add(villageObserver);
     }
+
+    /**
+     * Notifie l'ensemble des observateurs enregistrés d'une mise à jour du village.
+     * <p>Note : squelette d'architecture à implémenter.</p>
+     */
     public void notifyObservers(){};
+
+    /**
+     * Exécute un pas (tick) de simulation sur le village.
+     * <p>Note : squelette d'architecture à implémenter.</p>
+     */
     public void simulateTick(){};
+
+    /**
+     * Déclenche la réaction de tous les humanoïdes présents dans un bâtiment
+     * lorsqu'une rencontre fatale y survient.
+     *
+     * @param b le bâtiment dans lequel l'événement s'est produit
+     */
     public void handleFatalEncounter(Building b){
         for(Humanoid h: b.getHumanoid()){
             h.witnessFatalEncounter();
         }
     }
 
+    /**
+     * Approvisionne aléatoirement une ou plusieurs {@link Reserve}s du village
+     * dans la limite de leur capacité restante.
+     */
     public void addFood() {
         List<Reserve> reserves = buildings.stream()
                 .filter(Reserve.class::isInstance)
@@ -45,12 +86,17 @@ public class SantaVillage {
             Reserve reserve = reserves.get(r.nextInt(reserves.size()));
             try {
                 int remain = reserve.getMaxFoodCapacity() - reserve.getTotalFoodCount();
+                // Ajoute entre 1 et remain unités pour respecter Reserve.addFood(food, qty > 0)
                 if(remain > 0) reserve.addFood(Food.randomFood(), r.nextInt(remain) +1);
             } catch (VillageException e) {
                 throw new RuntimeException(e);
             }
         }
 }
+
+    /**
+     * Dégrade aléatoirement la propreté de quelques bâtiments du village.
+     */
     public void randomCleanliness(){
         if(buildings.isEmpty()) return;
         int i = r.nextInt(5);
@@ -59,6 +105,10 @@ public class SantaVillage {
             buildings.get(r.nextInt(buildings.size())).deteriorateCleanliness(r.nextInt(2)  +1);
         }
     }
+
+    /**
+     * Fait émettre leur son caractéristique à un échantillon aléatoire de personnages vivants.
+     */
     public void charactersMakeSounds() {
         if (characters.isEmpty()) {
             return;
@@ -69,6 +119,17 @@ public class SantaVillage {
             if (c.isAlive()) c.makeSound();
         }
     }
+
+    /**
+     * Simule une rencontre potentiellement fatale entre une créature et un humanoïde
+     * à l'extérieur ({@code b == null}) ou à l'intérieur d'un bâtiment {@code b}.
+     * <p>
+     * Si l'humanoïde est dévoré, les témoins perdent leur magie et la victime
+     * est retirée du village et du bâtiment.
+     * </p>
+     *
+     * @param b le bâtiment concerné, ou {@code null} pour une rencontre en extérieur
+     */
     public void funeralMeet(Building b){
         if(r.nextInt(100)  > 50){
         if(b == null){
@@ -110,6 +171,11 @@ public class SantaVillage {
         }
         }
     }
+
+    /**
+     * Fait exécuter des actions aléatoires à un échantillon de personnages,
+     * puis applique l'écoulement du temps et nettoie ceux qui meurent.
+     */
     public void charactersMakeActions() {
         if (characters.isEmpty()) {
             return;
@@ -142,6 +208,12 @@ public class SantaVillage {
             }
         }
     }
+
+    /**
+     * Retire un personnage mort de son bâtiment (le cas échéant) et de la liste du village.
+     *
+     * @param c le personnage à vérifier et nettoyer
+     */
     private void removeIfDead(Character c) {
         if (c.isAlive()) return;
         if (c.getOccupes() != null) c.getOccupes().remove(c);
