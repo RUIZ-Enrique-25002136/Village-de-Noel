@@ -10,6 +10,7 @@ public enum Food {
     CANDY_CANE(100,true),
     CANDY(30,true);
     private final int foodValue;
+    private static final Random r = new Random();
 
     private final boolean isTreat;
     Food(int foodValue, boolean isTreat) {
@@ -17,7 +18,6 @@ public enum Food {
         this.isTreat = isTreat;
     }
     public static Food randomFood(){
-        Random r = new Random();
         Food[] valeurs = values();
         return valeurs[r.nextInt(valeurs.length)];
 

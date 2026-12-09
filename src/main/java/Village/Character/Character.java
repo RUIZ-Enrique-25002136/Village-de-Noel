@@ -124,7 +124,7 @@ public abstract class Character {
     }
 
     public String toString(){
-        return "Hello i am " + getName() + "the " + this.getClass().getName();
+        return "Hello i am " + getName() + " the " + this.getClass().getName();
     }
     public void increaseHunger(int delta) {
         if (delta > 0) {

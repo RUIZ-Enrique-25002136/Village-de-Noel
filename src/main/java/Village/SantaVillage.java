@@ -8,7 +8,6 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.SantaClausSingleton;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
-import Village.Character.Types.*;
 import Village.exceptions.VillageException;
 
 import java.util.*;
@@ -119,7 +118,7 @@ public class SantaVillage {
         for (int i = 0; i < number; i++) {
             if (characters.isEmpty()) return;
             Character c = characters.get(r.nextInt(characters.size()));
-            switch (r.nextInt()) {
+            switch (r.nextInt(7)) {
                 case 0 -> {
                     if (c instanceof Worker w) w.work();
                 }
