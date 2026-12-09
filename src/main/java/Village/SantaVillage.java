@@ -46,7 +46,7 @@ public class SantaVillage {
             Reserve reserve = reserves.get(r.nextInt(reserves.size()));
             try {
                 int remain = reserve.getMaxFoodCapacity() - reserve.getTotalFoodCount();
-                if(remain > 0) reserve.addFood(Food.randomFood(), r.nextInt(remain));
+                if(remain > 0) reserve.addFood(Food.randomFood(), r.nextInt(remain) +1);
             } catch (VillageException e) {
                 throw new RuntimeException(e);
             }
@@ -141,8 +141,9 @@ public class SantaVillage {
             if(outsidesCreatures.isEmpty()) return;
             Humanoid h = outsidesHumanoids.get(r.nextInt(outsidesHumanoids.size()));
             Creature c = outsidesCreatures.get(r.nextInt(outsidesCreatures.size()));
-            c.devour(h);
+            if(c.devour(h)) outsidesHumanoids.forEach(Humanoid::witnessFatalEncounter);
             removeIfDead(h);
+
 
         }
         else {
@@ -163,6 +164,7 @@ public class SantaVillage {
             c.devour(h);
             removeIfDead(h);
             b.removeDeadOccupants();
+
 
         }
 
