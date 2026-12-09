@@ -1,5 +1,7 @@
 package Village.Character.Attributes;
 
+import java.util.Random;
+
 public enum Food {
     COOKIE(10,false),
     HOT_CHOCOLATE(15,false),
@@ -13,6 +15,12 @@ public enum Food {
     Food(int foodValue, boolean isTreat) {
         this.foodValue = foodValue;
         this.isTreat = isTreat;
+    }
+    public static Food randomFood(){
+        Random r = new Random();
+        Food[] valeurs = values();
+        return valeurs[r.nextInt(valeurs.length)];
+
     }
     public int getFoodValue(){
         return foodValue;
