@@ -40,28 +40,28 @@ public enum SantaClausSingleton {
         return b == null ? "Bâtiment inconnu" : b.toString(); // gratuit
     }
 
-    public boolean maintainBuilding(Building b) throws MaintenanceException {
+    public synchronized boolean maintainBuilding(Building b) throws MaintenanceException {
         if (b == null || !canAct()) return false;
         b.maintain();
         consumeAction();
         return true;
     }
 
-    public boolean feedReserve(Reserve reserve, Food food, int quantity) throws VillageException {
+    public synchronized boolean feedReserve(Reserve reserve, Food food, int quantity) throws VillageException {
         if (reserve == null || food == null || quantity <= 0 || !canAct()) return false;
         reserve.addFood(food, quantity);
         consumeAction();
         return true;
     }
 
-    public boolean boostMagic(Character c, int delta) {
+    public synchronized boolean boostMagic(Character c, int delta) {
         if (c == null || !c.isAlive() || delta <= 0 || !canAct()) return false;
         c.increaseMagic(delta);
         consumeAction();
         return true;
     }
 
-    public boolean transferCharacter(Character c, Building dest) throws VillageException {
+    public synchronized boolean transferCharacter(Character c, Building dest) throws VillageException {
         if (c == null || dest == null || !canAct() || c.getOccupes() == dest) return false;
         if (!dest.canAdmit(c) ) return false;
         dest.admit(c);

@@ -14,12 +14,13 @@ import Village.exceptions.VillageException;
 import java.util.*;
 
 public class SantaVillage {
-    SantaClausSingleton santa = SantaClausSingleton.getInstance();
-    ArrayList<Building> buildings = new ArrayList<>();
-    ArrayList<Character> characters = new ArrayList<>();
-    static final int MAX_CAPACITY = 100;
-    static final int MAX_SUPERFICY = 100;
-    List<VillageObserver> observers = new ArrayList<>();
+    private SantaClausSingleton santa = SantaClausSingleton.getInstance();
+    private ArrayList<Building> buildings = new ArrayList<>();
+    private ArrayList<Character> characters = new ArrayList<>();
+    private static final int MAX_CAPACITY = 100;
+    private static final int MAX_AREA = 100;
+    private final static Random r = new Random();
+    private List<VillageObserver> observers = new ArrayList<>();
     public void addObserver(VillageObserver villageObserver){
         if(observers != null)observers.add(villageObserver);
     }
@@ -32,7 +33,6 @@ public class SantaVillage {
     }
 
     public void addFood() {
-        Random r = new Random();
         List<Reserve> reserves = buildings.stream()
                 .filter(Reserve.class::isInstance)
                 .map(Reserve.class::cast)
@@ -52,9 +52,8 @@ public class SantaVillage {
             }
         }
 }
-    public void RandomCleanliness(){
+    public void randomCleanliness(){
         if(buildings.isEmpty()) return;
-        Random r = new Random();
         int i = r.nextInt(5);
         while (i < 5  ){
             i++;
@@ -65,66 +64,13 @@ public class SantaVillage {
         if (characters.isEmpty()) {
             return;
         }
-
-        Random r = new Random();
         int number = r.nextInt(10) + 1;
-
         for (int i = 0; i < number; i++) {
             Character c = characters.get(r.nextInt(characters.size()));
-
-            switch (r.nextInt(9)) {
-                case 0 -> {
-                    if (c instanceof ChildVisitor childVisitor) {
-                        childVisitor.makeSound();
-                    }
-                }
-                case 1 -> {
-                    if (c instanceof ChristmasElf christmasElf) {
-                        christmasElf.makeSound();
-                    }
-                }
-                case 2 -> {
-                    if (c instanceof ChristmasFairy christmasFairy) {
-                        christmasFairy.makeSound();
-                    }
-                }
-                case 3 -> {
-                    if (c instanceof LivingSnowman livingSnowman) {
-                        livingSnowman.makeSound();
-                    }
-                }
-                case 4 -> {
-                    if (c instanceof Lycanthrope lycanthrope) {
-                        lycanthrope.makeSound();
-                    }
-                }
-                case 5 -> {
-                    if (c instanceof NorthernSpirit northernSpirit ) {
-                        northernSpirit.makeSound();
-                    }
-                }
-                case 6 -> {
-                    if (c instanceof PostalElf postalElf) {
-                        postalElf.makeSound();
-                    }
-                }
-                case 7 -> {
-                    if (c instanceof PranksterElfDecorator pranksterElfDecorator) {
-                        pranksterElfDecorator.makeSound();
-                    }
-                }
-                case 8 -> {
-                    if (c instanceof Reindeer reindeer) {
-                        reindeer.makeSound();
-                    }
-                }
-                default -> throw new IllegalStateException("Cas inattendu");
-            }
-
+            if (c.isAlive()) c.makeSound();
         }
     }
-    public void FuneralMeet(Building b){
-        Random r = new Random ();
+    public void funeralMeet(Building b){
         if(r.nextInt(100)  > 50){
         if(b == null){
             List<Humanoid> outsidesHumanoids = characters.stream()
@@ -143,8 +89,6 @@ public class SantaVillage {
             Creature c = outsidesCreatures.get(r.nextInt(outsidesCreatures.size()));
             if(c.devour(h)) outsidesHumanoids.forEach(Humanoid::witnessFatalEncounter);
             removeIfDead(h);
-
-
         }
         else {
             List<Humanoid> insideHumanoids = characters.stream()
@@ -161,29 +105,21 @@ public class SantaVillage {
             if(insidesCreatures.isEmpty()) return;
             Humanoid h = insideHumanoids.get(r.nextInt(insideHumanoids.size()));
             Creature c = insidesCreatures.get(r.nextInt(insidesCreatures.size()));
-            c.devour(h);
+            if(c.devour(h)) handleFatalEncounter(b);
             removeIfDead(h);
             b.removeDeadOccupants();
-
-
         }
-
         }
-
     }
     public void charactersMakeActions() {
         if (characters.isEmpty()) {
             return;
         }
-
-        Random r = new Random();
         int number = r.nextInt(10) + 1;
         for (int i = 0; i < number; i++) {
             if (characters.isEmpty()) return;
-
             Character c = characters.get(r.nextInt(characters.size()));
-
-            switch (r.nextInt(7)) {
+            switch (r.nextInt()) {
                 case 0 -> {
                     if (c instanceof Worker w) w.work();
                 }
@@ -201,14 +137,8 @@ public class SantaVillage {
                 case 6 -> c.decreaseMagic(r.nextInt(11) + 1);
                 default -> throw new IllegalStateException("Cas inattendu");
             }
-
             c.passTime();
-
             if (!c.isAlive()) {
-                if (c.getOccupes() != null) {
-                    c.getOccupes().remove(c);
-                }
-                characters.remove(c);
                 removeIfDead(c);
             }
         }

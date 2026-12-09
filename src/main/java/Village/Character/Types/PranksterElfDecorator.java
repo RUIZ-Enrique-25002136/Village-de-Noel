@@ -208,7 +208,10 @@ public class PranksterElfDecorator extends ChristmasElf {
     public String toString() {
         return wrappedElf.toString();
     }
-
+    @Override
+    public void setHunger(int hunger) {
+        wrappedElf.setHunger(hunger);
+    }
     public ChristmasElf unwrap() {
         return wrappedElf;
     }
