@@ -61,11 +61,11 @@ public enum SantaClausSingleton {
         return true;
     }
 
-    public boolean transferCharacter(Character c, Building src, Building dest) throws VillageException {
-        if (c == null || src == null || dest == null || !canAct()) return false;
-        if (!dest.canAdmit(c)) return false;
+    public boolean transferCharacter(Character c, Building dest) throws VillageException {
+        if (c == null || c.getOccupes() == null || dest == null || !canAct() || c.getOccupes() == dest) return false;
+        if (!dest.canAdmit(c) ) return false;
         dest.admit(c);
-        src.remove(c);
+        c.getOccupes().remove(c);
         c.setOccupes(dest);
         consumeAction();
         return true;

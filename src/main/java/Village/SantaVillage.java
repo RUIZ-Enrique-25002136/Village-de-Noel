@@ -10,8 +10,7 @@ import Village.Character.Humanoid;
 import Village.Character.Types.*;
 import Village.exceptions.VillageException;
 
-import java.lang.reflect.Array;
-import java.util.*;import Village.Character.Character;
+import java.util.*;
 
 public class SantaVillage {
     SantaClausSingleton santa = SantaClausSingleton.getInstance();
@@ -40,23 +39,25 @@ public class SantaVillage {
         if (reserves.isEmpty()) {
             return;
         }
-        int i = r.nextInt(reserves.size()) + 1;
+        int i = r.nextInt(reserves.size());
         while (i < reserves.size()) {
             i++;
             Reserve reserve = reserves.get(r.nextInt(reserves.size()));
             try {
-                reserve.addFood(Food.randomFood(), r.nextInt(reserve.getMaxFoodCapacity()) + 1);
+                int remain = reserve.getMaxFoodCapacity() - reserve.getTotalFoodCount();
+                reserve.addFood(Food.randomFood(), r.nextInt(remain));
             } catch (VillageException e) {
                 throw new RuntimeException(e);
             }
         }
 }
     public void RandomCleanliness(){
+        if(buildings.isEmpty()) return;
         Random r = new Random();
-        int i = r.nextInt() %5;
+        int i = r.nextInt(5);
         while (i < 5  ){
             i++;
-            buildings.get(r.nextInt(buildings.size())).deteriorateCleanliness(r.nextInt()%2 +1);
+            buildings.get(r.nextInt(buildings.size())).deteriorateCleanliness(r.nextInt(2)  +1);
         }
     }
     public void charactersMakeSounds() {
@@ -140,6 +141,7 @@ public class SantaVillage {
             Humanoid h = outsidesHumanoids.get(r.nextInt(outsidesHumanoids.size()));
             Creature c = outsidesCreatures.get(r.nextInt(outsidesCreatures.size()));
             c.devour(h);
+            removeIfDead(c);
 
         }
         else {
@@ -158,6 +160,8 @@ public class SantaVillage {
             Humanoid h = insideHumanoids.get(r.nextInt(insideHumanoids.size()));
             Creature c = insidesCreatures.get(r.nextInt(insidesCreatures.size()));
             c.devour(h);
+            removeIfDead(c);
+            b.removeDeadOccupants();
 
         }
 
@@ -177,9 +181,17 @@ public class SantaVillage {
             Character c = characters.get(r.nextInt(characters.size()));
 
             switch (r.nextInt(7)) {
-                case 0 -> c.work();
+                case 0 -> {
+                    if (c instanceof Humanoid h) h.work();
+                }
                 case 1 -> c.eatFood(Food.randomFood());
-                case 2 -> c.rest();
+                case 2 -> {
+                    if(c instanceof Humanoid h){
+                        if(!h.isWorking())
+                    c.rest();
+                    }
+                    else if (c.isAlive()) c.rest();
+                }
                 case 3 -> c.activate();
                 case 4 -> c.makeSound();
                 case 5 -> c.increaseMagic(r.nextInt(11) + 1);

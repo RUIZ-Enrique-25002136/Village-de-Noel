@@ -5,6 +5,7 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
+import Village.exceptions.VillageException;
 
 import java.util.List;
 import java.util.Objects;
@@ -119,7 +120,7 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public void moveToBuiliding(Building building) {
+    public void moveToBuiliding(Building building) throws VillageException {
         wrappedElf.moveToBuiliding(building);
     }
 

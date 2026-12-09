@@ -2,10 +2,7 @@ package Village.Character;
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.Character.Exceptions.CharacterRestingException;
 import Village.exceptions.VillageException;
-
-import javax.management.BadAttributeValueExpException;
 
 public abstract class Character {
     private String name;
@@ -34,10 +31,12 @@ public abstract class Character {
 
 
     public void increaseMagic(int delta) {
+        if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic + delta,0,100);
 
     }
     public void decreaseMagic(int delta){
+       if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic - delta,0,100);
 
     }
@@ -125,7 +124,7 @@ public abstract class Character {
     }
 
     public String toString(){
-        return "Hello i am " + getName() + "the" + this.getClass().getName();
+        return "Hello i am " + getName() + "the " + this.getClass().getName();
     }
     public void increaseHunger(int delta) {
         if (delta > 0) {
@@ -139,7 +138,6 @@ public abstract class Character {
         }
     }
 
-    // setHunger borné
     public void setHunger(int hunger) {
         this.hunger = Math.clamp(hunger, 0, 100);
     }
@@ -165,13 +163,6 @@ public abstract class Character {
         die();
     }
 
-    public boolean work() {
-        if (!alive || resting) return false;
-        increaseFatigue(15);
-        increaseHunger(10);
-        return true;
-    }
-
     public boolean isStarving() {
         return hunger >= 80;
     }
@@ -180,11 +171,10 @@ public abstract class Character {
         return fatigue >= 80;
     }
 
-    public boolean die() {
+    public void die() {
         if (hunger >= 100 || fatigue >= 100) {
             this.alive = false;
         }
-        return !alive;
     }
 
     public void rest() {
@@ -204,10 +194,8 @@ public abstract class Character {
     public void moveToBuiliding(Building building) throws VillageException {
         if (building != null && building.canAdmit(this)) {
             if (this.occupes != null) {
-                this.occupes.remove(this);
+                this.occupes.admit(this);
             }
-            this.occupes = building;
-            building.admit(this);
         }
     }
 
