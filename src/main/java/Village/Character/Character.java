@@ -2,8 +2,7 @@ package Village.Character;
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.Character.Exceptions.CharacterRestingException;
-import javax.management.BadAttributeValueExpException;
+import Village.exceptions.VillageException;
 
 public abstract class Character {
     private String name;
@@ -24,32 +23,20 @@ public abstract class Character {
         else System.out.println("Argument invalides");
     }
     public abstract void makeSound();
-    public void eatFood(Food food){
-        if(food!= null){
-        hunger = Math.clamp(hunger - food.getFoodValue(),0,100);}
-        else System.out.println("La nourriture n'existe pas");
-    }
-    public void rest(){
 
-        this.resting= true;
-    }
     public void activate(){
 
         this.resting = false;
     }
-    public void moveToBuiliding(Building building)  {
-        if(building.canAdmit(this)){
-        this.occupes.remove(this);
-        this.occupes = building;
-        building.admit(this);
-        }
 
-    }
+
     public void increaseMagic(int delta) {
+        if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic + delta,0,100);
 
     }
     public void decreaseMagic(int delta){
+       if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic - delta,0,100);
 
     }
@@ -127,8 +114,88 @@ public abstract class Character {
         return hunger;
     }
 
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+
     public int getFatigue() {
         return fatigue;
+    }
+
+    public String toString(){
+        return "Hello i am " + getName() + " the " + this.getClass().getName();
+    }
+    public void increaseHunger(int delta) {
+        if (delta > 0) {
+            this.hunger = Math.min(100, this.hunger + delta);
+        }
+    }
+
+    public void decreaseHunger(int delta) {
+        if (delta > 0) {
+            this.hunger = Math.max(0, this.hunger - delta);
+        }
+    }
+
+    public void setHunger(int hunger) {
+        this.hunger = Math.clamp(hunger, 0, 100);
+    }
+
+    public void passTime() {
+        if (!alive) return;
+
+        if (resting) {
+            decreaseFatigue(10);
+            increaseHunger(2);
+        } else {
+            increaseFatigue(5);
+            increaseHunger(5);
+        }
+
+        if (hunger > 80 || fatigue > 80) {
+            decreaseMagic(2);
+        }
+        if (resting && fatigue == 0) {
+            activate();
+        }
+
+        die();
+    }
+
+    public boolean isStarving() {
+        return hunger >= 80;
+    }
+
+    public boolean isExhausted() {
+        return fatigue >= 80;
+    }
+
+    public void die() {
+        if (hunger >= 100 || fatigue >= 100) {
+            this.alive = false;
+        }
+    }
+
+    public void rest() {
+        if (alive) this.resting = true;
+    }
+
+    public void eatFood(Food food) {
+        if (!alive) return;
+        if (food == null) {
+            System.out.println("La nourriture n'existe pas");
+            return;
+        }
+        decreaseHunger(food.getFoodValue());
+        increaseFatigue(1);
+    }
+
+    public void moveToBuiliding(Building building) throws VillageException {
+            if (building != null) {
+                building.admit(this);
+            }
+
     }
 
 }

@@ -17,7 +17,6 @@ public abstract class Humanoid extends Character{
                     increaseMagic(prank.getMagicValue());        }
 
     }
-
     public boolean isWorking() {
         return working;
     };

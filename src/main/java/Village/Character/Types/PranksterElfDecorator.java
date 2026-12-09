@@ -2,9 +2,12 @@ package Village.Character.Types;
 
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
+import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
+import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
+import Village.exceptions.VillageException;
 
 import java.util.List;
 import java.util.Objects;
@@ -119,7 +122,7 @@ public class PranksterElfDecorator extends ChristmasElf {
     }
 
     @Override
-    public void moveToBuiliding(Building building) {
+    public void moveToBuiliding(Building building) throws VillageException {
         wrappedElf.moveToBuiliding(building);
     }
 
@@ -161,6 +164,54 @@ public class PranksterElfDecorator extends ChristmasElf {
         }
     }
 
+    @Override
+    public boolean compareTo(Character other) {
+        return wrappedElf.compareTo(other);
+    }
+
+    @Override
+    public void passTime() {
+        wrappedElf.passTime();
+    }
+
+    @Override
+    public void die() {
+        wrappedElf.die();
+    }
+
+    @Override
+    public void increaseHunger(int delta) {
+        wrappedElf.increaseHunger(delta);
+    }
+
+    @Override
+    public void decreaseHunger(int delta) {
+        wrappedElf.decreaseHunger(delta);
+    }
+
+    @Override
+    public boolean isStarving() {
+        return wrappedElf.isStarving();
+    }
+
+    @Override
+    public boolean isExhausted() {
+        return wrappedElf.isExhausted();
+    }
+
+    @Override
+    public void setGender(Gender gender) {
+        wrappedElf.setGender(gender);
+    }
+
+    @Override
+    public String toString() {
+        return wrappedElf.toString();
+    }
+    @Override
+    public void setHunger(int hunger) {
+        wrappedElf.setHunger(hunger);
+    }
     public ChristmasElf unwrap() {
         return wrappedElf;
     }

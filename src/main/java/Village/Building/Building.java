@@ -112,7 +112,7 @@ public abstract class Building implements Iterable<Character> {
         return cleanliness.needsMaintenance();
     }
 
-    protected void deteriorateCleanliness(int steps) {
+    public void deteriorateCleanliness(int steps) {
         for (int i = 0; i < steps; i++) {
             this.cleanliness = this.cleanliness.deteriorate();
         }
@@ -225,6 +225,7 @@ public abstract class Building implements Iterable<Character> {
                 capacity,
                 cleanliness.getLabel(),
                 open ? "yes" : "no"
+
         );
     }
 
