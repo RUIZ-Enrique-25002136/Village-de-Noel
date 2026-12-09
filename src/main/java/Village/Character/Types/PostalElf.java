@@ -4,8 +4,21 @@ import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.Worker;
 import Village.Character.Humanoid;
 
+/**
+ * Lutin postal chargé de la distribution du courrier et des livraisons au bureau de poste.
+ */
 public class PostalElf extends Humanoid implements Worker {
 
+    /**
+     * Construit un lutin postal.
+     *
+     * @param name           nom du lutin postal
+     * @param gender         genre
+     * @param age            âge
+     * @param hunger         faim initiale
+     * @param fatigue        fatigue initiale
+     * @param christmasMagic magie initiale
+     */
     public PostalElf(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic){
         super(name,gender,age,hunger,fatigue,christmasMagic);
     }
@@ -13,6 +26,8 @@ public class PostalElf extends Humanoid implements Worker {
     public void makeSound() {
         System.out.println("OHHHHHHHHHHH, il me reste encore tant de livraison...");
     }
+
+    /** Interrompt le travail et place le lutin postal au repos. */
     @Override
     public void stopWorking(){
         working = false;
@@ -24,6 +39,7 @@ public class PostalElf extends Humanoid implements Worker {
         return working;
     }
 
+    /** Fait travailler le lutin postal s'il n'est pas au repos (+10 magie). */
     @Override
     public void work() {
         if(!isResting()){

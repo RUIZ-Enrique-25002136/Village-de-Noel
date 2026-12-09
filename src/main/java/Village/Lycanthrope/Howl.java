@@ -2,12 +2,23 @@ package Village.Lycanthrope;
 
 import Village.Character.Types.Lycanthrope;
 
+/**
+ * Représente un hurlement émis par un {@link Lycanthrope}, caractérisé par son type,
+ * sa meute d'origine et le fait qu'il s'agisse d'un appel initial ou d'une réponse.
+ */
 public class Howl {
     private final Lycanthrope emitter;
     private final HowlType type;
     private final Pack pack;
     private final boolean response;
 
+    /**
+     * Construit un hurlement émis par un lycanthrope.
+     *
+     * @param emitter  le lycanthrope émetteur
+     * @param type     le type de hurlement
+     * @param response {@code true} s'il s'agit d'une réponse à un autre hurlement
+     */
     public Howl(Lycanthrope emitter, HowlType type, boolean response) {
         this.emitter = emitter;
         this.type = type;
@@ -15,23 +26,28 @@ public class Howl {
         this.response = response;
     }
 
+    /** @return le lycanthrope ayant émis ce hurlement */
     public Lycanthrope getEmitter() {
         return emitter;
     }
 
+    /** @return le type du hurlement */
     public HowlType getType() {
         return type;
     }
 
+    /** @return la meute de l'émetteur au moment de l'émission, ou {@code null} s'il est solitaire */
     public Pack getPack() {
         return pack;
     }
 
+    /** @return {@code true} si ce hurlement est une réponse */
     public boolean isResponse() {
         return response;
     }
 
 
+    /** Affiche les caractéristiques du hurlement sur la sortie standard. */
     public void displayCharacteristics() {
         System.out.println(this);
     }

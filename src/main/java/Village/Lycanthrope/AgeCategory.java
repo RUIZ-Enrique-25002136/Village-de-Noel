@@ -1,6 +1,10 @@
 package Village.Lycanthrope;
 
 
+/**
+ * Catégories d'âge d'un lycanthrope déterminant son aptitude à intégrer un couple alpha
+ * et sa progression de force.
+ */
 public enum AgeCategory {
     YOUNG("young"),
     ADULT("adult"),
@@ -12,10 +16,18 @@ public enum AgeCategory {
         this.label = label;
     }
 
+    /** @return le libellé textuel de la catégorie d'âge */
     public String getLabel() {
         return label;
     }
 
+    /**
+     * Détermine la catégorie d'âge à partir d'un âge numérique :
+     * {@code < 3} -> {@link #YOUNG}, {@code 3..10} -> {@link #ADULT}, {@code > 10} -> {@link #OLD}.
+     *
+     * @param age âge en années
+     * @return la catégorie d'âge correspondante
+     */
     public static AgeCategory fromAge(int age) {
         if (age < 3) {
             return YOUNG;
@@ -26,6 +38,7 @@ public enum AgeCategory {
         return OLD;
     }
 
+    /** @return la catégorie d'âge suivante dans le cycle de vie */
     public AgeCategory next() {
         return switch (this) {
             case YOUNG -> ADULT;

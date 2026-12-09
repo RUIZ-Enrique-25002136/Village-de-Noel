@@ -4,6 +4,15 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.exceptions.VillageException;
 
+/**
+ * Classe abstraite racine représentant tout personnage du Village de Noël
+ * (humanoïde ou créature).
+ * <p>
+ * Encapsule l'identité, l'état vital, le niveau de faim, de fatigue,
+ * de magie de Noël (bornés entre 0 et 100), le cycle de vie ({@link #passTime()})
+ * ainsi que le bâtiment occupé.
+ * </p>
+ */
 public abstract class Character {
     private String name;
     private Gender gender;
@@ -11,6 +20,17 @@ public abstract class Character {
     private int age,hunger,fatigue,christmasMagic;
     private boolean alive = true;
     private boolean resting = false;
+
+    /**
+     * Construit un personnage avec ses attributs initiaux validés.
+     *
+     * @param name           nom du personnage (non nul)
+     * @param gender         genre du personnage (non nul)
+     * @param age            âge (>= 0)
+     * @param hunger         niveau de faim initial dans [0, 100]
+     * @param fatigue        niveau de fatigue initial dans [0, 100]
+     * @param christmasMagic niveau de magie de Noël initial dans [0, 100]
+     */
     public Character(String name, Gender gender, int age,int hunger,int fatigue,int christmasMagic){
         if(age > -1 && hunger > -1 && hunger < 101 && fatigue > -1 && fatigue < 101 && christmasMagic < 101 && christmasMagic > -1 && name != null && gender != null){
         this.name = name;
@@ -22,24 +42,44 @@ public abstract class Character {
         }
         else System.out.println("Argument invalides");
     }
+    /** Émet le cri ou son caractéristique du personnage. */
     public abstract void makeSound();
 
+    /** Sort le personnage de son état de repos. */
     public void activate(){
 
         this.resting = false;
     }
 
 
+    /**
+     * Augmente la magie de Noël sans dépasser 100 (ignore les valeurs négatives).
+     *
+     * @param delta quantité positive à ajouter
+     */
     public void increaseMagic(int delta) {
         if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic + delta,0,100);
 
     }
+
+    /**
+     * Diminue la magie de Noël sans descendre sous 0 (ignore les valeurs négatives).
+     *
+     * @param delta quantité positive à retirer
+     */
     public void decreaseMagic(int delta){
        if(delta < 0) return;
         christmasMagic = Math.clamp(christmasMagic - delta,0,100);
 
     }
+
+    /**
+     * Compare l'état fonctionnel de ce personnage à un autre.
+     *
+     * @param other l'autre personnage à comparer
+     * @return {@code true} si les attributs d'état sont identiques
+     */
     public boolean compareTo(Character other){
         if(other ==null){
             return false;
@@ -114,6 +154,7 @@ public abstract class Character {
         return hunger;
     }
 
+    /** @param gender le nouveau genre du personnage */
     public void setGender(Gender gender) {
         this.gender = gender;
     }
@@ -123,25 +164,52 @@ public abstract class Character {
         return fatigue;
     }
 
+    /** @return une représentation textuelle présentant le nom et la classe du personnage */
     public String toString(){
         return "Hello i am " + getName() + " the " + this.getClass().getName();
     }
+
+    /**
+     * Augmente la faim du personnage sans dépasser 100.
+     *
+     * @param delta incrément strictement positif
+     */
     public void increaseHunger(int delta) {
         if (delta > 0) {
             this.hunger = Math.min(100, this.hunger + delta);
         }
     }
 
+    /**
+     * Diminue la faim du personnage sans descendre sous 0.
+     *
+     * @param delta décrément strictement positif
+     */
     public void decreaseHunger(int delta) {
         if (delta > 0) {
             this.hunger = Math.max(0, this.hunger - delta);
         }
     }
 
+    /**
+     * Définit la faim du personnage en la bornant dans l'intervalle [0, 100].
+     *
+     * @param hunger nouveau niveau de faim
+     */
     public void setHunger(int hunger) {
         this.hunger = Math.clamp(hunger, 0, 100);
     }
 
+    /**
+     * Fait avancer d'un pas de simulation l'état du personnage :
+     * <ul>
+     *   <li>Au repos : récupère 10 de fatigue et prend 2 de faim.</li>
+     *   <li>Actif : prend 5 de fatigue et 5 de faim.</li>
+     *   <li>Si la faim ou la fatigue dépasse 80, la magie diminue de 2.</li>
+     *   <li>Si la fatigue retombe à 0 pendant le repos, le personnage se réveille ({@link #activate()}).</li>
+     *   <li>Vérifie enfin si le personnage meurt via {@link #die()}.</li>
+     * </ul>
+     */
     public void passTime() {
         if (!alive) return;
 
@@ -163,24 +231,34 @@ public abstract class Character {
         die();
     }
 
+    /** @return {@code true} si le personnage est affamé ({@code hunger >= 80}) */
     public boolean isStarving() {
         return hunger >= 80;
     }
 
+    /** @return {@code true} si le personnage est épuisé ({@code fatigue >= 80}) */
     public boolean isExhausted() {
         return fatigue >= 80;
     }
 
+    /** Tue le personnage si sa faim ou sa fatigue atteint 100. */
     public void die() {
         if (hunger >= 100 || fatigue >= 100) {
             this.alive = false;
         }
     }
 
+    /** Met le personnage au repos s'il est encore en vie. */
     public void rest() {
         if (alive) this.resting = true;
     }
 
+    /**
+     * Fait manger un aliment au personnage vivant, réduisant sa faim
+     * et augmentant légèrement sa fatigue (+1).
+     *
+     * @param food l'aliment consommé (ignoré si {@code null} ou si le personnage est mort)
+     */
     public void eatFood(Food food) {
         if (!alive) return;
         if (food == null) {
@@ -191,6 +269,12 @@ public abstract class Character {
         increaseFatigue(1);
     }
 
+    /**
+     * Déplace le personnage vers le bâtiment cible en déléguant à {@link Building#admit(Character)}.
+     *
+     * @param building le bâtiment cible (ignoré si {@code null})
+     * @throws VillageException si le bâtiment refuse ou est plein
+     */
     public void moveToBuiliding(Building building) throws VillageException {
             if (building != null) {
                 building.admit(this);

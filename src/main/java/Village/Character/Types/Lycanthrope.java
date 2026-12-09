@@ -13,6 +13,15 @@ import Village.Lycanthrope.Pack;
 import java.util.Collection;
 import java.util.Random;
 
+/**
+ * Représente un lycanthrope (loup-garou), créature fantastique pouvant vivre
+ * en solitaire ou au sein d'une meute ({@link Pack}).
+ * <p>
+ * Gère la force, la catégorie d'âge, le facteur et le rang de domination,
+ * l'impétuosité, les hurlements, les défis hiérarchiques, le vieillissement
+ * et la transformation potentielle en humain.
+ * </p>
+ */
 public class Lycanthrope extends Creature implements FantasticBeing {
     private static final Random RANDOM = new Random();
 
@@ -24,6 +33,19 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private Pack pack;
     private boolean failedAlphaChallenge;
 
+    /**
+     * Construit un lycanthrope avec ses caractéristiques initiales.
+     *
+     * @param name              nom du lycanthrope
+     * @param gender            genre
+     * @param age               âge initial
+     * @param hunger            faim initiale
+     * @param fatigue           fatigue initiale
+     * @param christmasMagic    magie de Noël initiale
+     * @param ageCategory       catégorie d'âge (déduite de {@code age} si {@code null})
+     * @param strength          force initiale (bornée à >= 1)
+     * @param impetuosityFactor facteur d'impétuosité (borné à >= 0.1)
+     */
     public Lycanthrope(String name, Gender gender, int age, int hunger, int fatigue, int christmasMagic,
                        AgeCategory ageCategory, int strength, double impetuosityFactor) {
         super(name, gender, age, hunger, fatigue, christmasMagic);
@@ -102,11 +124,13 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         this.failedAlphaChallenge = failedAlphaChallenge;
     }
 
+    /** @return le niveau global combinant force, facteur de domination et rang */
     public int getLevel() {
         int levelBonus = rank != null ? rank.getLevelScore() * 2 : 0;
         return strength + (dominationFactor * 2) + levelBonus;
     }
 
+    /** Affiche la représentation détaillée du lycanthrope sur la sortie standard. */
     public void displayCharacteristics() {
         System.out.println(this);
     }
@@ -116,17 +140,24 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         System.out.println("AOUUUUUUUUUUUUUUUU");
     }
 
+    /** Manifeste la transformation du lycanthrope (+10 magie). */
     @Override
     public void actFantastically() {
         System.out.println("Transforming...");
         setChristmasMagic(getChristmasMagic() + 10);
     }
 
+    /**
+     * Indique aléatoirement (50 %) si le lycanthrope parvient à infiltrer les humanoïdes.
+     *
+     * @return {@code true} en cas de succès de l'infiltration
+     */
     public boolean canInfiltrateHumanoids() {
         int p = RANDOM.nextInt(100) + 1;
         return p > 50;
     }
 
+    /** @return {@code true} si le lycanthrope est vivant et éveillé (capable d'entendre) */
     public boolean canHear() {
         return isAlive() && !isResting();
     }
@@ -143,6 +174,13 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    /**
+     * Émet un hurlement du type donné et le propage aux lycanthropes à l'écoute.
+     *
+     * @param type      type de hurlement ({@link HowlType#PACK_BELONGING} par défaut si {@code null})
+     * @param listeners collection des destinataires potentiels
+     * @return le hurlement émis, ou {@code null} si le lycanthrope est mort ou au repos
+     */
     public Howl howl(HowlType type, Collection<Lycanthrope> listeners) {
         if (!isAlive() || isResting()) {
             return null;
@@ -163,6 +201,12 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return howl;
     }
 
+    /**
+     * Réceptionne un hurlement et émet éventuellement une réponse d'appartenance à la meute.
+     *
+     * @param howl le hurlement perçu
+     * @return la réponse émise, ou {@code null} s'il n'y a pas de réponse
+     */
     public Howl hearHowl(Howl howl) {
         if (howl == null || howl.getEmitter() == this || !canHear()) {
             return null;
@@ -182,10 +226,28 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return null;
     }
 
+    /**
+     * Évalue si la cible est perçue comme inférieure ou égale selon la force et l'impétuosité.
+     *
+     * @param target le lycanthrope évalué
+     * @return {@code true} si {@code target.strength <= strength * impetuosityFactor}
+     */
     public boolean considersInferiorOrEqual(Lycanthrope target) {
         return target != null && target.getStrength() <= this.strength * this.impetuosityFactor;
     }
 
+    /**
+     * Tente une action de domination sur un autre membre de la même meute.
+     * <p>
+     * Règles appliquées : la femelle alpha ne peut pas être défiée ; seul un mâle adulte
+     * n'ayant pas déjà échoué peut défier le mâle alpha. En cas de succès, les rangs
+     * sont échangés (ou le couple alpha est reconstitué) ; en cas d'échec, le facteur
+     * de domination diminue.
+     * </p>
+     *
+     * @param target le lycanthrope défié
+     * @return {@code true} si la domination réussit, {@code false} sinon
+     */
     public boolean attemptDomination(Lycanthrope target) {
         if (!isAlive() || isResting() || target == null || !target.isAlive() || target == this) {
             return false;
@@ -235,6 +297,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return false;
     }
 
+    /** Quitte la meute courante et réinitialise le rang de domination. */
     public void leavePack() {
         if (this.pack != null) {
             Pack currentPack = this.pack;
@@ -246,6 +309,10 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    /**
+     * Met à jour l'état vital du lycanthrope ; si un alpha meurt, déclenche
+     * la réévaluation du couple alpha dans sa meute.
+     */
     @Override
     public void setAlive(boolean alive) {
         super.setAlive(alive);
@@ -254,6 +321,10 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    /**
+     * Fait vieillir le lycanthrope d'un an et ajuste sa catégorie d'âge et sa force
+     * lors des transitions ({@code YOUNG -> ADULT -> OLD}).
+     */
     public void ageUp() {
         if (!isAlive()) {
             return;
@@ -277,6 +348,12 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    /**
+     * Tente une transformation définitive en humain dont la probabilité dépend du niveau.
+     * En cas de réussite, le lycanthrope quitte sa meute et cesse d'exister en tant que lycanthrope.
+     *
+     * @return {@code true} si le lycanthrope s'est définitivement transformé et a quitté la meute
+     */
     public boolean transformToHuman() {
         if (!isAlive() || isResting()) {
             return false;

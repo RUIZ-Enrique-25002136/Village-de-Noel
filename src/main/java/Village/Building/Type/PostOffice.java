@@ -8,9 +8,21 @@ import Village.Character.Types.PostalElf;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
+/**
+ * Bureau de poste du village où travaillent exclusivement les {@link PostalElf}.
+ */
 public class PostOffice extends Building {
     private static final int WORK_FATIGUE_COST = 10;
 
+    /**
+     * Construit un bureau de poste.
+     *
+     * @param name        nom du bureau de poste
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     */
     public PostOffice(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         super(name, area, capacity, cleanliness, open);
     }

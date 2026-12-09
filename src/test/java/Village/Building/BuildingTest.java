@@ -419,4 +419,69 @@ public class BuildingTest {
         assertEquals(0, shop.getOccupantsCount());
         assertNull(baseElf.getOccupes());
     }
+
+    @Test
+    void getHumanoidFiltersOutCreaturesAndIncludesChildVisitor() throws VillageException {
+        Confectionery confectionery = new Confectionery("Mix Cafe", 100.0, 5, CleanlinessLevel.GOOD, true, Food.COOKIE);
+        ChristmasElf elf = new ChristmasElf("Elf", Gender.MALE, 100, 10, 10, 20);
+        ChildVisitor child = new ChildVisitor("Child", Gender.FEMALE, 8, 10, 10, 20);
+        Reindeer reindeer = new Reindeer("Rudolph", Gender.MALE, 5, 10, 10, 20);
+
+        confectionery.admit(elf);
+        confectionery.admit(child);
+        confectionery.admit(reindeer);
+
+        var humanoids = confectionery.getHumanoid();
+        assertEquals(2, humanoids.size());
+        assertTrue(humanoids.contains(elf));
+        assertTrue(humanoids.contains(child));
+    }
+
+    @Test
+    void cleanlinessLevelDeterioratesAndTracksMaintenance() {
+        assertFalse(CleanlinessLevel.GOOD.needsMaintenance());
+        assertTrue(CleanlinessLevel.FAIR.needsMaintenance());
+        assertTrue(CleanlinessLevel.POOR.needsMaintenance());
+
+        assertEquals(2, CleanlinessLevel.GOOD.getScore());
+        assertEquals(1, CleanlinessLevel.FAIR.getScore());
+        assertEquals(0, CleanlinessLevel.POOR.getScore());
+        assertEquals("Good", CleanlinessLevel.GOOD.getLabel());
+        assertTrue(CleanlinessLevel.POOR.toString().contains("Poor"));
+
+        assertEquals(CleanlinessLevel.FAIR, CleanlinessLevel.GOOD.deteriorate());
+        assertEquals(CleanlinessLevel.POOR, CleanlinessLevel.FAIR.deteriorate());
+        assertEquals(CleanlinessLevel.POOR, CleanlinessLevel.POOR.deteriorate());
+    }
+
+    @Test
+    void santaHouseSingletonIsAlwaysClosedAndUnenterable() throws VillageException {
+        SantaHouse house = SantaHouse.getInstance();
+        assertSame(house, SantaHouse.getInstance());
+
+        ChristmasElf elf = new ChristmasElf("Elf", Gender.MALE, 100, 10, 10, 20);
+        assertFalse(house.canAdmit(elf));
+        house.setOpen(true);
+        assertFalse(house.isOpen());
+        assertThrows(UnauthorizedException.class, () -> house.admit(elf));
+        assertFalse(house.needsMaintenance());
+        assertThrows(MaintenanceException.class, house::maintain);
+        assertDoesNotThrow(house::performActivities);
+        assertTrue(house.displayDetails().contains("Santa's House"));
+    }
+
+    @Test
+    void deteriorateCleanlinessPublicMethodHandlesSteps() {
+        Workshop workshop = new Workshop("Cleanliness", 50.0, 2, CleanlinessLevel.GOOD, true);
+
+        workshop.deteriorateCleanliness(-2);
+        workshop.deteriorateCleanliness(0);
+        assertEquals(CleanlinessLevel.GOOD, workshop.getCleanliness());
+
+        workshop.deteriorateCleanliness(1);
+        assertEquals(CleanlinessLevel.FAIR, workshop.getCleanliness());
+
+        workshop.deteriorateCleanliness(2);
+        assertEquals(CleanlinessLevel.POOR, workshop.getCleanliness());
+    }
 }

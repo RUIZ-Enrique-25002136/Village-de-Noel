@@ -9,10 +9,29 @@ import Village.Character.Humanoid;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
+/**
+ * Terrain de jeu public permettant aux personnages divertissables, fantastiques
+ * ou humanoïdes de se divertir.
+ * <p>
+ * Se salit plus rapidement que les autres bâtiments selon {@code dirtRate}.
+ * </p>
+ */
 public class Playground extends Building {
+    /** Taux de dégradation de la propreté par défaut. */
     public static final int DEFAULT_DIRT_RATE = 2;
     private final int dirtRate;
 
+    /**
+     * Construit un terrain de jeu avec un taux de salissure personnalisé.
+     *
+     * @param name        nom du terrain
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     * @param dirtRate    nombre d'étapes de dégradation par session (>= 1)
+     * @throws IllegalArgumentException si {@code dirtRate < 1}
+     */
     public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, int dirtRate) {
         super(name, area, capacity, cleanliness, open);
         if (dirtRate < 1) {
@@ -21,10 +40,20 @@ public class Playground extends Building {
         this.dirtRate = dirtRate;
     }
 
+    /**
+     * Construit un terrain de jeu avec le taux de salissure par défaut ({@value #DEFAULT_DIRT_RATE}).
+     *
+     * @param name        nom du terrain
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     */
     public Playground(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         this(name, area, capacity, cleanliness, open, DEFAULT_DIRT_RATE);
     }
 
+    /** @return le nombre d'étapes de dégradation appliquées à chaque activité */
     public int getDirtRate() {
         return dirtRate;
     }

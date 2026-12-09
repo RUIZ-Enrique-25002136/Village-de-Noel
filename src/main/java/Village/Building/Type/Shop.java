@@ -10,14 +10,31 @@ import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 /**
- * Toy shop serving as an entertainment venue.
- * Closed by default and forbidden to creatures.
+ * Boutique de jouets servant de lieu de divertissement.
+ * Fermée par défaut et interdite aux créatures.
  */
 public class Shop extends Building {
+    /**
+     * Construit une boutique de jouets fermée par défaut.
+     *
+     * @param name        nom de la boutique
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     */
     public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness) {
         super(name, area, capacity, cleanliness, false);
     }
 
+    /**
+     * Construit une boutique de jouets avec un état d'ouverture explicite.
+     *
+     * @param name        nom de la boutique
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     */
     public Shop(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         super(name, area, capacity, cleanliness, open);
     }

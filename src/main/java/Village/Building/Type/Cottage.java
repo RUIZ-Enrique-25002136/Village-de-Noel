@@ -10,15 +10,37 @@ import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 
+/**
+ * Chalet de repos réservé aux {@link Humanoid}s.
+ * <p>
+ * Peut être restreint à un genre fixe, ou s'aligner dynamiquement sur le genre
+ * du premier occupant vivant lorsqu'il est flexible ({@code allowedGender == null}).
+ * </p>
+ */
 public class Cottage extends Building {
     private static final int REST_FATIGUE_RECOVERY = 20;
     private final Gender allowedGender;
 
+    /**
+     * Construit un chalet de repos.
+     *
+     * @param name          nom du chalet
+     * @param area          superficie
+     * @param capacity      capacité d'accueil
+     * @param cleanliness   niveau de propreté initial
+     * @param open          ouverture initiale
+     * @param allowedGender genre autorisé (ou {@code null} pour un chalet mixte adaptatif)
+     */
     public Cottage(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open, Gender allowedGender) {
         super(name, area, capacity, cleanliness, open);
         this.allowedGender = allowedGender;
     }
 
+    /**
+     * Détermine le genre actuellement autorisé dans le chalet.
+     *
+     * @return le genre fixé, celui du premier occupant vivant, ou {@code null} si libre
+     */
     public Gender getAllowedGender() {
         if (allowedGender != null) {
             return allowedGender;

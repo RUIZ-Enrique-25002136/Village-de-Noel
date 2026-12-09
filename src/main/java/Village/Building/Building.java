@@ -16,6 +16,15 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Classe abstraite racine représentant un bâtiment du Village de Noël.
+ * <p>
+ * Gère la capacité d'accueil, l'ouverture/fermeture, le niveau de propreté
+ * ({@link CleanlinessLevel}), l'admission/expulsion des occupants avec synchronisation
+ * bidirectionnelle sur {@link Character#getOccupes()}, ainsi que le déballage des
+ * décorateurs ({@link PranksterElfDecorator}).
+ * </p>
+ */
 public abstract class Building implements Iterable<Character> {
     protected String name;
     protected double area;
@@ -24,6 +33,15 @@ public abstract class Building implements Iterable<Character> {
     protected boolean open;
     protected ArrayList<Character> occupants;
 
+    /**
+     * Construit un bâtiment avec ses caractéristiques validées.
+     *
+     * @param name        nom non nul et non vide
+     * @param area        surface strictement positive et finie
+     * @param capacity    capacité maximale (>= 0)
+     * @param cleanliness niveau de propreté initial (par défaut {@link CleanlinessLevel#GOOD})
+     * @param open        indique si le bâtiment est initialement ouvert
+     */
     public Building(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Building name cannot be null or blank");
@@ -42,6 +60,14 @@ public abstract class Building implements Iterable<Character> {
         this.occupants = new ArrayList<>();
     }
 
+    /**
+     * Admet un personnage dans le bâtiment après vérification de toutes les préconditions
+     * (ouverture, vie, absence de doublon, type autorisé et capacité disponible).
+     * <p>Retire automatiquement le personnage de son bâtiment précédent le cas échéant.</p>
+     *
+     * @param character le personnage à admettre
+     * @throws VillageException si l'admission est refusée ou le bâtiment plein
+     */
     public final void admit(Character character) throws VillageException {
         if (character == null) {
             throw new UnauthorizedException("Character cannot be null");
@@ -112,12 +138,22 @@ public abstract class Building implements Iterable<Character> {
         return cleanliness.needsMaintenance();
     }
 
+    /**
+     * Dégrade la propreté du bâtiment d'un nombre donné d'étapes.
+     *
+     * @param steps nombre d'étapes de dégradation
+     */
     public void deteriorateCleanliness(int steps) {
         for (int i = 0; i < steps; i++) {
             this.cleanliness = this.cleanliness.deteriorate();
         }
     }
 
+    /**
+     * Retire tous les occupants morts (ou nuls) du bâtiment et réinitialise leur référence {@code occupes}.
+     *
+     * @return la liste des personnages retirés
+     */
     public List<Character> removeDeadOccupants() {
         List<Character> removed = new ArrayList<>();
         Iterator<Character> iterator = occupants.iterator();
@@ -136,6 +172,11 @@ public abstract class Building implements Iterable<Character> {
         return removed;
     }
 
+    /**
+     * Effectue la maintenance du bâtiment (nettoyage à {@link CleanlinessLevel#GOOD}).
+     *
+     * @throws MaintenanceException si le bâtiment n'est pas vide ou est déjà propre
+     */
     public void maintain() throws MaintenanceException {
         removeDeadOccupants();
         if (!occupants.isEmpty()) {
@@ -147,8 +188,18 @@ public abstract class Building implements Iterable<Character> {
         this.cleanliness = CleanlinessLevel.GOOD;
     }
 
+    /**
+     * Exécute les activités propres à ce type de bâtiment.
+     *
+     * @throws VillageException en cas d'erreur métier durant l'activité
+     */
     public abstract void performActivities() throws VillageException;
 
+    /**
+     * Retourne les occupants de type {@link Humanoid} actuellement présents.
+     *
+     * @return la liste des humanoïdes occupants
+     */
     public ArrayList<Humanoid> getHumanoid(){
         ArrayList<Humanoid> humanoids = new ArrayList<>();
             for (Character c: occupants ){

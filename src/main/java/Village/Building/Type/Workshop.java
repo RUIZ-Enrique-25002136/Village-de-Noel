@@ -9,9 +9,21 @@ import Village.Character.Types.ChristmasFairy;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
+/**
+ * Atelier de fabrication de jouets accueillant les {@link ChristmasElf} et {@link ChristmasFairy}.
+ */
 public class Workshop extends Building {
     private static final int WORK_FATIGUE_COST = 10;
 
+    /**
+     * Construit un atelier de jouets.
+     *
+     * @param name        nom de l'atelier
+     * @param area        superficie
+     * @param capacity    capacité d'accueil
+     * @param cleanliness niveau de propreté initial
+     * @param open        ouverture initiale
+     */
     public Workshop(String name, double area, int capacity, CleanlinessLevel cleanliness, boolean open) {
         super(name, area, capacity, cleanliness, open);
     }
