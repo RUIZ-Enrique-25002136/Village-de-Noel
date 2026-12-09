@@ -192,11 +192,10 @@ public abstract class Character {
     }
 
     public void moveToBuiliding(Building building) throws VillageException {
-        if (building != null && building.canAdmit(this)) {
-            if (this.occupes != null) {
-                this.occupes.admit(this);
+            if (building != null) {
+                building.admit(this);
             }
-        }
+
     }
 
 }

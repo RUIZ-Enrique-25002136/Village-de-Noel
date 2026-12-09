@@ -1,5 +1,6 @@
 package Village;
 
+import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Building.Building;
 import Village.Building.Type.Reserve;
@@ -45,7 +46,7 @@ public class SantaVillage {
             Reserve reserve = reserves.get(r.nextInt(reserves.size()));
             try {
                 int remain = reserve.getMaxFoodCapacity() - reserve.getTotalFoodCount();
-                reserve.addFood(Food.randomFood(), r.nextInt(remain));
+                if(remain > 0) reserve.addFood(Food.randomFood(), r.nextInt(remain));
             } catch (VillageException e) {
                 throw new RuntimeException(e);
             }
@@ -129,38 +130,38 @@ public class SantaVillage {
             List<Humanoid> outsidesHumanoids = characters.stream()
                     .filter(Humanoid.class::isInstance)
                     .map(Humanoid.class::cast)
-                    .filter(h -> h.getOccupes() == null)
+                    .filter(h -> h.getOccupes() == null && h.isAlive())
                     .toList();
             if(outsidesHumanoids.isEmpty()) return;
             List<Creature> outsidesCreatures = characters.stream()
                     .filter(Creature.class::isInstance)
                     .map(Creature.class::cast)
-                    .filter(h -> h.getOccupes() == null)
+                    .filter(c -> c.getOccupes() == null && c.isAlive())
                     .toList();
             if(outsidesCreatures.isEmpty()) return;
             Humanoid h = outsidesHumanoids.get(r.nextInt(outsidesHumanoids.size()));
             Creature c = outsidesCreatures.get(r.nextInt(outsidesCreatures.size()));
             c.devour(h);
-            removeIfDead(c);
+            removeIfDead(h);
 
         }
         else {
             List<Humanoid> insideHumanoids = characters.stream()
                     .filter(Humanoid.class::isInstance)
                     .map(Humanoid.class::cast)
-                    .filter(h -> h.getOccupes() == b)
+                    .filter(h -> h.getOccupes() == b && h.isAlive())
                     .toList();
             if(insideHumanoids.isEmpty()) return;
             List<Creature> insidesCreatures = characters.stream()
                     .filter(Creature.class::isInstance)
                     .map(Creature.class::cast)
-                    .filter(h -> h.getOccupes() == b)
+                    .filter(c -> c.getOccupes() == b && c.isAlive())
                     .toList();
             if(insidesCreatures.isEmpty()) return;
             Humanoid h = insideHumanoids.get(r.nextInt(insideHumanoids.size()));
             Creature c = insidesCreatures.get(r.nextInt(insidesCreatures.size()));
             c.devour(h);
-            removeIfDead(c);
+            removeIfDead(h);
             b.removeDeadOccupants();
 
         }
@@ -182,7 +183,7 @@ public class SantaVillage {
 
             switch (r.nextInt(7)) {
                 case 0 -> {
-                    if (c instanceof Humanoid h) h.work();
+                    if (c instanceof Worker w) w.work();
                 }
                 case 1 -> c.eatFood(Food.randomFood());
                 case 2 -> {
