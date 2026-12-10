@@ -27,7 +27,7 @@ public class Main {
      * simulation automatique jusqu'à la fin.
      * </p>
      */
-    public static void main() {
+    public static void main() throws VillageException {
         if (Boolean.getBoolean("village.auto")) {
             runAutoDemo();
             return;
@@ -35,7 +35,7 @@ public class Main {
         runInteractiveGame();
     }
 
-    private static void runAutoDemo() {
+    private static void runAutoDemo() throws VillageException {
         SantaVillage village = SantaVillage.createDefaultVillage();
         ConsoleView view = new ConsoleView();
         village.addObserver(view);

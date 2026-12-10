@@ -563,7 +563,7 @@ public class SantaVillage {
      * horloge, besoins autonomes, activités des bâtiments, farces, simulation
      * de la colonie de lycanthropes, événement aléatoire humoristique et vieillissement.
      */
-    public void simulateTick() {
+    public void simulateTick() throws VillageException {
         if (isGameOver()) {
             return;
         }
@@ -770,26 +770,6 @@ public class SantaVillage {
         if (c.isAlive()) return;
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
-    }
-
-    public void simulateStep() throws VillageException {
-        colony.increaseStepCount();
-        colony.pruneSolitaryLycanthropes();
-        System.out.println("\n>>> Simulation - step " + colony.getStepCount() + " <<<");
-        colony.checkAndCreateNewPacks();
-        if (colony.isMatingSeason() && !colony.getPacks().isEmpty()) {
-            System.out.println("mating season has arrived !");
-            for (Pack pack : new ArrayList<>(colony.getPacks())) {
-                if (pack != null) {
-                    pack.reproduce();
-                }
-            }
-        }
-        colony.ageSomeLycanthropes();
-        colony.generateRandomHowls();
-        colony.transformSomeToHumans();
-        colony.getPacks().get(r.nextInt(colony.getSolitaryLycanthropes().size())).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
-        colony.moveSolitary(colony.getPacks().get(r.nextInt(colony.getPacks().size())).getEnclosure());
     }
 
 }

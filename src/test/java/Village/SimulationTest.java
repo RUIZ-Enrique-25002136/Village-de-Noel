@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SimulationTest {
 
     @Test
-    void villageHasPrivateSantaAndClockTower() throws NoSuchFieldException, IllegalAccessException {
+    void villageHasPrivateSantaAndClockTower() throws NoSuchFieldException, IllegalAccessException, VillageException {
         SantaVillage village = SantaVillage.createDefaultVillage();
 
         Field santaField = SantaVillage.class.getDeclaredField("santa");
@@ -135,7 +135,7 @@ public class SimulationTest {
     }
 
     @Test
-    void lycanthropeSimulationIntegratesColonyPacksMatingAndCleanup() {
+    void lycanthropeSimulationIntegratesColonyPacksMatingAndCleanup() throws VillageException {
         SantaVillage village = SantaVillage.createDefaultVillage();
         int initialSteps = village.getLycanthropeColony().getStepCount();
         assertEquals(1, village.getLycanthropeColony().getPackCount());
@@ -164,7 +164,7 @@ public class SimulationTest {
     }
 
     @Test
-    void simulationBalanceActiveSantaWinsAndNeglectedVillageLoses() {
+    void simulationBalanceActiveSantaWinsAndNeglectedVillageLoses() throws VillageException {
         // Avec un Père Noël actif : la magie atteint le seuil et lance la tournée
         SantaVillage winningVillage = SantaVillage.createDefaultVillage();
         SimulationEngine autoEngine = new SimulationEngine(winningVillage, 0, 35);
@@ -181,7 +181,7 @@ public class SimulationTest {
     }
 
     @Test
-    void observerAndConsoleViewRenderCleanly() {
+    void observerAndConsoleViewRenderCleanly() throws VillageException {
         SantaVillage village = SantaVillage.createDefaultVillage();
         ConsoleView view = new ConsoleView();
         AtomicBoolean updated = new AtomicBoolean(false);
@@ -259,7 +259,7 @@ public class SimulationTest {
     }
 
     @Test
-    void newlyFormedPackReceivesEnclosureAndLooseWolvesReturn() {
+    void newlyFormedPackReceivesEnclosureAndLooseWolvesReturn() throws VillageException {
         SantaVillage village = SantaVillage.createDefaultVillage();
         village.simulateTick();
 

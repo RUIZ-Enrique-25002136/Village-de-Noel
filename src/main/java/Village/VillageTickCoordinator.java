@@ -162,7 +162,7 @@ final class VillageTickCoordinator {
                                        Consumer<Character> addCharacter,
                                        Consumer<Character> removeIfDead,
                                        Consumer<Building> funeralMeet,
-                                       Consumer<String> eventSink) {
+                                       Consumer<String> eventSink) throws VillageException {
         if (colony.getAllLycanthropes().isEmpty()) {
             return;
         }

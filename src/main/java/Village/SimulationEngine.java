@@ -67,7 +67,7 @@ public class SimulationEngine {
     /**
      * Exécute la boucle principale de simulation sans intervention du joueur.
      */
-    public void run() {
+    public void run() throws VillageException {
         if (village == null) {
             return;
         }
@@ -86,7 +86,7 @@ public class SimulationEngine {
      *
      * @return l'état final de la simulation
      */
-    public SimulationState runUntilGameOver() {
+    public SimulationState runUntilGameOver() throws VillageException {
         if (village == null) {
             return SimulationState.RUNNING;
         }
@@ -101,7 +101,7 @@ public class SimulationEngine {
      *
      * @return l'état final de la simulation
      */
-    public SimulationState runAutoSantaUntilGameOver() {
+    public SimulationState runAutoSantaUntilGameOver() throws VillageException {
         if (village == null) {
             return SimulationState.RUNNING;
         }
