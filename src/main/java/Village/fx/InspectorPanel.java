@@ -197,7 +197,7 @@ public class InspectorPanel extends VBox {
             cleanBtn.getStyleClass().add("btn-action");
             cleanBtn.setMaxWidth(Double.MAX_VALUE);
             cleanBtn.setGraphic(VillageIcons.createActionIcon(VillageIcons.ActionKind.CLEAN, 14, Color.web("#7fd8ff")));
-            cleanBtn.setDisable(!canAct);
+            cleanBtn.setDisable(!canAct || !b.isOpen());
             cleanBtn.setOnAction(e -> callbacks.onMaintainBuilding(b));
             card.getChildren().add(cleanBtn);
         }
@@ -251,10 +251,12 @@ public class InspectorPanel extends VBox {
             HBox.setHgrow(foodCombo, Priority.ALWAYS);
             foodCombo.setMaxWidth(Double.MAX_VALUE);
 
-            Button deliverBtn = new Button("+10");
+            int remaining = Math.max(0, res.getMaxFoodCapacity() - res.getTotalFoodCount());
+            int qty = Math.min(10, remaining);
+            Button deliverBtn = new Button("+" + qty);
             deliverBtn.getStyleClass().add("btn-gold");
-            deliverBtn.setDisable(!canAct || res.getTotalFoodCount() >= res.getMaxFoodCapacity());
-            deliverBtn.setOnAction(e -> callbacks.onFeedReserve(res, foodCombo.getValue(), 10));
+            deliverBtn.setDisable(!canAct || qty <= 0);
+            deliverBtn.setOnAction(e -> callbacks.onFeedReserve(res, foodCombo.getValue(), qty));
             restockRow.getChildren().addAll(foodCombo, deliverBtn);
             stockCard.getChildren().add(restockRow);
 

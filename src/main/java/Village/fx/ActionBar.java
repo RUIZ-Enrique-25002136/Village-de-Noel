@@ -82,7 +82,8 @@ public class ActionBar extends HBox {
 
         boolean anyNeedsClean = village.getBuildings().stream()
                 .anyMatch(b -> b.isOpen() && b.needsMaintenance());
-        cleanBtn.setDisable(!canAct || (!anyNeedsClean && (selectedBuilding == null || !selectedBuilding.needsMaintenance())));
+        boolean selectedCanClean = selectedBuilding != null && selectedBuilding.isOpen() && selectedBuilding.needsMaintenance();
+        cleanBtn.setDisable(!canAct || (!anyNeedsClean && !selectedCanClean));
         feedBtn.setDisable(!canAct);
         boostBtn.setDisable(!canAct || village.getCharacters().isEmpty());
         transferBtn.setDisable(!canAct || village.getCharacters().isEmpty());

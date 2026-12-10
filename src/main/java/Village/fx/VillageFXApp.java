@@ -44,11 +44,17 @@ public class VillageFXApp extends Application {
         scene.getStylesheets().add(cssUrl);
 
         scene.setOnKeyPressed(e -> {
+            if (fxView.isModalOpen()) {
+                return;
+            }
             if (e.getCode() == KeyCode.SPACE) {
                 fxView.performNextTick();
                 e.consume();
             } else if (e.getCode() == KeyCode.J) {
                 fxView.performJoke();
+                e.consume();
+            } else if (e.getCode() == KeyCode.R) {
+                fxView.resetGame();
                 e.consume();
             } else if (e.getCode() == KeyCode.DIGIT1) {
                 fxView.selectInspectorTab(0);

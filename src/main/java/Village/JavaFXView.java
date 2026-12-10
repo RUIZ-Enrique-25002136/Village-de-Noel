@@ -213,7 +213,6 @@ public class JavaFXView implements VillageObserver, VillageView {
         }
         Runnable task = () -> {
             this.village = village;
-            recordTurnEvents(village);
             refreshAllUI();
             if (village.isGameOver() && !gameOverOverlayShown) {
                 gameOverOverlayShown = true;
@@ -485,7 +484,19 @@ public class JavaFXView implements VillageObserver, VillageView {
         performNextTick();
     }
 
-    private void resetGame() {
+    /**
+     * Indique si un dialogue modal ou un écran de fin de partie est actuellement affiché.
+     *
+     * @return {@code true} si la couche modale est visible
+     */
+    public boolean isModalOpen() {
+        return modalLayer != null && modalLayer.isVisible();
+    }
+
+    /**
+     * Réinitialise la partie avec un nouveau village par défaut.
+     */
+    public void resetGame() {
         stopAutoAi();
         logHistory.clear();
         lastRecordedTick = -1;
@@ -508,6 +519,7 @@ public class JavaFXView implements VillageObserver, VillageView {
 
     private void refreshAllUI() {
         if (!uiInitialized || village == null) return;
+        recordTurnEvents(village);
         headerBar.render(village);
         mapCanvas.updateVillage(village);
         mapCanvas.setSelectedBuilding(selectedBuilding);
@@ -518,15 +530,16 @@ public class JavaFXView implements VillageObserver, VillageView {
     private void recordTurnEvents(SantaVillage v) {
         int tick = v.getTickCount();
         List<String> events = v.getLastTickEvents();
-        if (tick != lastRecordedTick) {
+        if (events.isEmpty() && tick == 0) {
+            return;
+        }
+        if (tick != lastRecordedTick || logHistory.isEmpty()) {
             lastRecordedTick = tick;
-            if (!events.isEmpty() || tick > 0) {
-                logHistory.addFirst(new InspectorPanel.TurnLogEntry(tick, v.getVillageTime(), new ArrayList<>(events)));
-                while (logHistory.size() > 40) {
-                    logHistory.removeLast();
-                }
+            logHistory.addFirst(new InspectorPanel.TurnLogEntry(tick, v.getVillageTime(), new ArrayList<>(events)));
+            while (logHistory.size() > 40) {
+                logHistory.removeLast();
             }
-        } else if (!logHistory.isEmpty() && !events.isEmpty()) {
+        } else if (!events.isEmpty()) {
             logHistory.removeFirst();
             logHistory.addFirst(new InspectorPanel.TurnLogEntry(tick, v.getVillageTime(), new ArrayList<>(events)));
         }

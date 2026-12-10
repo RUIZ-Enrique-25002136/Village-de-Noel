@@ -4,7 +4,6 @@ import Village.Building.Building;
 import Village.Building.Type.Reserve;
 import Village.Character.Attributes.Food;
 import Village.Character.Character;
-import Village.ChristmasHumor;
 import Village.SantaVillage;
 import Village.SimulationState;
 import javafx.animation.FadeTransition;

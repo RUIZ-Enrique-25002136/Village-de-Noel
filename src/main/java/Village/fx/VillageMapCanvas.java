@@ -257,6 +257,9 @@ public class VillageMapCanvas extends Pane {
         for (Building b : village.getBuildings()) {
             slots.add(new BuildingSlot(b));
         }
+        if (getWidth() > 10 && getHeight() > 10) {
+            layoutBuildings(getWidth(), getHeight());
+        }
     }
 
     private void updateAndRender(double dt) {
