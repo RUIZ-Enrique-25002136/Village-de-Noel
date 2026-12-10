@@ -17,6 +17,7 @@ import Village.LycanthropeRessources.Attributes.AgeCategory;
 import Village.LycanthropeRessources.Colony;
 import Village.LycanthropeRessources.Pack;
 import Village.Simulation.SimulationState;
+import Village.Sorting.Algorithm.QuickSort;
 import Village.Sorting.Criteria.BuildingSortCriteria;
 import Village.Sorting.Criteria.CharacterSortCriteria;
 import Village.Sorting.Algorithm.MergeSort;
@@ -829,8 +830,11 @@ public class SantaVillage {
         sortingStrategy.sort(copy, comparator);
         return copy;
     }
-}
 
+    public SortingStrategy getSortingStrategy() {
+        return sortingStrategy;
+    }
+}
 
 
 
