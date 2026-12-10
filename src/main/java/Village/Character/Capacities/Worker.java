@@ -11,6 +11,10 @@ public interface Worker {
     /** Interrompt le travail et place généralement le personnage au repos. */
     void stopWorking();
 
-    /** @return {@code true} si le personnage est actuellement en train de travailler */
+    /**
+     * Indique si le personnage est actuellement en train de travailler.
+     *
+     * @return {@code true} si le personnage est actuellement en train de travailler
+     */
     boolean isWorking();
 }

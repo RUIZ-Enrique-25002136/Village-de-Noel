@@ -7,6 +7,7 @@ import Village.Exceptions.VillageException;
  * en raison de règles d'accès ou d'arguments invalides.
  */
 public class UnauthorizedException extends VillageException {
+    private static final long serialVersionUID = 1L;
     /**
      * Construit l'exception avec le motif du refus.
      *

@@ -29,9 +29,10 @@ public class ChristmasFairy extends Humanoid implements Worker, FantasticBeing {
         }
 
     /** Interrompt le travail et place la fée au repos. */
-    public void stopWorking(){
-            working = false;
-            rest();
+    @Override
+    public void stopWorking() {
+        working = false;
+        rest();
     }
 
     @Override

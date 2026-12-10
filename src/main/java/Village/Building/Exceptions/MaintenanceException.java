@@ -7,6 +7,7 @@ import Village.Exceptions.VillageException;
  * ou lorsqu'un bâtiment nécessite un entretien avant de poursuivre ses activités.
  */
 public class MaintenanceException extends VillageException {
+    private static final long serialVersionUID = 1L;
     /**
      * Construit l'exception avec la raison de l'échec ou du besoin de maintenance.
      *

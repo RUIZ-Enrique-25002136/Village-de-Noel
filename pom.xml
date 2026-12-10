@@ -41,7 +41,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>Village.fx.VillageFXApp</mainClass>
+                    <mainClass>Village.JavaFx.VillageFXApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>

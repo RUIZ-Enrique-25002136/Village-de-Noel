@@ -7,9 +7,10 @@ import Village.Character.Attributes.Food;
 import Village.Character.Character;
 import Village.Character.Types.*;
 import Village.LycanthropeRessources.AlphaCouple;
-import Village.LycanthropeRessources.Colony;
 import Village.LycanthropeRessources.Attributes.DominationRank;
+import Village.LycanthropeRessources.Colony;
 import Village.LycanthropeRessources.Pack;
+import Village.Sorting.Criteria.CharacterSortCriteria;
 import Village.SantaVillage;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -23,17 +24,63 @@ import java.util.*;
  * Panneau latéral d'inspection à 4 onglets en pilules :
  * Bâtiment, Habitants, Colonie (Lycanthropes) et Journal des événements.
  */
-public class InspectorPanel extends VBox {
+public final class InspectorPanel extends VBox {
 
+    /**
+     * Contrats de rappel utilisés par le panneau d'inspection pour déclencher les actions
+     * sur le contrôleur JavaFX.
+     */
     public interface Callbacks {
+        /**
+         * Sélectionne un bâtiment dans la vue.
+         *
+         * @param b bâtiment sélectionné
+         */
         void onSelectBuilding(Building b);
+
+        /**
+         * Déclenche le nettoyage du bâtiment indiqué.
+         *
+         * @param b bâtiment à entretenir
+         */
         void onMaintainBuilding(Building b);
+
+        /**
+         * Approvisionne une réserve alimentaire.
+         *
+         * @param r        réserve cible
+         * @param food     aliment à livrer
+         * @param quantity quantité à ajouter
+         */
         void onFeedReserve(Reserve r, Food food, int quantity);
+
+        /**
+         * Augmente la magie de Noël d'un personnage.
+         *
+         * @param c personnage bénéficiaire
+         */
         void onBoostCharacter(Character c);
+
+        /**
+         * Ouvre la fenêtre de transfert pour un personnage.
+         *
+         * @param c personnage à déplacer
+         */
         void onTransferCharacter(Character c);
+
+        /**
+         * Apaise l'ensemble de la colonie de lycanthropes.
+         */
         void onSootheWolves();
     }
 
+    /**
+     * Entrée immuable du journal d'un tour de simulation.
+     *
+     * @param tick   numéro du tour
+     * @param time   heure affichée par la Tour de l'Horloge
+     * @param events liste des événements survenus durant ce tour
+     */
     public record TurnLogEntry(int tick, String time, List<String> events) {
     }
 
@@ -75,6 +122,11 @@ public class InspectorPanel extends VBox {
     private Character selectedCharacter;
     private List<TurnLogEntry> logHistory = Collections.emptyList();
 
+    /**
+     * Construit le panneau latéral d'inspection avec ses 4 onglets.
+     *
+     * @param callbacks gestionnaires d'actions utilisateur
+     */
     public InspectorPanel(Callbacks callbacks) {
         this.callbacks = callbacks;
         getStyleClass().add("inspector-panel");
@@ -107,6 +159,11 @@ public class InspectorPanel extends VBox {
         updateTabStyles();
     }
 
+    /**
+     * Active l'onglet correspondant à l'indice spécifié (0 à 3) et reconstruit son contenu.
+     *
+     * @param index indice de l'onglet cible
+     */
     public void selectTab(int index) {
         if (index >= 0 && index < 4) {
             this.activeTab = index;
@@ -115,10 +172,22 @@ public class InspectorPanel extends VBox {
         }
     }
 
+    /**
+     * Mémorise le personnage sélectionné afin de le mettre en évidence dans les listes.
+     *
+     * @param selectedCharacter le personnage sélectionné (ou {@code null})
+     */
     public void setSelectedCharacter(Character selectedCharacter) {
         this.selectedCharacter = selectedCharacter;
     }
 
+    /**
+     * Met à jour les données affichées dans l'onglet actif du panneau d'inspection.
+     *
+     * @param village          modèle du village
+     * @param selectedBuilding bâtiment sélectionné sur la carte
+     * @param logHistory       historique des tours pour l'onglet Journal
+     */
     public void render(SantaVillage village, Building selectedBuilding, List<TurnLogEntry> logHistory) {
         this.village = village;
         this.selectedBuilding = selectedBuilding;
@@ -335,10 +404,8 @@ public class InspectorPanel extends VBox {
             rebuildContent();
         });
 
-        List<Character> filtered = village.getCharacters().stream()
-                .filter(Character::isAlive)
+        List<Character> filtered = sortedAliveCharacters().stream()
                 .filter(this::matchesFilter)
-                .sorted(comparatorForSort())
                 .toList();
 
         Label countLbl = new Label(filtered.size() + " affichés");
@@ -365,12 +432,12 @@ public class InspectorPanel extends VBox {
         };
     }
 
-    private Comparator<Character> comparatorForSort() {
+    private List<Character> sortedAliveCharacters() {
         return switch (activeSort) {
-            case MAGIC_ASC -> Comparator.comparingInt(Character::getChristmasMagic);
-            case HUNGER_DESC -> Comparator.comparingInt(Character::getHunger).reversed();
-            case FATIGUE_DESC -> Comparator.comparingInt(Character::getFatigue).reversed();
-            case NAME_ASC -> Comparator.comparing(Character::getName, String.CASE_INSENSITIVE_ORDER);
+            case MAGIC_ASC -> village.getSortedAliveCharacters(CharacterSortCriteria.CHRISTMAS_MAGIC, true);
+            case HUNGER_DESC -> village.getSortedAliveCharacters(CharacterSortCriteria.HUNGER, false);
+            case FATIGUE_DESC -> village.getSortedAliveCharacters(CharacterSortCriteria.FATIGUE, false);
+            case NAME_ASC -> village.getSortedAliveCharacters(CharacterSortCriteria.NAME, true);
         };
     }
 

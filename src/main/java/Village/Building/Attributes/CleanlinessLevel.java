@@ -19,12 +19,20 @@ public enum CleanlinessLevel {
         this.label = label;
     }
 
-    /** @return le libellé lisible du niveau de propreté */
+    /**
+     * Retourne le libellé lisible du niveau de propreté.
+     *
+     * @return le libellé lisible du niveau de propreté
+     */
     public String getLabel() {
         return label;
     }
 
-    /** @return le score numérique associé (0 à 2) */
+    /**
+     * Retourne le score numérique associé (0 à 2).
+     *
+     * @return le score numérique associé (0 à 2)
+     */
     public int getScore() {
         return score;
     }

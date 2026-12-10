@@ -1,14 +1,12 @@
 package Village;
 
-import Village.Building.Type.ClockTower;
-import Village.Building.Type.SantaHouse;
-import Village.Character.Capacities.Worker;
-import Village.Character.Character;
 import Village.Building.Building;
 import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
+import Village.Character.Capacities.Worker;
+import Village.Character.Character;
 import Village.Character.Types.SantaClausSingleton;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
@@ -28,9 +26,6 @@ import Village.Exceptions.VillageException;
 
 import java.time.LocalTime;
 import java.util.*;
-import java.util.stream.Collectors;
-
-import java.util.Random;
 
 /**
  * Représente le modèle central du Village du Père Noël.
@@ -60,10 +55,6 @@ public class SantaVillage {
     private ArrayList<Building> buildings = new ArrayList<>();
     /** Liste des personnages enregistrés dans le village. */
     private ArrayList<Character> characters = new ArrayList<>();
-    /** Capacité maximale de référence du village. */
-    private static final int MAX_CAPACITY = 100;
-    /** Surface maximale de référence du village. */
-    private static final int MAX_AREA = 100;
     /** Générateur pseudo-aléatoire partagé pour les événements du village. */
     private final static Random r = new Random();
     /** Observateurs notifiés lors des mises à jour du village. */
@@ -89,15 +80,28 @@ public class SantaVillage {
     private boolean lycanthropesSoothedThisTurn = false;
     /** Journal humoristique des événements du dernier tour. */
     private final List<String> lastTickEvents = new ArrayList<>();
-    // SantaVillage.java
+    /** Stratégie de tri active pour les requêtes ordonnées sur le village. */
     private SortingStrategy sortingStrategy = new MergeSort();
 
+    /**
+     * Retourne la stratégie de tri actuellement configurée.
+     *
+     * @return la stratégie de tri courante
+     */
+    public SortingStrategy getSortingStrategy() {
+        return sortingStrategy;
+    }
+
+    /**
+     * Modifie la stratégie de tri utilisée par les méthodes de tri du village.
+     *
+     * @param sortingStrategy nouvelle stratégie de tri (ignorée si {@code null})
+     */
     public void setSortingStrategy(SortingStrategy sortingStrategy) {
         if (sortingStrategy != null) {
             this.sortingStrategy = sortingStrategy;
         }
     }
-// Puis remplacer tous les SortingStrategy.sort(...) par sortingStrategy.sort(...)
 
     /**
      * Construit un village vide avec les seuils d'équilibre par défaut
@@ -257,12 +261,29 @@ public class SantaVillage {
     // Actions encapsulées du Père Noël (instance privée représentant le joueur)
     // =========================================================================
 
-    /** @return le nombre d'actions restantes au Père Noël pour ce tour */
+    /**
+     * Indique si le Père Noël a déjà raconté sa blague gratuite lors du tour courant.
+     *
+     * @return {@code true} si le quota de blague du tour est épuisé
+     */
+    public boolean isJokeUsedThisTurn() {
+        return jokeUsedThisTurn;
+    }
+
+    /**
+     * Retourne le nombre d'actions restantes au Père Noël pour ce tour.
+     *
+     * @return le nombre d'actions restantes au Père Noël pour ce tour
+     */
     public int getSantaActionsLeft() {
         return santa.getActionsLeft();
     }
 
-    /** @return {@code true} si le Père Noël dispose encore d'au moins une action */
+    /**
+     * Indique si le Père Noël dispose encore d'au moins une action pour le tour courant.
+     *
+     * @return {@code true} si le Père Noël dispose encore d'au moins une action
+     */
     public boolean canSantaAct() {
         return santa.canAct();
     }
@@ -461,62 +482,110 @@ public class SantaVillage {
         return clockTower.computeTotalMagicFromCharacters(characters);
     }
 
-    /** @return l'heure formatée affichée par la Tour de l'Horloge */
+    /**
+     * Retourne l'heure formatée affichée par la Tour de l'Horloge.
+     *
+     * @return l'heure formatée affichée par la Tour de l'Horloge
+     */
     public String getVillageTime() {
         return clockTower.giveTime();
     }
 
-    /** @return les détails complets de la Tour de l'Horloge */
+    /**
+     * Retourne les détails complets de la Tour de l'Horloge.
+     *
+     * @return les détails complets de la Tour de l'Horloge
+     */
     public String getClockTowerSummary() {
         return clockTower.displayDetails();
     }
 
-    /** @return l'état courant de la simulation */
+    /**
+     * Retourne l'état courant de la simulation.
+     *
+     * @return l'état courant de la simulation
+     */
     public SimulationState getState() {
         return state;
     }
 
-    /** @return {@code true} si la partie est terminée (victoire ou défaite) */
+    /**
+     * Indique si la partie est terminée (victoire ou défaite).
+     *
+     * @return {@code true} si la partie est terminée (victoire ou défaite)
+     */
     public boolean isGameOver() {
         return state != SimulationState.RUNNING;
     }
 
-    /** @return {@code true} si la tournée du Père Noël a décollé */
+    /**
+     * Indique si la tournée du Père Noël a décollé.
+     *
+     * @return {@code true} si la tournée du Père Noël a décollé
+     */
     public boolean isSleighLaunched() {
         return sleighLaunched;
     }
 
-    /** @return le nombre de tours exécutés */
+    /**
+     * Retourne le nombre de tours exécutés depuis le début de la simulation.
+     *
+     * @return le nombre de tours exécutés
+     */
     public int getTickCount() {
         return tickCount;
     }
 
-    /** @return le seuil de magie requis pour gagner */
+    /**
+     * Retourne le seuil de magie requis pour déclencher la victoire.
+     *
+     * @return le seuil de magie requis pour gagner
+     */
     public int getVictoryMagicThreshold() {
         return victoryMagicThreshold;
     }
 
-    /** @return le seuil de magie provoquant la défaite */
+    /**
+     * Retourne le seuil de magie provoquant la défaite.
+     *
+     * @return le seuil de magie provoquant la défaite
+     */
     public int getDefeatMagicThreshold() {
         return defeatMagicThreshold;
     }
 
-    /** @return une vue non modifiable des bâtiments du village */
+    /**
+     * Retourne une vue non modifiable des bâtiments du village.
+     *
+     * @return une vue non modifiable des bâtiments du village
+     */
     public List<Building> getBuildings() {
         return Collections.unmodifiableList(buildings);
     }
 
-    /** @return une vue non modifiable des personnages du village */
+    /**
+     * Retourne une vue non modifiable des personnages du village.
+     *
+     * @return une vue non modifiable des personnages du village
+     */
     public List<Character> getCharacters() {
         return Collections.unmodifiableList(characters);
     }
 
-    /** @return la colonie de lycanthropes du village */
+    /**
+     * Retourne la colonie de lycanthropes du village.
+     *
+     * @return la colonie de lycanthropes du village
+     */
     public Colony getLycanthropeColony() {
         return lycanthropeColony;
     }
 
-    /** @return la liste non modifiable des événements survenus au dernier tour */
+    /**
+     * Retourne la liste non modifiable des événements survenus au dernier tour.
+     *
+     * @return la liste non modifiable des événements survenus au dernier tour
+     */
     public List<String> getLastTickEvents() {
         return Collections.unmodifiableList(lastTickEvents);
     }
@@ -582,6 +651,8 @@ public class SantaVillage {
      * Exécute un tour (tick) complet de simulation sur le village :
      * horloge, besoins autonomes, activités des bâtiments, farces, simulation
      * de la colonie de lycanthropes, événement aléatoire humoristique et vieillissement.
+     *
+     * @throws VillageException en cas d'erreur métier durant la simulation du tour
      */
     public void simulateTick() throws VillageException {
         if (isGameOver()) {
@@ -706,43 +777,38 @@ public class SantaVillage {
      * @param b le bâtiment concerné, ou {@code null} pour une rencontre en extérieur
      */
     public void funeralMeet(Building b) {
-        if (r.nextInt(100) > 50) {
+        if (r.nextInt(100) <= 50) {
+            return;
+        }
+        List<Humanoid> humanoids = characters.stream()
+                .filter(Humanoid.class::isInstance)
+                .map(Humanoid.class::cast)
+                .filter(h -> h.getOccupes() == b && h.isAlive())
+                .toList();
+        if (humanoids.isEmpty()) {
+            return;
+        }
+        List<Creature> creatures = characters.stream()
+                .filter(Creature.class::isInstance)
+                .map(Creature.class::cast)
+                .filter(c -> c.getOccupes() == b && c.isAlive())
+                .toList();
+        if (creatures.isEmpty()) {
+            return;
+        }
+
+        Humanoid victim = humanoids.get(r.nextInt(humanoids.size()));
+        Creature predator = creatures.get(r.nextInt(creatures.size()));
+        if (predator.devour(victim)) {
             if (b == null) {
-                List<Humanoid> outsidesHumanoids = characters.stream()
-                        .filter(Humanoid.class::isInstance)
-                        .map(Humanoid.class::cast)
-                        .filter(h -> h.getOccupes() == null && h.isAlive())
-                        .toList();
-                if (outsidesHumanoids.isEmpty()) return;
-                List<Creature> outsidesCreatures = characters.stream()
-                        .filter(Creature.class::isInstance)
-                        .map(Creature.class::cast)
-                        .filter(c -> c.getOccupes() == null && c.isAlive())
-                        .toList();
-                if (outsidesCreatures.isEmpty()) return;
-                Humanoid h = outsidesHumanoids.get(r.nextInt(outsidesHumanoids.size()));
-                Creature c = outsidesCreatures.get(r.nextInt(outsidesCreatures.size()));
-                if (c.devour(h)) outsidesHumanoids.forEach(Humanoid::witnessFatalEncounter);
-                removeIfDead(h);
+                humanoids.forEach(Humanoid::witnessFatalEncounter);
             } else {
-                List<Humanoid> insideHumanoids = characters.stream()
-                        .filter(Humanoid.class::isInstance)
-                        .map(Humanoid.class::cast)
-                        .filter(h -> h.getOccupes() == b && h.isAlive())
-                        .toList();
-                if (insideHumanoids.isEmpty()) return;
-                List<Creature> insidesCreatures = characters.stream()
-                        .filter(Creature.class::isInstance)
-                        .map(Creature.class::cast)
-                        .filter(c -> c.getOccupes() == b && c.isAlive())
-                        .toList();
-                if (insidesCreatures.isEmpty()) return;
-                Humanoid h = insideHumanoids.get(r.nextInt(insideHumanoids.size()));
-                Creature c = insidesCreatures.get(r.nextInt(insidesCreatures.size()));
-                if (c.devour(h)) handleFatalEncounter(b);
-                removeIfDead(h);
-                b.removeDeadOccupants();
+                handleFatalEncounter(b);
             }
+        }
+        removeIfDead(victim);
+        if (b != null) {
+            b.removeDeadOccupants();
         }
     }
 
@@ -793,45 +859,101 @@ public class SantaVillage {
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
     }
+    /**
+     * Retourne une copie triée de tous les personnages du village.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     * @return la liste triée des personnages
+     */
     public List<Character> getSortedCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         return sortCopy(characters, criteria.comparator(ascending));
     }
 
+    /**
+     * Retourne une copie triée des personnages vivants du village.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     * @return la liste triée des personnages vivants
+     */
     public List<Character> getSortedAliveCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         List<Character> alive = characters.stream()
                 .filter(Character::isAlive)
-                .collect(Collectors.toCollection(ArrayList::new));
-        sortingStrategy.sort(alive, criteria.comparator(ascending));
-        return alive;
+                .toList();
+        return sortCopy(alive, criteria.comparator(ascending));
     }
+
+    /**
+     * Retourne une copie triée des occupants d'un bâtiment donné.
+     *
+     * @param b         bâtiment inspecté (retourne une liste vide si {@code null})
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     * @return la liste triée des occupants du bâtiment
+     */
     public List<Character> getSortedOccupants(Building b, CharacterSortCriteria criteria, boolean ascending) {
-        if (b == null) return new ArrayList<>();
+        Objects.requireNonNull(criteria, "criteria cannot be null");
+        if (b == null) {
+            return new ArrayList<>();
+        }
         return sortCopy(b.getOccupants(), criteria.comparator(ascending));
     }
+
+    /**
+     * Retourne une copie triée des personnages actuellement à l'extérieur des bâtiments.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     * @return la liste triée des personnages à l'extérieur
+     */
     public List<Character> getSortedOutsideCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         List<Character> outside = characters.stream()
                 .filter(c -> c.getOccupes() == null)
-                .collect(Collectors.toCollection(ArrayList::new));
-        sortingStrategy.sort(outside, criteria.comparator(ascending));
-        return outside;
+                .toList();
+        return sortCopy(outside, criteria.comparator(ascending));
     }
+
+    /**
+     * Retourne une copie triée des bâtiments du village.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     * @return la liste triée des bâtiments
+     */
     public List<Building> getSortedBuildings(BuildingSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         return sortCopy(buildings, criteria.comparator(ascending));
     }
+
+    /**
+     * Trie sur place la liste interne des personnages du village selon le critère spécifié.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     */
     public void sortCharactersInPlace(CharacterSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         sortingStrategy.sort(characters, criteria.comparator(ascending));
     }
+
+    /**
+     * Trie sur place la liste interne des bâtiments du village selon le critère spécifié.
+     *
+     * @param criteria  critère de tri (non nul)
+     * @param ascending {@code true} pour un tri croissant, {@code false} pour un tri décroissant
+     */
     public void sortBuildingsInPlace(BuildingSortCriteria criteria, boolean ascending) {
+        Objects.requireNonNull(criteria, "criteria cannot be null");
         sortingStrategy.sort(buildings, criteria.comparator(ascending));
     }
-    private <T> List<T> sortCopy(java.util.Collection<T> source, Comparator<? super T> comparator) {
+
+    private <T> List<T> sortCopy(Collection<T> source, Comparator<? super T> comparator) {
         List<T> copy = new ArrayList<>(source);
         sortingStrategy.sort(copy, comparator);
         return copy;
     }
 }
-
-
-
-
-

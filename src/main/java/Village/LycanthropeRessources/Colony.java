@@ -1,5 +1,6 @@
 package Village.LycanthropeRessources;
 
+import Village.Building.Building;
 import Village.Building.Type.Enclosure;
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.Lycanthrope;
@@ -18,7 +19,7 @@ import java.util.Random;
  * Représente une colonie regroupant plusieurs meutes ({@link Pack}) et des lycanthropes
  * solitaires, et orchestrant les étapes de simulation biologique et sociale.
  */
-public class Colony {
+public final class Colony {
     private static final Random RANDOM = new Random();
     private final String name;
     private final List<Pack> packs;
@@ -51,7 +52,7 @@ public class Colony {
      */
     public Colony(String name, int matingSeasonInterval, Pack pack) {
         this(name, matingSeasonInterval);
-        addPack(pack);
+        addPackInternal(pack);
     }
 
     /**
@@ -65,22 +66,34 @@ public class Colony {
         this(name, matingSeasonInterval);
         if (packs != null) {
             for (Pack pack : packs) {
-                addPack(pack);
+                addPackInternal(pack);
             }
         }
     }
 
-    /** @return le nom de la colonie */
+    /**
+     * Retourne le nom de la colonie.
+     *
+     * @return le nom de la colonie
+     */
     public String getName() {
         return name;
     }
 
-    /** @return une vue non modifiable des meutes de la colonie */
+    /**
+     * Retourne une vue non modifiable des meutes de la colonie.
+     *
+     * @return une vue non modifiable des meutes de la colonie
+     */
     public List<Pack> getPacks() {
         return Collections.unmodifiableList(packs);
     }
 
-    /** @return le nombre de meutes actives dans la colonie */
+    /**
+     * Retourne le nombre de meutes actives dans la colonie.
+     *
+     * @return le nombre de meutes actives dans la colonie
+     */
     public int getPackCount() {
         return packs.size();
     }
@@ -110,6 +123,10 @@ public class Colony {
      * @return {@code true} si la meute a été ajoutée
      */
     public boolean addPack(Pack pack) {
+        return addPackInternal(pack);
+    }
+
+    private boolean addPackInternal(Pack pack) {
         if (pack == null || packs.contains(pack)) {
             return false;
         }
@@ -173,6 +190,13 @@ public class Colony {
         return true;
     }
 
+    /**
+     * Exécute un cycle complet de simulation sur la colonie :
+     * formation de nouvelles meutes, reproduction saisonnière, vieillissement,
+     * hurlements aléatoires, transformations éventuelles en humain et déplacements d'enclos.
+     *
+     * @throws VillageException en cas d'erreur lors d'un déplacement vers un enclos
+     */
     public void simulateStep() throws VillageException {
         increaseStepCount();
         pruneSolitaryLycanthropes();
@@ -190,13 +214,25 @@ public class Colony {
         generateRandomHowls();
         transformSomeToHumans();
         if (!getPacks().isEmpty() && !getSolitaryLycanthropes().isEmpty()) {
-            var pack = getPacks().get(RANDOM.nextInt(getPacks().size()));
-            var solitaire = getSolitaryLycanthropes().get(RANDOM.nextInt(getSolitaryLycanthropes().size()));
-            pack.moveToEnclosure((Enclosure<Lycanthrope>) solitaire.getOccupes());
+            Pack pack = getPacks().get(RANDOM.nextInt(getPacks().size()));
+            Lycanthrope solitaire = getSolitaryLycanthropes().get(RANDOM.nextInt(getSolitaryLycanthropes().size()));
+            Enclosure<Lycanthrope> targetEnclosure = asLycanthropeEnclosure(solitaire.getOccupes());
+            if (targetEnclosure != null) {
+                pack.moveToEnclosure(targetEnclosure);
+            }
         }
         if (!getPacks().isEmpty()) {
             moveSolitary(getPacks().get(RANDOM.nextInt(getPacks().size())).getEnclosure());
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Enclosure<Lycanthrope> asLycanthropeEnclosure(Building building) {
+        if (building instanceof Enclosure<?> enc
+                && (enc.getCreatureType() == null || enc.getCreatureType() == Lycanthrope.class)) {
+            return (Enclosure<Lycanthrope>) enc;
+        }
+        return null;
     }
 
     /**
@@ -215,21 +251,31 @@ public class Colony {
         return lycanthrope.getPack() == pack;
     }
 
-    /** @return une vue non modifiable des lycanthropes solitaires vivants */
+    /**
+     * Retourne une vue non modifiable des lycanthropes solitaires vivants.
+     *
+     * @return une vue non modifiable des lycanthropes solitaires vivants
+     */
     public List<Lycanthrope> getSolitaryLycanthropes() {
         pruneSolitaryLycanthropes();
         return Collections.unmodifiableList(solitaryLycanthropes);
     }
 
-    /** @return le nombre d'étapes de simulation déjà exécutées */
+    /**
+     * Retourne le nombre d'étapes de simulation déjà exécutées.
+     *
+     * @return le nombre d'étapes de simulation déjà exécutées
+     */
     public int getStepCount() {
         return stepCount;
     }
 
+    /** Incrémente d'une unité le compteur d'étapes de la colonie. */
     public void increaseStepCount() {
         stepCount++;
     }
 
+    /** Nettoie la liste des solitaires en retirant les individus nuls, morts ou ayant rejoint une meute. */
     public void pruneSolitaryLycanthropes() {
         solitaryLycanthropes.removeIf(l -> l == null || !l.isAlive() || !l.isSolitary());
     }
@@ -311,7 +357,11 @@ public class Colony {
         emitter.howl(type, getAllLycanthropes());
     }
 
-    /** @return {@code true} si l'étape courante correspond à la saison des amours */
+    /**
+     * Indique si l'étape courante correspond à la saison des amours.
+     *
+     * @return {@code true} si l'étape courante correspond à la saison des amours
+     */
     public boolean isMatingSeason() {
         return stepCount > 0 && stepCount % matingSeasonInterval == 0;
     }
@@ -370,19 +420,23 @@ public class Colony {
 
 
     /**
-     * Exécute un cycle complet de simulation sur la colonie :
-     * formation de nouvelles meutes, reproduction saisonnière, vieillissement,
-     * hurlements aléatoires et transformations éventuelles en humain.
+     * Déplace aléatoirement certains lycanthropes solitaires vers l'enclos spécifié.
+     *
+     * @param enclosure l'enclos cible (ignoré si {@code null})
+     * @throws VillageException si l'admission dans l'enclos échoue
      */
-
     public void moveSolitary(Enclosure<Lycanthrope> enclosure) throws VillageException {
-        for (Lycanthrope lycanthrope : solitaryLycanthropes) {
+        if (enclosure == null) {
+            return;
+        }
+        for (Lycanthrope lycanthrope : new ArrayList<>(solitaryLycanthropes)) {
             if (RANDOM.nextBoolean()) {
                 lycanthrope.moveToBuiliding(enclosure);
             }
         }
     }
 
+    /** Fait vieillir aléatoirement certains lycanthropes vivants de la colonie. */
     public void ageSomeLycanthropes() {
         for (Lycanthrope lycanthrope : getAllLycanthropes()) {
             if (RANDOM.nextBoolean()) {
@@ -391,6 +445,7 @@ public class Colony {
         }
     }
 
+    /** Fait émettre jusqu'à deux hurlements aléatoires au sein de la colonie. */
     public void generateRandomHowls() {
         List<Lycanthrope> all = getAllLycanthropes();
         if (all.isEmpty()) {
@@ -405,6 +460,7 @@ public class Colony {
         }
     }
 
+    /** Tente aléatoirement (10 % de chance) de transformer certains lycanthropes en humains. */
     public void transformSomeToHumans() {
         List<Lycanthrope> all = getAllLycanthropes();
         for (Lycanthrope lycanthrope : all) {

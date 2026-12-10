@@ -20,15 +20,20 @@ import java.util.Scanner;
  * (3 actions par tour) ou en mode automatique ({@code -Dvillage.auto=true}).
  * </p>
  */
-public class Main {
+public final class Main {
+
+    private Main() {
+    }
 
     /**
      * Point d'entrée principal de l'application (compatible JEP 512 sur JDK 27).
      * <p>
      * Lance le jeu interactif où le joueur incarne le Père Noël (3 actions par tour).
-     * Si la propriété système {@code -Dvillage.auto=true} est définie, exécute la
-     * simulation automatique jusqu'à la fin.
+     * Si la propriété système {@code -Dvillage.gui=true} est définie, ouvre l'interface JavaFX ;
+     * si {@code -Dvillage.auto=true} est définie, exécute la simulation automatique jusqu'à la fin.
      * </p>
+     *
+     * @throws VillageException en cas d'erreur métier durant la simulation
      */
     public static void main() throws VillageException {
         if (Boolean.getBoolean("village.gui")) {

@@ -30,7 +30,7 @@ import java.time.LocalTime;
  * Barre supérieure en verre dépoli affichant le titre, le tour, l'horloge de la Tour,
  * la jauge de magie de Noël, les orbes d'actions du Père Noël et les contrôles globaux.
  */
-public class HeaderBar extends HBox {
+public final class HeaderBar extends HBox {
 
     private final Label tickBadge = new Label("Tour 0");
     private final Label stateBadge = new Label("En cours");
@@ -45,6 +45,13 @@ public class HeaderBar extends HBox {
 
     private int previousMagic = -1;
 
+    /**
+     * Construit la barre d'en-tête avec l'horloge, la jauge de magie, les orbes d'actions
+     * et les boutons de contrôle globaux.
+     *
+     * @param onToggleAutoAi callback déclenché lors de l'activation/désactivation de l'IA
+     * @param onResetGame    callback déclenché lors du redémarrage de la partie
+     */
     public HeaderBar(Runnable onToggleAutoAi, Runnable onResetGame) {
         getStyleClass().add("header-bar");
         setAlignment(Pos.CENTER_LEFT);
@@ -133,6 +140,11 @@ public class HeaderBar extends HBox {
         getChildren().addAll(brandBox, clockBox, magicBox, spacer, controls);
     }
 
+    /**
+     * Met à jour l'état visuel du bouton Auto IA.
+     *
+     * @param selected {@code true} si le mode automatique est actif
+     */
     public void setAutoAiSelected(boolean selected) {
         autoAiButton.setSelected(selected);
         updateAutoAiStyle();
@@ -154,6 +166,11 @@ public class HeaderBar extends HBox {
         }
     }
 
+    /**
+     * Rafraîchit tous les indicateurs de la barre d'en-tête à partir du modèle du village.
+     *
+     * @param village le modèle du village
+     */
     public void render(SantaVillage village) {
         if (village == null) return;
 
@@ -211,6 +228,9 @@ public class HeaderBar extends HBox {
         }
     }
 
+    /**
+     * Réinitialise l'historique utilisé pour afficher le delta de magie entre deux tours.
+     */
     public void resetDeltaHistory() {
         previousMagic = -1;
         magicDeltaLabel.setText("");

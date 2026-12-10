@@ -8,6 +8,7 @@ import Village.Exceptions.VillageException;
  * une demande de consommation.
  */
 public class InsufficientFoodException extends VillageException {
+    private static final long serialVersionUID = 1L;
     /**
      * Construit l'exception pour le type de nourriture manquant.
      *
