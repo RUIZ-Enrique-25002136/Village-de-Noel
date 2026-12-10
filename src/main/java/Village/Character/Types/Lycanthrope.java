@@ -1,5 +1,6 @@
 package Village.Character.Types;
 
+import Village.Building.Type.Enclosure;
 import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Creature;
@@ -31,6 +32,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private DominationRank rank;
     private double impetuosityFactor;
     private Pack pack;
+    private Enclosure<Lycanthrope> enclosure;
     private boolean failedAlphaChallenge;
 
     /**

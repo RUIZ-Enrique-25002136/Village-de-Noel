@@ -1,7 +1,9 @@
 package Village.Lycanthrope;
 
+import Village.Building.Type.Enclosure;
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.Lycanthrope;
+import Village.exceptions.VillageException;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -196,7 +198,11 @@ public class Colony {
         return stepCount;
     }
 
-    private void pruneSolitaryLycanthropes() {
+    public void increaseStepCount() {
+        stepCount++;
+    }
+
+    public void pruneSolitaryLycanthropes() {
         solitaryLycanthropes.removeIf(l -> l == null || !l.isAlive() || !l.isSolitary());
     }
 
@@ -340,25 +346,16 @@ public class Colony {
      * formation de nouvelles meutes, reproduction saisonnière, vieillissement,
      * hurlements aléatoires et transformations éventuelles en humain.
      */
-    public void simulateStep() {
-        stepCount++;
-        pruneSolitaryLycanthropes();
-        System.out.println("\n>>> Simulation - step " + stepCount + " <<<");
-        checkAndCreateNewPacks();
-        if (isMatingSeason() && !packs.isEmpty()) {
-            System.out.println("mating season has arrived !");
-            for (Pack pack : new ArrayList<>(packs)) {
-                if (pack != null) {
-                    pack.reproduce();
-                }
+
+    public void moveSolitary(Enclosure<Lycanthrope> enclosure) throws VillageException {
+        for (Lycanthrope lycanthrope : solitaryLycanthropes) {
+            if (RANDOM.nextBoolean()) {
+                lycanthrope.moveToBuiliding(enclosure);
             }
         }
-        ageSomeLycanthropes();
-        generateRandomHowls();
-        transformSomeToHumans();
     }
 
-    private void ageSomeLycanthropes() {
+    public void ageSomeLycanthropes() {
         for (Lycanthrope lycanthrope : getAllLycanthropes()) {
             if (RANDOM.nextBoolean()) {
                 lycanthrope.ageUp();
@@ -366,7 +363,7 @@ public class Colony {
         }
     }
 
-    private void generateRandomHowls() {
+    public void generateRandomHowls() {
         List<Lycanthrope> all = getAllLycanthropes();
         if (all.isEmpty()) {
             return;
@@ -380,7 +377,7 @@ public class Colony {
         }
     }
 
-    private void transformSomeToHumans() {
+    public void transformSomeToHumans() {
         List<Lycanthrope> all = getAllLycanthropes();
         for (Lycanthrope lycanthrope : all) {
             if (RANDOM.nextInt(100) < 10) {

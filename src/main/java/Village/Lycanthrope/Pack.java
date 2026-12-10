@@ -1,8 +1,10 @@
 package Village.Lycanthrope;
 
+import Village.Building.Building;
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.Lycanthrope;
 import Village.Building.Type.Enclosure;
+import Village.exceptions.VillageException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -123,6 +125,15 @@ public class Pack {
     public void displayLycanthropes() {
         for (Lycanthrope member : members) {
             member.displayCharacteristics();
+        }
+    }
+
+    public void moveToEnclosure (Enclosure<Lycanthrope> enclosure) throws VillageException {
+        if (isEnclosureAvaible(enclosure)) {
+            for (Lycanthrope lycanthrope : members) {
+                lycanthrope.moveToBuiliding(enclosure);
+            }
+            this.enclosure = enclosure;
         }
     }
 

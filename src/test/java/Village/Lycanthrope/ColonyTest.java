@@ -2,6 +2,7 @@ package Village.Lycanthrope;
 
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.Lycanthrope;
+import Village.exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -127,21 +128,6 @@ public class ColonyTest {
         assertSame(m1.getPack(), f1.getPack());
         assertSame(m2.getPack(), f2.getPack());
         assertNotSame(m1.getPack(), m2.getPack());
-    }
-
-    @Test
-    void simulateStepReproducesAllPacksOnMatingSeason() {
-        Pack pack1 = new Pack("AlphaPack", List.of(adultMale("M1", 25), adultFemale("F1", 22)));
-        Pack pack2 = new Pack("BetaPack", List.of(adultMale("M2", 24), adultFemale("F2", 21)));
-
-        Colony colony = new Colony("Seasonal", 1, pack1, pack2);
-        colony.simulateStep();
-
-        assertEquals(1, colony.getStepCount());
-        assertTrue(colony.isMatingSeason());
-        // Even if transformSomeToHumans runs with 10% chance, both packs have reproduced at step 1
-        // and we can verify simulation runs cleanly across multiple packs without exceptions.
-        assertDoesNotThrow(() -> colony.broadcastHowl(pack1.getMembers().isEmpty() ? null : pack1.getMembers().get(0), HowlType.PACK_BELONGING));
     }
 
     @Test
