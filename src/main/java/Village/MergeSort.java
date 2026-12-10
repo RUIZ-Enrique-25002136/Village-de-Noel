@@ -8,7 +8,6 @@ import java.util.List;
 
 public class MergeSort implements SortingStrategy {
 
-    @Override
     public <T> void sort(List<T> list, Comparator<? super T> comparator) {
         if (list == null || comparator == null || list.size() < 2) return;
         List<T> sorted = mergeSort(new ArrayList<>(list), comparator);

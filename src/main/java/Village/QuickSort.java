@@ -8,7 +8,7 @@ import java.util.Random;
 public class QuickSort implements SortingStrategy {
     private final Random random = new Random();
 
-    @Override
+
     public <T> void sort(List<T> list, Comparator<? super T> comparator) {
         if (list == null || comparator == null || list.size() < 2) return;
         quickSort(list, 0, list.size() - 1, comparator);
