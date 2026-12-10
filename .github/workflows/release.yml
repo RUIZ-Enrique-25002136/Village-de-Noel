@@ -1,0 +1,13 @@
+name: Tests
+ 
+on: push
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lancer les tests
+        run: mvn -B test
