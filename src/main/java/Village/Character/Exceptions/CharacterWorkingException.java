@@ -1,9 +1,11 @@
 package Village.Character.Exceptions;
 
+import Village.Exceptions.VillageException;
+
 /**
  * Exception levée lorsqu'une action est incompatible avec l'état de travail d'un personnage.
  */
-public class CharacterWorkingException extends Exception {
+public class CharacterWorkingException extends VillageException {
     /**
      * Construit l'exception avec le message descriptif.
      *

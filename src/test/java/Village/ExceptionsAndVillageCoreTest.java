@@ -1,12 +1,25 @@
 package Village;
 
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
+import Village.Building.Exceptions.BuildingFullException;
+import Village.Building.Exceptions.InsufficientFoodException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Building.Exceptions.UnauthorizedException;
 import Village.Building.Type.Shop;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
+import Village.Character.Exceptions.NotAliveException;
 import Village.Character.Types.ChildVisitor;
 import Village.Character.Types.ChristmasElf;
-import Village.exceptions.*;
+import Village.Simulation.SimulationEngine;
+import Village.Sorting.Algorithm.MergeSort;
+import Village.Sorting.Algorithm.QuickSort;
+import Village.Sorting.SortingStrategy;
+import Village.View.ConsoleView;
+import Village.JavaFx.JavaFXView;
+import Village.View.VillageObserver;
+import Village.View.VillageView;
+import Village.Exceptions.*;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;

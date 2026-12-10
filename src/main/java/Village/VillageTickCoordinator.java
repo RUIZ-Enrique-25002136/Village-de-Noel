@@ -1,7 +1,7 @@
 package Village;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.*;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Capacities.Worker;
@@ -9,11 +9,11 @@ import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
 import Village.Character.Types.*;
-import Village.Lycanthrope.Colony;
-import Village.Lycanthrope.Pack;
-import Village.exceptions.InsufficientFoodException;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.VillageException;
+import Village.LycanthropeRessources.Colony;
+import Village.LycanthropeRessources.Pack;
+import Village.Building.Exceptions.InsufficientFoodException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Exceptions.VillageException;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -167,7 +167,7 @@ final class VillageTickCoordinator {
             return;
         }
 
-        // Réintègre les loups sortis lors d'un tour précédent dans un enclos disponible
+
         returnLooseWolvesToEnclosures(colony, buildings, false);
 
         Set<String> knownPacks = new HashSet<>();
@@ -259,8 +259,6 @@ final class VillageTickCoordinator {
             if (!onlyPackOrSolitary) {
                 continue;
             }
-            // Pack.setEnclosure exige que tous les occupants actuels aient pack == null :
-            // on évacue temporairement les membres déjà présents puis on les réadmet.
             List<Lycanthrope> packOccupants = new ArrayList<>();
             for (Lycanthrope resident : wolfEnc.getCreatures()) {
                 if (resident.getPack() == pack) {

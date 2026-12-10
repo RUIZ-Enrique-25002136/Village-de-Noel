@@ -1,13 +1,13 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Capacities.Entertainable;
 import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Exceptions.VillageException;
 
 /**
  * Boutique de jouets servant de lieu de divertissement.

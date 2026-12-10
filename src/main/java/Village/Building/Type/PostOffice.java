@@ -1,12 +1,12 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Character.Types.PostalElf;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Exceptions.VillageException;
 
 /**
  * Bureau de poste du village où travaillent exclusivement les {@link PostalElf}.
