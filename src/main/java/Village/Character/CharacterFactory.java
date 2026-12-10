@@ -8,7 +8,11 @@ import Village.LycanthropeRessources.Attributes.AgeCategory;
  * Fabrique statique (pattern Factory) permettant d'instancier les différents types
  * d'{@link Humanoid}s et de {@link Creature}s du Village de Noël.
  */
-public class CharacterFactory {
+public final class CharacterFactory {
+
+    private CharacterFactory() {
+    }
+
     /**
      * Crée un humanoïde selon le type textuel fourni (insensible à la casse).
      * <p>Types supportés : {@code ELF}, {@code POSTALELF}, {@code FAIRY}, {@code CHILD}, {@code PRANKSTERELF}.</p>
@@ -21,20 +25,20 @@ public class CharacterFactory {
      * @param ageCategory       catégorie d'âge (paramètre homogène avec {@link #createCreature})
      * @param impetuosityFactor facteur d'impétuosité (paramètre homogène avec {@link #createCreature})
      * @return l'instance d'{@link Humanoid} créée
-     * @throws IllegalArgumentException si le type est inconnu
+     * @throws IllegalArgumentException si le type est nul ou inconnu
      */
-    public static Humanoid createHumanoid(String type, String name, Gender gender, int age, int strength, AgeCategory ageCategory, double impetuosityFactor){
-        Humanoid k = null;
-        switch(type.toUpperCase()){
-            case "ELF" -> k = new ChristmasElf(name,gender,age,0,0,0);
-            case "POSTALELF" -> k = new PostalElf(name,gender,age,0,0,0);
-            case "FAIRY" -> k = new ChristmasFairy(name,gender,age,0,0,0);
-            case "CHILD" -> k = new ChildVisitor(name,gender,age,0,0,0);
-            case "PRANKSTERELF" -> k =  new  PranksterElfDecorator(new ChristmasElf(name,gender,age,0,0,0));
-            default -> throw new IllegalArgumentException("Type de personnage inconnu.");
+    public static Humanoid createHumanoid(String type, String name, Gender gender, int age, int strength, AgeCategory ageCategory, double impetuosityFactor) {
+        if (type == null) {
+            throw new IllegalArgumentException("Type de personnage inconnu.");
         }
-        return k;
-
+        return switch (type.toUpperCase(Locale.ROOT)) {
+            case "ELF" -> new ChristmasElf(name, gender, age, 0, 0, 0);
+            case "POSTALELF" -> new PostalElf(name, gender, age, 0, 0, 0);
+            case "FAIRY" -> new ChristmasFairy(name, gender, age, 0, 0, 0);
+            case "CHILD" -> new ChildVisitor(name, gender, age, 0, 0, 0);
+            case "PRANKSTERELF" -> new PranksterElfDecorator(new ChristmasElf(name, gender, age, 0, 0, 0));
+            default -> throw new IllegalArgumentException("Type de personnage inconnu.");
+        };
     }
 
     /**
@@ -49,17 +53,18 @@ public class CharacterFactory {
      * @param ageCategory       catégorie d'âge (utilisée pour {@code WEREWOLF})
      * @param impetuosityFactor facteur d'impétuosité (utilisé pour {@code WEREWOLF})
      * @return l'instance de {@link Creature} créée
-     * @throws IllegalArgumentException si le type est inconnu
+     * @throws IllegalArgumentException si le type est nul ou inconnu
      */
-    public static Creature createCreature(String type, String name, Gender gender, int age, int strength, AgeCategory ageCategory, double impetuosityFactor){
-        Creature k = null;
-        switch(type.toUpperCase()){
-            case "SNOWMAN" ->k=  new LivingSnowman(name,gender,age,0,0,0);
-            case "WEREWOLF" ->k= new Lycanthrope(name,gender,age,0,0,0,ageCategory,strength,impetuosityFactor);
-            case "NORTHERNSPIRIT" -> k=new NorthernSpirit(name,gender,age,0,0,0);
-            case "REINDEER" ->k= new Reindeer(name,gender,age,0,0,0);
-            default -> throw new IllegalArgumentException("Type de personnage inconnu.");
+    public static Creature createCreature(String type, String name, Gender gender, int age, int strength, AgeCategory ageCategory, double impetuosityFactor) {
+        if (type == null) {
+            throw new IllegalArgumentException("Type de personnage inconnu.");
         }
-        return k;
+        return switch (type.toUpperCase(Locale.ROOT)) {
+            case "SNOWMAN" -> new LivingSnowman(name, gender, age, 0, 0, 0);
+            case "WEREWOLF" -> new Lycanthrope(name, gender, age, 0, 0, 0, ageCategory, strength, impetuosityFactor);
+            case "NORTHERNSPIRIT" -> new NorthernSpirit(name, gender, age, 0, 0, 0);
+            case "REINDEER" -> new Reindeer(name, gender, age, 0, 0, 0);
+            default -> throw new IllegalArgumentException("Type de personnage inconnu.");
+        };
     }
 }

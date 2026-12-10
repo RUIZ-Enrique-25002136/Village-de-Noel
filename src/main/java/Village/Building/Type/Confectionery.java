@@ -53,7 +53,11 @@ public class Confectionery extends Building {
         this.reserve = reserve;
     }
 
-    /** @return la nourriture servie par défaut lors des activités */
+    /**
+     * Retourne la nourriture servie par défaut lors des activités.
+     *
+     * @return la nourriture servie par défaut lors des activités
+     */
     public Food getDefaultFood() {
         return defaultFood;
     }
@@ -71,12 +75,20 @@ public class Confectionery extends Building {
         this.defaultFood = defaultFood;
     }
 
-    /** @return la réserve associée, ou {@code null} s'il n'y en a pas */
+    /**
+     * Retourne la réserve associée à cette confiserie.
+     *
+     * @return la réserve associée, ou {@code null} s'il n'y en a pas
+     */
     public Reserve getReserve() {
         return reserve;
     }
 
-    /** @param reserve la réserve à associer à cette confiserie */
+    /**
+     * Associe une réserve alimentaire à cette confiserie.
+     *
+     * @param reserve la réserve à associer à cette confiserie
+     */
     public void setReserve(Reserve reserve) {
         this.reserve = reserve;
     }

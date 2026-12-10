@@ -34,12 +34,20 @@ public class AlphaCouple {
         this.female = female;
     }
 
-    /** @return le mâle alpha du couple */
+    /**
+     * Retourne le mâle alpha du couple.
+     *
+     * @return le mâle alpha du couple
+     */
     public Lycanthrope getMale() {
         return male;
     }
 
-    /** @return la femelle alpha du couple */
+    /**
+     * Retourne la femelle alpha du couple.
+     *
+     * @return la femelle alpha du couple
+     */
     public Lycanthrope getFemale() {
         return female;
     }

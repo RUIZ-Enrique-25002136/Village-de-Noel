@@ -36,9 +36,14 @@ public class JavaFXView implements VillageObserver, VillageView {
     private SantaVillage village;
     private Building selectedBuilding;
     private Character selectedCharacter;
-    private boolean jokeUsedThisTurn = false;
     private int lastRecordedTick = -1;
     private boolean gameOverOverlayShown = false;
+
+    /**
+     * Construit une vue JavaFX initialement détachée de toute scène.
+     */
+    public JavaFXView() {
+    }
 
     private final Deque<InspectorPanel.TurnLogEntry> logHistory = new ArrayDeque<>();
 
@@ -259,24 +264,34 @@ public class JavaFXView implements VillageObserver, VillageView {
     // Actions du Père Noël & Contrôles
     // =========================================================================
 
+    /**
+     * Déclenche l'avancement d'un tour complet de simulation (15 minutes)
+     * et affiche une erreur en toast en cas d'exception métier.
+     */
     public void performNextTick() {
-        if (village == null || village.isGameOver()) return;
+        if (village == null || village.isGameOver()) {
+            return;
+        }
         try {
-            jokeUsedThisTurn = false;
             village.simulateTick();
         } catch (VillageException e) {
             displayErrorMessage(e.getMessage());
         }
     }
 
+    /**
+     * Fait raconter une blague de Noël gratuite au Père Noël (1 fois par tour)
+     * et déclenche un effet visuel sur la Tour de l'Horloge.
+     */
     public void performJoke() {
-        if (village == null || village.isGameOver()) return;
-        if (jokeUsedThisTurn) {
+        if (village == null || village.isGameOver()) {
+            return;
+        }
+        if (village.isJokeUsedThisTurn()) {
             VillageDialogs.showToast(toastLayer, "Le Père Noël a déjà raconté sa blague pour ce tour !", VillageDialogs.ToastKind.INFO);
             return;
         }
         String joke = village.santaTellChristmasJoke();
-        jokeUsedThisTurn = true;
         Building clock = village.getBuildings().stream()
                 .filter(b -> b instanceof Village.Building.Type.ClockTower)
                 .findFirst().orElse(selectedBuilding);
@@ -444,7 +459,7 @@ public class JavaFXView implements VillageObserver, VillageView {
             stopAutoAi();
             return;
         }
-        if (!jokeUsedThisTurn) {
+        if (!village.isJokeUsedThisTurn()) {
             performJoke();
             return;
         }
@@ -502,7 +517,6 @@ public class JavaFXView implements VillageObserver, VillageView {
         stopAutoAi();
         logHistory.clear();
         lastRecordedTick = -1;
-        jokeUsedThisTurn = false;
         gameOverOverlayShown = false;
         selectedCharacter = null;
         headerBar.resetDeltaHistory();
@@ -526,7 +540,7 @@ public class JavaFXView implements VillageObserver, VillageView {
         mapCanvas.updateVillage(village);
         mapCanvas.setSelectedBuilding(selectedBuilding);
         inspectorPanel.render(village, selectedBuilding, new ArrayList<>(logHistory));
-        actionBar.render(village, selectedBuilding, jokeUsedThisTurn);
+        actionBar.render(village, selectedBuilding, village.isJokeUsedThisTurn());
     }
 
     private void recordTurnEvents(SantaVillage v) {

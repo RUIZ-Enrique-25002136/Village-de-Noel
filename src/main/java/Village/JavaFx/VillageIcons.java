@@ -22,15 +22,27 @@ import javafx.scene.shape.StrokeLineJoin;
  */
 public final class VillageIcons {
 
+    /**
+     * Identifiants des icônes vectorielles d'actions de l'interface.
+     */
     public enum ActionKind {
+        /** Icône de nettoyage / coup de balai. */
         CLEAN,
+        /** Icône de ravitaillement / biscuit. */
         FEED,
+        /** Icône de boost de magie (étoile). */
         BOOST,
+        /** Icône de transfert de personnage. */
         TRANSFER,
+        /** Icône d'apaisement nocturne (croissant de lune). */
         SOOTHE,
+        /** Icône de blague de Noël. */
         JOKE,
+        /** Icône d'avancement au tour suivant. */
         NEXT_TICK,
+        /** Icône d'activation de l'IA automatique. */
         AUTO_AI,
+        /** Icône de réinitialisation de partie. */
         RESET
     }
 
@@ -39,6 +51,8 @@ public final class VillageIcons {
 
     /**
      * Crée une icône de fenêtre vectorielle (étoile dorée sur médaillon polaire).
+     *
+     * @return l'image générée pour l'icône de la fenêtre
      */
     public static Image createWindowIcon() {
         int size = 64;
@@ -87,6 +101,12 @@ public final class VillageIcons {
         return (px - p1x) * (p2y - p1y) - (py - p1y) * (p2x - p1x);
     }
 
+    /**
+     * Retourne le libellé français de la catégorie d'un bâtiment.
+     *
+     * @param b bâtiment concerné (peut être {@code null})
+     * @return libellé lisible de la catégorie
+     */
     public static String buildingCategoryLabel(Building b) {
         if (b == null) return "Bâtiment";
         if (b instanceof ClockTower) return "Tour de l'Horloge";
@@ -107,6 +127,12 @@ public final class VillageIcons {
         return b.getClass().getSimpleName();
     }
 
+    /**
+     * Retourne la couleur d'accent associée au type d'un bâtiment.
+     *
+     * @param b bâtiment concerné
+     * @return couleur d'accent JavaFX
+     */
     public static Color buildingAccentColor(Building b) {
         if (b instanceof ClockTower) return Color.web("#ffd97d");
         if (b instanceof SantaHouse) return Color.web("#ef4759");
@@ -126,6 +152,12 @@ public final class VillageIcons {
         return Color.web("#7fd8ff");
     }
 
+    /**
+     * Retourne le libellé français du rôle d'un personnage.
+     *
+     * @param c personnage concerné (peut être {@code null})
+     * @return libellé lisible du rôle
+     */
     public static String characterRoleLabel(Character c) {
         if (c == null) return "Habitant";
         if (c instanceof PranksterElfDecorator) return "Lutin Farceur";
@@ -140,6 +172,12 @@ public final class VillageIcons {
         return c.getClass().getSimpleName();
     }
 
+    /**
+     * Retourne la couleur d'accent associée au type d'un personnage.
+     *
+     * @param c personnage concerné
+     * @return couleur d'accent JavaFX
+     */
     public static Color characterAccentColor(Character c) {
         if (c instanceof PranksterElfDecorator) return Color.web("#fb923c");
         if (c instanceof PostalElf) return Color.web("#60a5fa");
@@ -153,6 +191,12 @@ public final class VillageIcons {
         return Color.web("#cbd5e1");
     }
 
+    /**
+     * Retourne le libellé français d'un aliment.
+     *
+     * @param food aliment concerné (peut être {@code null})
+     * @return libellé lisible en français
+     */
     public static String foodLabel(Food food) {
         if (food == null) return "Inconnu";
         return switch (food) {
@@ -165,6 +209,12 @@ public final class VillageIcons {
         };
     }
 
+    /**
+     * Retourne la couleur thématique associée à un aliment.
+     *
+     * @param food aliment concerné (peut être {@code null})
+     * @return couleur JavaFX associée
+     */
     public static Color foodColor(Food food) {
         if (food == null) return Color.web("#94a3b8");
         return switch (food) {
@@ -177,6 +227,12 @@ public final class VillageIcons {
         };
     }
 
+    /**
+     * Retourne le libellé français d'un niveau de propreté.
+     *
+     * @param level niveau de propreté (peut être {@code null})
+     * @return libellé lisible en français
+     */
     public static String cleanlinessLabel(CleanlinessLevel level) {
         if (level == null) return "Inconnu";
         return switch (level) {
@@ -186,6 +242,12 @@ public final class VillageIcons {
         };
     }
 
+    /**
+     * Crée le médaillon vectoriel affiché dans la barre d'en-tête.
+     *
+     * @param size diamètre du médaillon en pixels
+     * @return nœud JavaFX dessiné
+     */
     public static Node createHeaderEmblem(double size) {
         Canvas c = new Canvas(size, size);
         GraphicsContext g = c.getGraphicsContext2D();
@@ -201,6 +263,13 @@ public final class VillageIcons {
         return c;
     }
 
+    /**
+     * Crée une icône vectorielle stylisée représentant un bâtiment.
+     *
+     * @param b    bâtiment à illustrer
+     * @param size taille du carré en pixels
+     * @return nœud JavaFX dessiné
+     */
     public static Node createBuildingIcon(Building b, double size) {
         Canvas c = new Canvas(size, size);
         GraphicsContext g = c.getGraphicsContext2D();
@@ -269,6 +338,13 @@ public final class VillageIcons {
         return c;
     }
 
+    /**
+     * Crée un avatar vectoriel circulaire représentant un personnage.
+     *
+     * @param ch   personnage à illustrer
+     * @param size diamètre de l'avatar en pixels
+     * @return nœud JavaFX dessiné
+     */
     public static Node createCharacterAvatar(Character ch, double size) {
         Canvas c = new Canvas(size, size);
         GraphicsContext g = c.getGraphicsContext2D();
@@ -326,6 +402,14 @@ public final class VillageIcons {
         return c;
     }
 
+    /**
+     * Crée une icône vectorielle pour un bouton d'action.
+     *
+     * @param kind  type d'icône d'action
+     * @param size  taille de l'icône en pixels
+     * @param color couleur de tracé et de remplissage
+     * @return nœud JavaFX dessiné
+     */
     public static Node createActionIcon(ActionKind kind, double size, Color color) {
         Canvas c = new Canvas(size, size);
         GraphicsContext g = c.getGraphicsContext2D();
@@ -384,6 +468,17 @@ public final class VillageIcons {
         return c;
     }
 
+    /**
+     * Dessine une étoile à {@code points} branches sur le contexte graphique fourni.
+     *
+     * @param g      contexte graphique cible
+     * @param cx     abscisse du centre
+     * @param cy     ordonnée du centre
+     * @param outerR rayon extérieur
+     * @param innerR rayon intérieur
+     * @param points nombre de branches
+     * @param fill   couleur de remplissage
+     */
     public static void drawStar(GraphicsContext g, double cx, double cy, double outerR, double innerR, int points, Color fill) {
         int total = points * 2;
         double[] xs = new double[total];
@@ -398,6 +493,15 @@ public final class VillageIcons {
         g.fillPolygon(xs, ys, total);
     }
 
+    /**
+     * Dessine un flocon de neige à six branches.
+     *
+     * @param g      contexte graphique cible
+     * @param cx     abscisse du centre
+     * @param cy     ordonnée du centre
+     * @param r      rayon du flocon
+     * @param stroke couleur des branches
+     */
     public static void drawSnowflake(GraphicsContext g, double cx, double cy, double r, Color stroke) {
         g.setStroke(stroke);
         g.setLineWidth(1.6);
@@ -409,6 +513,15 @@ public final class VillageIcons {
         }
     }
 
+    /**
+     * Dessine un croissant de lune sur fond nocturne.
+     *
+     * @param g    contexte graphique cible
+     * @param cx   abscisse du centre
+     * @param cy   ordonnée du centre
+     * @param r    rayon du croissant
+     * @param fill couleur de la lune
+     */
     public static void drawCrescentMoon(GraphicsContext g, double cx, double cy, double r, Color fill) {
         g.setFill(fill);
         g.fillOval(cx - r, cy - r, r * 2, r * 2);
