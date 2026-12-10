@@ -94,8 +94,8 @@ public class ExceptionsAndVillageCoreTest {
         SortingStrategy mergeSort = new MergeSort();
         SortingStrategy quickSort = new QuickSort();
         List<Integer> items = new ArrayList<>(List.of(3, 1, 2));
-        assertDoesNotThrow(() -> SortingStrategy.sort(items, Comparator.naturalOrder()));
-        assertDoesNotThrow(() -> SortingStrategy.sort(items, Comparator.naturalOrder()));
+        assertDoesNotThrow(() -> quickSort.sort(items, Comparator.naturalOrder()));
+        assertDoesNotThrow(() -> mergeSort.sort(items, Comparator.naturalOrder()));
 
         InputStream originalIn = System.in;
         try {
