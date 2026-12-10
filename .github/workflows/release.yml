@@ -18,3 +18,6 @@ jobs:
           distribution: temurin
           java-version: '27'
           cache: maven
+
+      - name: lancer les tests
+        run: mvn test
