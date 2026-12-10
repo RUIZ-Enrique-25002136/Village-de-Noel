@@ -28,6 +28,10 @@ public class Main {
      * </p>
      */
     public static void main() throws VillageException {
+        if (Boolean.getBoolean("village.gui")) {
+            JavaFXView.launchApp();
+            return;
+        }
         if (Boolean.getBoolean("village.auto")) {
             runAutoDemo();
             return;
