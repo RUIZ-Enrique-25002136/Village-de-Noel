@@ -22,6 +22,12 @@ import java.util.List;
 public class ConsoleView implements VillageView, VillageObserver {
 
     /**
+     * Construit une vue console prête à afficher l'état du village.
+     */
+    public ConsoleView() {
+    }
+
+    /**
      * Réagit à une notification de mise à jour du village.
      *
      * @param village le village mis à jour

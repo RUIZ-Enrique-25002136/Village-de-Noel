@@ -15,7 +15,7 @@ import javafx.scene.paint.Color;
  * rapidement ses actions (nettoyer, ravitailler, booster, transférer,
  * apaiser les loups, raconter une blague, passer au tour suivant).
  */
-public class ActionBar extends HBox {
+public final class ActionBar extends HBox {
 
     private final Button cleanBtn = new Button("Nettoyer");
     private final Button feedBtn = new Button("Ravitailler");
@@ -25,6 +25,17 @@ public class ActionBar extends HBox {
     private final Button jokeBtn = new Button("Blague (gratuit)");
     private final Button nextTickBtn = new Button("Tour suivant");
 
+    /**
+     * Construit la barre d'actions inférieure et relie chaque bouton à son gestionnaire.
+     *
+     * @param onClean    action de nettoyage rapide d'un bâtiment
+     * @param onFeed     action d'ouverture du dialogue de ravitaillement
+     * @param onBoost    action de boost de magie (+25)
+     * @param onTransfer action d'ouverture du dialogue de transfert
+     * @param onSoothe   action d'apaisement des lycanthropes
+     * @param onJoke     action pour raconter une blague de Noël
+     * @param onNextTick action de passage au tour suivant
+     */
     public ActionBar(
             Runnable onClean,
             Runnable onFeed,
@@ -75,6 +86,13 @@ public class ActionBar extends HBox {
         });
     }
 
+    /**
+     * Met à jour l'état d'activation des boutons selon l'état du village et le quota d'actions.
+     *
+     * @param village          le modèle du village
+     * @param selectedBuilding le bâtiment actuellement sélectionné sur la carte
+     * @param jokeUsedThisTurn {@code true} si la blague gratuite du tour a déjà été utilisée
+     */
     public void render(SantaVillage village, Building selectedBuilding, boolean jokeUsedThisTurn) {
         if (village == null) return;
         boolean gameOver = village.isGameOver();

@@ -7,6 +7,7 @@ import Village.Exceptions.VillageException;
  * ou de stockage.
  */
 public class BuildingFullException extends VillageException {
+    private static final long serialVersionUID = 1L;
     /**
      * Construit l'exception pour le bâtiment saturé indiqué.
      *

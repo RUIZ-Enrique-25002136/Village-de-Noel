@@ -5,24 +5,39 @@ package Village.Character.Attributes;
  * avec leur impact sur la magie de Noël.
  */
 public enum PrankType {
-    MAGIC_MILK(1,"lait magique"),
+    /** Lait magique coloré (+1 magie). */
+    MAGIC_MILK(1, "lait magique"),
+    /** Soupe de chaussettes (+2 magie). */
     SOCK_SOUP(2, "soupe de chaussettes"),
+    /** Papier toilette déroulé (+2 magie). */
     UNROLLED_TOILET_PAPER(2, "papier toilette roulé"),
-    GOOGLY_EYES(3,"yeux remuants"),
-    ZIPLINE(3,"tyrolienne");
+    /** Yeux remuants collés partout (+3 magie). */
+    GOOGLY_EYES(3, "yeux remuants"),
+    /** Tyrolienne improvisée dans l'atelier (+3 magie). */
+    ZIPLINE(3, "tyrolienne");
+
     private final int magicValue;
     private final String prankName;
-    PrankType(int magicValue,String prankName){
+
+    PrankType(int magicValue, String prankName) {
         this.magicValue = magicValue;
         this.prankName = prankName;
     }
 
-    /** @return l'amplitude de variation de magie induite par la farce */
+    /**
+     * Retourne l'amplitude de variation de magie induite par la farce.
+     *
+     * @return l'amplitude de variation de magie induite par la farce
+     */
     public int getMagicValue() {
         return magicValue;
     }
 
-    /** @return le nom descriptif de la farce */
+    /**
+     * Retourne le nom descriptif de la farce.
+     *
+     * @return le nom descriptif de la farce
+     */
     public String getPrankName() {
         return prankName;
     }
