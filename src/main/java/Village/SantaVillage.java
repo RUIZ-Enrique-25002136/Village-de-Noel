@@ -52,7 +52,7 @@ public class SantaVillage {
     /** Tour de l'Horloge privée du village, chargée du suivi de l'heure et de la magie totale. */
     private final ClockTower clockTower = ClockTower.getInstance();
     /** Liste des bâtiments présents dans le village. */
-    private ClockTower clock = new ClockTower();
+    private ClockTower clock = ClockTower.getInstance();
     private ArrayList<Building> buildings = new ArrayList<>();
     /** Liste des personnages enregistrés dans le village. */
     private ArrayList<Character> characters = new ArrayList<>();
@@ -340,13 +340,7 @@ public class SantaVillage {
      * @param delta le bonus de magie positif
      * @return {@code true} si le boost a été appliqué
      */
-    public void simulateTick(){
-        charactersMakeActions();
-        randomCleanliness();
-        addFood();
-        charactersMakeSounds();
-        funeralMeet(buildings.get(r.nextInt(buildings.size())));
-    };
+
     public boolean santaBoostMagic(Character c, int delta) {
         if (isGameOver()) {
             return false;
@@ -634,14 +628,10 @@ public class SantaVillage {
      * @param b le bâtiment
      *        dans lequel l'événement s'est produit
      */
-    public void handleFatalEncounter(Building b){
+    public void handleFatalEncounter(Building b) {
 
         b.getOccupants().stream().filter(Humanoid.class::isInstance).map(Humanoid.class::cast).forEach(Humanoid::witnessFatalEncounter);
 
-    public void handleFatalEncounter(Building b) {
-        for (Humanoid h : b.getHumanoid()) {
-            h.witnessFatalEncounter();
-        }
     }
 
     /**
@@ -831,4 +821,4 @@ public class SantaVillage {
 
 
 
-}
+

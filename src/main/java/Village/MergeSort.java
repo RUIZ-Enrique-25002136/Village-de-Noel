@@ -1,6 +1,5 @@
-package Village.Sorting;
+package Village;
 
-import Village.SortingStrategy;
 
 import java.util.ArrayList;
 import java.util.Comparator;

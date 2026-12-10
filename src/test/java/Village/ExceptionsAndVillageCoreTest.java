@@ -6,10 +6,8 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.ChildVisitor;
 import Village.Character.Types.ChristmasElf;
-import Village.Character.Types.Reindeer;
 import Village.exceptions.*;
 import org.junit.jupiter.api.Test;
-
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -93,11 +91,11 @@ public class ExceptionsAndVillageCoreTest {
         assertDoesNotThrow(() -> fxView.render(village));
         assertDoesNotThrow(fxView::displayError);
 
-        SortingStrategy<Integer> mergeSort = new MergeSort<>();
-        SortingStrategy<Integer> quickSort = new Quicksort<>();
+        SortingStrategy mergeSort = new MergeSort();
+        SortingStrategy quickSort = new QuickSort();
         List<Integer> items = new ArrayList<>(List.of(3, 1, 2));
-        assertDoesNotThrow(() -> mergeSort.sort(items, Comparator.naturalOrder()));
-        assertDoesNotThrow(() -> quickSort.sort(items, Comparator.naturalOrder()));
+        assertDoesNotThrow(() -> SortingStrategy.sort(items, Comparator.naturalOrder()));
+        assertDoesNotThrow(() -> SortingStrategy.sort(items, Comparator.naturalOrder()));
 
         InputStream originalIn = System.in;
         try {
