@@ -5,6 +5,7 @@ package Village.exceptions;
  * un personnage qui n'est plus en vie.
  */
 public class NotAliveException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
     /**
      * Construit l'exception avec le message d'erreur associé.
      *

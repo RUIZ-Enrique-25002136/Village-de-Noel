@@ -66,6 +66,8 @@ public class SimulationEngine {
 
     /**
      * Exécute la boucle principale de simulation sans intervention du joueur.
+     *
+     * @throws VillageException en cas d'erreur métier lors d'un tour de simulation
      */
     public void run() throws VillageException {
         if (village == null) {
@@ -85,6 +87,7 @@ public class SimulationEngine {
      * sans actions du Père Noël.
      *
      * @return l'état final de la simulation
+     * @throws VillageException en cas d'erreur métier lors d'un tour de simulation
      */
     public SimulationState runUntilGameOver() throws VillageException {
         if (village == null) {
@@ -100,6 +103,7 @@ public class SimulationEngine {
      * à chaque tour (nettoyage, ravitaillement, apaisement des lycanthropes, boost magie, blague).
      *
      * @return l'état final de la simulation
+     * @throws VillageException en cas d'erreur métier lors d'un tour de simulation
      */
     public SimulationState runAutoSantaUntilGameOver() throws VillageException {
         if (village == null) {

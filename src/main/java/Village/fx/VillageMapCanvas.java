@@ -37,14 +37,23 @@ import java.util.function.Consumer;
  * le traîneau du Père Noël et les effets de particules des actions.
  * </p>
  */
-public class VillageMapCanvas extends Pane {
+public final class VillageMapCanvas extends Pane {
 
+    /**
+     * Types d'effets de particules déclenchés lors des actions du Père Noël.
+     */
     public enum EffectKind {
+        /** Particules bleutées de nettoyage. */
         CLEAN,
+        /** Étoiles dorées de boost magique. */
         BOOST,
+        /** Particules orangées de ravitaillement. */
         FEED,
+        /** Particules violettes d'apaisement des loups. */
         SOOTHE,
+        /** Étoiles roses de blague de Noël. */
         JOKE,
+        /** Étoiles dorées d'escorte / transfert. */
         TRANSFER
     }
 
@@ -92,6 +101,9 @@ public class VillageMapCanvas extends Pane {
     private double sleighX = -0.25;
     private double sleighCooldown = 4.0;
 
+    /**
+     * Construit le canevas interactif de la carte du village et démarre son animation.
+     */
     public VillageMapCanvas() {
         getStyleClass().add("map-container");
         getChildren().add(canvas);
@@ -186,20 +198,38 @@ public class VillageMapCanvas extends Pane {
         timer.start();
     }
 
+    /**
+     * Arrête la boucle d'animation JavaFX de la carte.
+     */
     public void stopAnimation() {
         if (timer != null) {
             timer.stop();
         }
     }
 
+    /**
+     * Définit le callback appelé lorsqu'un bâtiment est cliqué sur la carte.
+     *
+     * @param onBuildingSelected callback recevant le bâtiment sélectionné
+     */
     public void setOnBuildingSelected(Consumer<Building> onBuildingSelected) {
         this.onBuildingSelected = onBuildingSelected;
     }
 
+    /**
+     * Met en surbrillance le bâtiment sélectionné sur la carte.
+     *
+     * @param selectedBuilding bâtiment sélectionné (ou {@code null})
+     */
     public void setSelectedBuilding(Building selectedBuilding) {
         this.selectedBuilding = selectedBuilding;
     }
 
+    /**
+     * Attache le modèle du village à la carte et recalcule les emplacements des bâtiments.
+     *
+     * @param village le modèle du village à afficher
+     */
     public void updateVillage(SantaVillage village) {
         this.village = village;
         rebuildSlots();
@@ -212,6 +242,12 @@ public class VillageMapCanvas extends Pane {
         updateAndRender(0.016);
     }
 
+    /**
+     * Génère une gerbe de particules animées au-dessus du bâtiment ciblé.
+     *
+     * @param target bâtiment cible (ou {@code null} pour le centre de la carte)
+     * @param kind   type d'effet visuel à déclencher
+     */
     public void spawnEffect(Building target, EffectKind kind) {
         double tx = getWidth() * 0.5;
         double ty = getHeight() * 0.5;

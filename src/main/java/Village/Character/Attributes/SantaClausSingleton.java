@@ -22,17 +22,29 @@ public enum SantaClausSingleton {
     private static final int MAX_ACTIONS_PER_TICK = 3;
     private int actionsLeft = MAX_ACTIONS_PER_TICK;
 
-    /** @return l'instance unique du Père Noël */
+    /**
+     * Retourne l'instance unique du Père Noël.
+     *
+     * @return l'instance unique du Père Noël
+     */
     public static SantaClausSingleton getInstance() {
         return SANTA_CLAUS;
     }
 
-    /** @return {@code true} s'il reste au moins une action disponible pour le tour courant */
+    /**
+     * Indique s'il reste au moins une action disponible pour le tour courant.
+     *
+     * @return {@code true} s'il reste au moins une action disponible pour le tour courant
+     */
     public synchronized boolean canAct() {
         return actionsLeft > 0;
     }
 
-    /** @return le nombre d'actions restantes pour le tour courant */
+    /**
+     * Retourne le nombre d'actions restantes pour le tour courant.
+     *
+     * @return le nombre d'actions restantes pour le tour courant
+     */
     public synchronized int getActionsLeft() {
         return actionsLeft;
     }

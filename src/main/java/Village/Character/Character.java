@@ -1,8 +1,11 @@
 package Village.Character;
+
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.exceptions.VillageException;
+
+import java.util.Objects;
 
 /**
  * Classe abstraite racine représentant tout personnage du Village de Noël
@@ -80,92 +83,176 @@ public abstract class Character {
      * @param other l'autre personnage à comparer
      * @return {@code true} si les attributs d'état sont identiques
      */
-    public boolean compareTo(Character other){
-        if(other ==null){
+    public boolean compareTo(Character other) {
+        if (other == null) {
             return false;
         }
-        if(this == other){
+        if (this == other) {
             return true;
         }
-        else
-            return this.hunger == other.hunger
-                    && this.name.equals(other.name)
-                    && gender == other.gender
-                    && fatigue == other.fatigue
-                    &&  resting == other.resting
-                    && christmasMagic == other.christmasMagic
-                    && alive == other.alive;
+        return this.hunger == other.hunger
+                && Objects.equals(this.name, other.name)
+                && gender == other.gender
+                && fatigue == other.fatigue
+                && resting == other.resting
+                && christmasMagic == other.christmasMagic
+                && alive == other.alive;
     }
+    /**
+     * Retourne le nom du personnage.
+     *
+     * @return le nom du personnage
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Retourne le genre du personnage.
+     *
+     * @return le genre du personnage
+     */
     public Gender getGender() {
         return gender;
     }
 
+    /**
+     * Retourne l'âge du personnage.
+     *
+     * @return l'âge du personnage
+     */
     public int getAge() {
         return age;
     }
 
+    /**
+     * Modifie l'âge du personnage (borné à {@code >= 0}).
+     *
+     * @param age le nouvel âge
+     */
     public void setAge(int age) {
         this.age = Math.max(0, age);
     }
 
-    public int getChristmasMagic(){
+    /**
+     * Retourne le niveau de magie de Noël du personnage.
+     *
+     * @return le niveau de magie de Noël dans [0, 100]
+     */
+    public int getChristmasMagic() {
         return this.christmasMagic;
     }
 
+    /**
+     * Définit le niveau de magie de Noël en le bornant dans [0, 100].
+     *
+     * @param christmasMagic le nouveau niveau de magie
+     */
     public void setChristmasMagic(int christmasMagic) {
         this.christmasMagic = Math.clamp(christmasMagic, 0, 100);
     }
 
+    /**
+     * Diminue la fatigue du personnage sans descendre sous 0.
+     *
+     * @param delta décrément strictement positif
+     */
     public void decreaseFatigue(int delta) {
         if (delta > 0) {
             this.fatigue = Math.max(0, this.fatigue - delta);
         }
     }
 
+    /**
+     * Augmente la fatigue du personnage sans dépasser 100.
+     *
+     * @param delta incrément strictement positif
+     */
     public void increaseFatigue(int delta) {
         if (delta > 0) {
             this.fatigue = Math.min(100, this.fatigue + delta);
         }
     }
-    public boolean isResting(){
+
+    /**
+     * Indique si le personnage est actuellement au repos.
+     *
+     * @return {@code true} si le personnage est au repos
+     */
+    public boolean isResting() {
         return resting;
     }
 
+    /**
+     * Modifie l'état vital du personnage.
+     *
+     * @param alive {@code true} si le personnage est en vie
+     */
     public void setAlive(boolean alive) {
         this.alive = alive;
     }
-    public boolean isAlive(){
+
+    /**
+     * Indique si le personnage est en vie.
+     *
+     * @return {@code true} si le personnage est vivant
+     */
+    public boolean isAlive() {
         return alive;
     }
 
+    /**
+     * Retourne le bâtiment actuellement occupé par le personnage.
+     *
+     * @return le bâtiment occupé, ou {@code null} s'il est à l'extérieur
+     */
     public Building getOccupes() {
         return occupes;
     }
 
+    /**
+     * Met à jour la référence vers le bâtiment occupé par le personnage.
+     *
+     * @param building le bâtiment occupé (ou {@code null} s'il est dehors)
+     */
     public void setOccupes(Building building) {
         this.occupes = building;
     }
 
+    /**
+     * Retourne le niveau de faim actuel du personnage.
+     *
+     * @return la faim dans [0, 100]
+     */
     public int getHunger() {
         return hunger;
     }
 
-    /** @param gender le nouveau genre du personnage */
+    /**
+     * Modifie le genre du personnage.
+     *
+     * @param gender le nouveau genre du personnage
+     */
     public void setGender(Gender gender) {
         this.gender = gender;
     }
 
-
+    /**
+     * Retourne le niveau de fatigue actuel du personnage.
+     *
+     * @return la fatigue dans [0, 100]
+     */
     public int getFatigue() {
         return fatigue;
     }
 
-    /** @return une représentation textuelle présentant le nom et la classe du personnage */
-    public String toString(){
+    /**
+     * Retourne une représentation textuelle présentant le nom et la classe du personnage.
+     *
+     * @return une représentation textuelle du personnage
+     */
+    @Override
+    public String toString() {
         return "Hello i am " + getName() + " the " + this.getClass().getSimpleName();
     }
 
@@ -231,12 +318,20 @@ public abstract class Character {
         die();
     }
 
-    /** @return {@code true} si le personnage est affamé ({@code hunger >= 80}) */
+    /**
+     * Indique si le personnage est affamé ({@code hunger >= 80}).
+     *
+     * @return {@code true} si le personnage est affamé ({@code hunger >= 80})
+     */
     public boolean isStarving() {
         return hunger >= 80;
     }
 
-    /** @return {@code true} si le personnage est épuisé ({@code fatigue >= 80}) */
+    /**
+     * Indique si le personnage est épuisé ({@code fatigue >= 80}).
+     *
+     * @return {@code true} si le personnage est épuisé ({@code fatigue >= 80})
+     */
     public boolean isExhausted() {
         return fatigue >= 80;
     }

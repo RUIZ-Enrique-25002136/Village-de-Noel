@@ -138,7 +138,11 @@ public class Reserve extends Building {
         return stock.getOrDefault(food, 0);
     }
 
-    /** @return le nombre total de rations actuellement stockées */
+    /**
+     * Retourne le nombre total de rations actuellement stockées.
+     *
+     * @return le nombre total de rations actuellement stockées
+     */
     public int getTotalFoodCount() {
         int total = 0;
         for (int qty : stock.values()) {
@@ -147,7 +151,11 @@ public class Reserve extends Building {
         return total;
     }
 
-    /** @return la capacité maximale de rations de la réserve */
+    /**
+     * Retourne la capacité maximale de rations de la réserve.
+     *
+     * @return la capacité maximale de rations de la réserve
+     */
     public int getMaxFoodCapacity() {
         return maxFoodCapacity;
     }
@@ -163,7 +171,11 @@ public class Reserve extends Building {
         return food != null && quantity > 0 && getFoodQuantity(food) >= quantity;
     }
 
-    /** @return une vue non modifiable du stock par aliment */
+    /**
+     * Retourne une vue non modifiable du stock par aliment.
+     *
+     * @return une vue non modifiable du stock par aliment
+     */
     public Map<Food, Integer> getStock() {
         return Collections.unmodifiableMap(stock);
     }

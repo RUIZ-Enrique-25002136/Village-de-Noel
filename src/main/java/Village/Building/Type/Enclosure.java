@@ -39,7 +39,11 @@ public class Enclosure<T extends Creature> extends Building {
         this.creatureType = creatureType;
     }
 
-    /** @return la classe de créature configurée pour cet enclos */
+    /**
+     * Retourne la classe de créature configurée pour cet enclos.
+     *
+     * @return la classe de créature configurée pour cet enclos
+     */
     public Class<T> getCreatureType() {
         return creatureType;
     }

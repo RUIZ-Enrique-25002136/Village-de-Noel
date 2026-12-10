@@ -1,5 +1,5 @@
 package Village.Character.Types;
-import Village.Building.Building;
+
 import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Creature;

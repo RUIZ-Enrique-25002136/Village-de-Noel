@@ -6,7 +6,6 @@ import Village.Character.Capacities.Entertainable;
 import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
-import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 /**
@@ -49,27 +48,6 @@ public class Shop extends Building {
 
     @Override
     public void performActivities() throws VillageException {
-        if (!open || occupants.isEmpty()) {
-            return;
-        }
-        if (cleanliness == CleanlinessLevel.POOR) {
-            throw new MaintenanceException(name + " requires maintenance before further use");
-        }
-        boolean participated = false;
-        for (Character c : occupants) {
-            if (!c.isAlive() || (c instanceof Humanoid h && h.isWorking())) {
-                continue;
-            }
-            c.activate();
-            if (c instanceof Entertainable entertainable) {
-                entertainable.haveFun();
-            } else {
-                c.increaseMagic(5);
-            }
-            participated = true;
-        }
-        if (participated) {
-            deteriorateCleanliness(1);
-        }
+        performEntertainmentSession(1, false);
     }
 }

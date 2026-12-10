@@ -1,6 +1,5 @@
 package Village.Character.Types;
 
-import Village.Building.Type.Enclosure;
 import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Creature;
@@ -32,7 +31,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private DominationRank rank;
     private double impetuosityFactor;
     private Pack pack;
-    private Enclosure<Lycanthrope> enclosure;
     private boolean failedAlphaChallenge;
 
     /**
@@ -58,13 +56,22 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         this.rank = null;
         this.pack = null;
         this.failedAlphaChallenge = false;
-        activate();
     }
 
+    /**
+     * Retourne la catégorie d'âge du lycanthrope.
+     *
+     * @return la catégorie d'âge
+     */
     public AgeCategory getAgeCategory() {
         return ageCategory;
     }
 
+    /**
+     * Modifie la catégorie d'âge et réévalue le couple alpha de la meute si nécessaire.
+     *
+     * @param ageCategory la nouvelle catégorie d'âge (ignorée si {@code null})
+     */
     public void setAgeCategory(AgeCategory ageCategory) {
         if (ageCategory != null) {
             this.ageCategory = ageCategory;
@@ -74,59 +81,128 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
     }
 
+    /**
+     * Retourne la force physique du lycanthrope.
+     *
+     * @return la force (>= 1)
+     */
     public int getStrength() {
         return strength;
     }
 
+    /**
+     * Modifie la force physique du lycanthrope (bornée à >= 1).
+     *
+     * @param strength nouvelle force
+     */
     public void setStrength(int strength) {
         this.strength = Math.max(1, strength);
     }
 
+    /**
+     * Retourne le facteur de domination accumulé lors des défis.
+     *
+     * @return le facteur de domination
+     */
     public int getDominationFactor() {
         return dominationFactor;
     }
 
+    /**
+     * Définit le facteur de domination du lycanthrope.
+     *
+     * @param dominationFactor nouveau facteur de domination
+     */
     public void setDominationFactor(int dominationFactor) {
         this.dominationFactor = dominationFactor;
     }
 
+    /**
+     * Retourne le rang hiérarchique actuel dans la meute.
+     *
+     * @return le rang de domination, ou {@code null} s'il est solitaire
+     */
     public DominationRank getRank() {
         return rank;
     }
 
+    /**
+     * Définit le rang hiérarchique du lycanthrope dans sa meute.
+     *
+     * @param rank le nouveau rang (ou {@code null})
+     */
     public void setRank(DominationRank rank) {
         this.rank = rank;
     }
 
+    /**
+     * Retourne le facteur d'impétuosité influençant la prise de risque en défi.
+     *
+     * @return le facteur d'impétuosité (>= 0.1)
+     */
     public double getImpetuosityFactor() {
         return impetuosityFactor;
     }
 
+    /**
+     * Modifie le facteur d'impétuosité (borné à >= 0.1).
+     *
+     * @param impetuosityFactor nouveau facteur d'impétuosité
+     */
     public void setImpetuosityFactor(double impetuosityFactor) {
         this.impetuosityFactor = Math.max(0.1, impetuosityFactor);
     }
 
+    /**
+     * Retourne la meute à laquelle appartient le lycanthrope.
+     *
+     * @return la meute actuelle, ou {@code null} s'il est solitaire
+     */
     public Pack getPack() {
         return pack;
     }
 
+    /**
+     * Associe le lycanthrope à une meute.
+     *
+     * @param pack la meute cible (ou {@code null})
+     */
     public void setPack(Pack pack) {
         this.pack = pack;
     }
 
+    /**
+     * Indique si le lycanthrope vit en solitaire (sans meute).
+     *
+     * @return {@code true} s'il n'appartient à aucune meute
+     */
     public boolean isSolitary() {
         return pack == null;
     }
 
+    /**
+     * Indique si le lycanthrope a déjà échoué à défier le mâle alpha actuel.
+     *
+     * @return {@code true} en cas d'échec préalable contre l'alpha
+     */
     public boolean hasFailedAlphaChallenge() {
         return failedAlphaChallenge;
     }
 
+    /**
+     * Met à jour l'indicateur d'échec de défi contre le mâle alpha.
+     *
+     * @param failedAlphaChallenge {@code true} si un défi contre l'alpha a échoué
+     */
     public void setFailedAlphaChallenge(boolean failedAlphaChallenge) {
         this.failedAlphaChallenge = failedAlphaChallenge;
     }
 
-    /** @return le niveau global combinant force, facteur de domination et rang */
+    /**
+     * Retourne le niveau global combinant force, facteur de domination et rang.
+     *
+     * @return le niveau global du lycanthrope
+     */
     public int getLevel() {
         int levelBonus = rank != null ? rank.getLevelScore() * 2 : 0;
         return strength + (dominationFactor * 2) + levelBonus;
@@ -159,21 +235,20 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return p > 50;
     }
 
-    /** @return {@code true} si le lycanthrope est vivant et éveillé (capable d'entendre) */
+    /**
+     * Indique si le lycanthrope est vivant et éveillé (capable d'entendre).
+     *
+     * @return {@code true} s'il est vivant et non au repos
+     */
     public boolean canHear() {
         return isAlive() && !isResting();
     }
 
     private Howl howl(HowlType type) {
-        if (type != null) {
-            Howl howl = new Howl(this, type, false);
-            howl.displayCharacteristics();
-            return howl;
-        } else {
-            Howl howl = new Howl(this, HowlType.PACK_BELONGING, false);
-            howl.displayCharacteristics();
-            return howl;
-        }
+        HowlType effectiveType = type != null ? type : HowlType.PACK_BELONGING;
+        Howl howl = new Howl(this, effectiveType, false);
+        howl.displayCharacteristics();
+        return howl;
     }
 
     /**
@@ -187,12 +262,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         if (!isAlive() || isResting()) {
             return null;
         }
-        Howl howl;
-        if (type != null) {
-            howl = howl(type);
-        } else {
-            howl = howl(HowlType.PACK_BELONGING);
-        }
+        Howl howl = howl(type);
         if (listeners != null) {
             for (Lycanthrope listener : listeners) {
                 if (listener != null && listener != this) {

@@ -6,7 +6,6 @@ import Village.Character.Capacities.Entertainable;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Character;
 import Village.Character.Humanoid;
-import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
 /**
@@ -53,7 +52,11 @@ public class Playground extends Building {
         this(name, area, capacity, cleanliness, open, DEFAULT_DIRT_RATE);
     }
 
-    /** @return le nombre d'étapes de dégradation appliquées à chaque activité */
+    /**
+     * Retourne le nombre d'étapes de dégradation appliquées à chaque session d'activité.
+     *
+     * @return le nombre d'étapes de dégradation appliquées à chaque activité
+     */
     public int getDirtRate() {
         return dirtRate;
     }
@@ -68,29 +71,6 @@ public class Playground extends Building {
 
     @Override
     public void performActivities() throws VillageException {
-        if (!open || occupants.isEmpty()) {
-            return;
-        }
-        if (cleanliness == CleanlinessLevel.POOR) {
-            throw new MaintenanceException(name + " requires frequent maintenance before further use");
-        }
-        boolean participated = false;
-        for (Character c : occupants) {
-            if (!c.isAlive() || (c instanceof Humanoid h && h.isWorking())) {
-                continue;
-            }
-            c.activate();
-            if (c instanceof Entertainable entertainable) {
-                entertainable.haveFun();
-            } else if (c instanceof FantasticBeing fantasticBeing) {
-                fantasticBeing.actFantastically();
-            } else {
-                c.increaseMagic(5);
-            }
-            participated = true;
-        }
-        if (participated) {
-            deteriorateCleanliness(dirtRate);
-        }
+        performEntertainmentSession(dirtRate, true);
     }
 }

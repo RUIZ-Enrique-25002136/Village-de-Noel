@@ -3,7 +3,6 @@ package Village.Building.Type;
 import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Character.Character;
-import Village.Character.Types.PranksterElfDecorator;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
@@ -79,7 +78,11 @@ public class ClockTower extends Building {
         updateTime();
     }
 
-    /** @return l'heure courante enregistrée */
+    /**
+     * Retourne l'heure courante enregistrée.
+     *
+     * @return l'heure courante enregistrée
+     */
     public LocalTime getCurrentTime() {
         return currentTime;
     }
@@ -110,7 +113,11 @@ public class ClockTower extends Building {
         return time.format(TIME_FORMATTER);
     }
 
-    /** @return le dernier total de magie de Noël calculé */
+    /**
+     * Retourne le dernier total de magie de Noël calculé.
+     *
+     * @return le dernier total de magie de Noël calculé
+     */
     public int getTotalMagic() {
         return totalMagic;
     }
@@ -154,21 +161,13 @@ public class ClockTower extends Building {
         Set<Character> uniqueCharacters = Collections.newSetFromMap(new IdentityHashMap<>());
         int sum = 0;
         for (Character c : characters) {
-            Character actual = unwrapDecorator(c);
+            Character actual = Building.unwrapCharacter(c);
             if (actual != null && actual.isAlive() && uniqueCharacters.add(actual)) {
                 sum += actual.getChristmasMagic();
             }
         }
         this.totalMagic = sum;
         return this.totalMagic;
-    }
-
-    private Character unwrapDecorator(Character c) {
-        Character current = c;
-        while (current instanceof PranksterElfDecorator decorator) {
-            current = decorator.unwrap();
-        }
-        return current;
     }
 
     @Override

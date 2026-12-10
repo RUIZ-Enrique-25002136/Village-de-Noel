@@ -23,15 +23,28 @@ import java.util.function.BiConsumer;
  */
 public final class VillageDialogs {
 
+    /**
+     * Catégories visuelles de notifications toast.
+     */
     public enum ToastKind {
+        /** Message informatif neutre. */
         INFO,
+        /** Message confirmant le succès d'une action. */
         SUCCESS,
+        /** Message signalant une erreur ou un refus. */
         ERROR
     }
 
     private VillageDialogs() {
     }
 
+    /**
+     * Affiche une bannière toast animée dans la couche dédiée.
+     *
+     * @param toastHost conteneur hôte du toast
+     * @param message   texte à afficher
+     * @param kind      catégorie visuelle du toast
+     */
     public static void showToast(StackPane toastHost, String message, ToastKind kind) {
         if (toastHost == null || message == null || message.isBlank()) return;
 
@@ -70,6 +83,14 @@ public final class VillageDialogs {
         seq.play();
     }
 
+    /**
+     * Ouvre un dialogue modal permettant de choisir un aliment et une quantité à livrer
+     * dans la réserve spécifiée.
+     *
+     * @param modalLayer couche modale de la scène
+     * @param reserve    réserve alimentaire ciblée
+     * @param onConfirm  callback exécuté lors de la validation avec l'aliment et la quantité choisis
+     */
     public static void showFeedDialog(
             StackPane modalLayer,
             Reserve reserve,
@@ -140,6 +161,14 @@ public final class VillageDialogs {
         openModal(modalLayer, card);
     }
 
+    /**
+     * Ouvre un dialogue modal permettant de transférer un personnage vivant vers un bâtiment compatible.
+     *
+     * @param modalLayer  couche modale de la scène
+     * @param village     modèle du village
+     * @param preselected personnage présélectionné (peut être {@code null})
+     * @param onConfirm   callback exécuté lors de la validation avec le personnage et le bâtiment cible
+     */
     public static void showTransferDialog(
             StackPane modalLayer,
             SantaVillage village,
@@ -228,6 +257,14 @@ public final class VillageDialogs {
         openModal(modalLayer, card);
     }
 
+    /**
+     * Affiche l'écran modal de fin de partie (victoire ou défaite) avec le bilan
+     * et l'option de relancer une partie.
+     *
+     * @param modalLayer couche modale de la scène
+     * @param village    modèle du village terminé
+     * @param onReplay   action exécutée si l'utilisateur clique sur « Rejouer une partie »
+     */
     public static void showGameOverOverlay(
             StackPane modalLayer,
             SantaVillage village,

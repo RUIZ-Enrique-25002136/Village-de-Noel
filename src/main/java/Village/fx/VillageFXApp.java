@@ -30,6 +30,12 @@ public class VillageFXApp extends Application {
 
     private JavaFXView fxView;
 
+    /**
+     * Construit l'application JavaFX du Village de Noël.
+     */
+    public VillageFXApp() {
+    }
+
     @Override
     public void start(Stage stage) {
         SantaVillage village = SantaVillage.createDefaultVillage();
@@ -127,6 +133,11 @@ public class VillageFXApp extends Application {
         }
     }
 
+    /**
+     * Point d'entrée autonome pour lancer directement l'application JavaFX.
+     *
+     * @param args arguments de ligne de commande
+     */
     public static void main(String[] args) {
         launch(args);
     }

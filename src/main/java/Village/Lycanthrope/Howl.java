@@ -26,22 +26,38 @@ public class Howl {
         this.response = response;
     }
 
-    /** @return le lycanthrope ayant émis ce hurlement */
+    /**
+     * Retourne le lycanthrope ayant émis ce hurlement.
+     *
+     * @return le lycanthrope ayant émis ce hurlement
+     */
     public Lycanthrope getEmitter() {
         return emitter;
     }
 
-    /** @return le type du hurlement */
+    /**
+     * Retourne le type du hurlement.
+     *
+     * @return le type du hurlement
+     */
     public HowlType getType() {
         return type;
     }
 
-    /** @return la meute de l'émetteur au moment de l'émission, ou {@code null} s'il est solitaire */
+    /**
+     * Retourne la meute de l'émetteur au moment de l'émission.
+     *
+     * @return la meute de l'émetteur, ou {@code null} s'il est solitaire
+     */
     public Pack getPack() {
         return pack;
     }
 
-    /** @return {@code true} si ce hurlement est une réponse */
+    /**
+     * Indique si ce hurlement est une réponse à un appel précédent.
+     *
+     * @return {@code true} si ce hurlement est une réponse
+     */
     public boolean isResponse() {
         return response;
     }

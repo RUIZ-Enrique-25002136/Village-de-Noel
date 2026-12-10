@@ -27,9 +27,30 @@ public class PranksterElfDecorator extends ChristmasElf {
      * @param wrappedElf le lutin à décorer (non nul)
      */
     public PranksterElfDecorator(ChristmasElf wrappedElf) {
-        super(Objects.requireNonNull(wrappedElf.getName()), wrappedElf.getGender(), wrappedElf.getAge(),
+        super(Objects.requireNonNull(Objects.requireNonNull(wrappedElf, "wrappedElf cannot be null").getName()),
+                wrappedElf.getGender(), wrappedElf.getAge(),
                 wrappedElf.getHunger(), wrappedElf.getFatigue(), wrappedElf.getChristmasMagic());
         this.wrappedElf = wrappedElf;
+    }
+
+    @Override
+    public String getName() {
+        return wrappedElf.getName();
+    }
+
+    @Override
+    public Gender getGender() {
+        return wrappedElf.getGender();
+    }
+
+    @Override
+    public int getAge() {
+        return wrappedElf.getAge();
+    }
+
+    @Override
+    public void setAge(int age) {
+        wrappedElf.setAge(age);
     }
 
     @Override
@@ -243,7 +264,11 @@ public class PranksterElfDecorator extends ChristmasElf {
         wrappedElf.setHunger(hunger);
     }
 
-    /** @return le {@link ChristmasElf} sous-jacent décoré par cette instance */
+    /**
+     * Retourne le {@link ChristmasElf} sous-jacent décoré par cette instance.
+     *
+     * @return le {@link ChristmasElf} sous-jacent décoré par cette instance
+     */
     public ChristmasElf unwrap() {
         return wrappedElf;
     }
