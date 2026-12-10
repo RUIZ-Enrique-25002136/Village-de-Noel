@@ -1,13 +1,15 @@
 package Village;
 
+import Village.Building.Type.ClockTower;
+import Village.Building.Type.SantaHouse;
+import Village.Character.Capacities.Worker;
+import Village.Character.Character;
 import Village.Building.Building;
 import Village.Building.CleanlinessLevel;
 import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.SantaClausSingleton;
-import Village.Character.Capacities.Worker;
-import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
 import Village.Character.Types.*;
@@ -19,6 +21,7 @@ import Village.exceptions.VillageException;
 
 import java.time.LocalTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import java.util.Random;
 
@@ -79,6 +82,15 @@ public class SantaVillage {
     private boolean lycanthropesSoothedThisTurn = false;
     /** Journal humoristique des événements du dernier tour. */
     private final List<String> lastTickEvents = new ArrayList<>();
+    // SantaVillage.java
+    private SortingStrategy sortingStrategy = new MergeSort();
+
+    public void setSortingStrategy(SortingStrategy sortingStrategy) {
+        if (sortingStrategy != null) {
+            this.sortingStrategy = sortingStrategy;
+        }
+    }
+// Puis remplacer tous les SortingStrategy.sort(...) par sortingStrategy.sort(...)
 
     /**
      * Construit un village vide avec les seuils d'équilibre par défaut
@@ -334,6 +346,7 @@ public class SantaVillage {
      * @param delta le bonus de magie positif
      * @return {@code true} si le boost a été appliqué
      */
+
     public boolean santaBoostMagic(Character c, int delta) {
         if (isGameOver()) {
             return false;
@@ -618,12 +631,13 @@ public class SantaVillage {
      * Déclenche la réaction de tous les humanoïdes présents dans un bâtiment
      * lorsqu'une rencontre fatale y survient.
      *
-     * @param b le bâtiment dans lequel l'événement s'est produit
+     * @param b le bâtiment
+     *        dans lequel l'événement s'est produit
      */
     public void handleFatalEncounter(Building b) {
-        for (Humanoid h : b.getHumanoid()) {
-            h.witnessFatalEncounter();
-        }
+
+        b.getOccupants().stream().filter(Humanoid.class::isInstance).map(Humanoid.class::cast).forEach(Humanoid::witnessFatalEncounter);
+
     }
 
     /**
@@ -650,6 +664,7 @@ public class SantaVillage {
             }
         }
     }
+
 
     /**
      * Dégrade aléatoirement la propreté de quelques bâtiments du village.
@@ -771,5 +786,45 @@ public class SantaVillage {
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
     }
+    public List<Character> getSortedCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        return sortCopy(characters, criteria.comparator(ascending));
+    }
 
+    public List<Character> getSortedAliveCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        List<Character> alive = characters.stream()
+                .filter(Character::isAlive)
+                .collect(Collectors.toCollection(ArrayList::new));
+        sortingStrategy.sort(alive, criteria.comparator(ascending));
+        return alive;
+    }
+    public List<Character> getSortedOccupants(Building b, CharacterSortCriteria criteria, boolean ascending) {
+        if (b == null) return new ArrayList<>();
+        return sortCopy(b.getOccupants(), criteria.comparator(ascending));
+    }
+    public List<Character> getSortedOutsideCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        List<Character> outside = characters.stream()
+                .filter(c -> c.getOccupes() == null)
+                .collect(Collectors.toCollection(ArrayList::new));
+        sortingStrategy.sort(outside, criteria.comparator(ascending));
+        return outside;
+    }
+    public List<Building> getSortedBuildings(BuildingSortCriteria criteria, boolean ascending) {
+        return sortCopy(buildings, criteria.comparator(ascending));
+    }
+    public void sortCharactersInPlace(CharacterSortCriteria criteria, boolean ascending) {
+        sortingStrategy.sort(characters, criteria.comparator(ascending));
+    }
+    public void sortBuildingsInPlace(BuildingSortCriteria criteria, boolean ascending) {
+        sortingStrategy.sort(buildings, criteria.comparator(ascending));
+    }
+    private <T> List<T> sortCopy(java.util.Collection<T> source, Comparator<? super T> comparator) {
+        List<T> copy = new ArrayList<>(source);
+        sortingStrategy.sort(copy, comparator);
+        return copy;
+    }
 }
+
+
+
+
+
