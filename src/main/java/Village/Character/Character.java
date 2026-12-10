@@ -166,7 +166,7 @@ public abstract class Character {
 
     /** @return une représentation textuelle présentant le nom et la classe du personnage */
     public String toString(){
-        return "Hello i am " + getName() + " the " + this.getClass().getName();
+        return "Hello i am " + getName() + " the " + this.getClass().getSimpleName();
     }
 
     /**

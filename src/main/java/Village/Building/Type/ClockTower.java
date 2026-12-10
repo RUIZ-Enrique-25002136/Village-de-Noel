@@ -29,7 +29,7 @@ public class ClockTower extends Building {
     private volatile LocalTime currentTime;
     private volatile int totalMagic;
 
-    private ClockTower() {
+    public ClockTower() {
         super("Clock Tower", 80.0, 0, CleanlinessLevel.GOOD, false);
         this.currentTime = LocalTime.now();
         this.totalMagic = 0;

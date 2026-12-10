@@ -1,5 +1,7 @@
 package Village;
 
+import Village.Building.Type.ClockTower;
+import Village.Building.Type.SantaHouse;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Building.Building;
@@ -11,6 +13,7 @@ import Village.Character.Humanoid;
 import Village.exceptions.VillageException;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Représente le modèle central du Village du Père Noël.
@@ -23,6 +26,7 @@ public class SantaVillage {
     /** Instance unique du Père Noël supervisant le village. */
     private SantaClausSingleton santa = SantaClausSingleton.getInstance();
     /** Liste des bâtiments présents dans le village. */
+    private ClockTower clock = new ClockTower();
     private ArrayList<Building> buildings = new ArrayList<>();
     /** Liste des personnages enregistrés dans le village. */
     private ArrayList<Character> characters = new ArrayList<>();
@@ -54,18 +58,25 @@ public class SantaVillage {
      * Exécute un pas (tick) de simulation sur le village.
      * <p>Note : squelette d'architecture à implémenter.</p>
      */
-    public void simulateTick(){};
+    public void simulateTick(){
+        charactersMakeActions();
+        randomCleanliness();
+        addFood();
+        charactersMakeSounds();
+        funeralMeet(buildings.get(r.nextInt(buildings.size())));
+    };
 
     /**
      * Déclenche la réaction de tous les humanoïdes présents dans un bâtiment
      * lorsqu'une rencontre fatale y survient.
      *
-     * @param b le bâtiment dans lequel l'événement s'est produit
+     * @param b le bâtiment
+     *        dans lequel l'événement s'est produit
      */
     public void handleFatalEncounter(Building b){
-        for(Humanoid h: b.getHumanoid()){
-            h.witnessFatalEncounter();
-        }
+
+        b.getOccupants().stream().filter(Humanoid.class::isInstance).map(Humanoid.class::cast).forEach(Humanoid::witnessFatalEncounter);
+
     }
 
     /**
@@ -93,6 +104,7 @@ public class SantaVillage {
             }
         }
 }
+
 
     /**
      * Dégrade aléatoirement la propreté de quelques bâtiments du village.
@@ -218,6 +230,42 @@ public class SantaVillage {
         if (c.isAlive()) return;
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
+    }
+    public List<Character> getSortedCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        return sortCopy(characters, criteria.comparator(ascending));
+    }
+
+    public List<Character> getSortedAliveCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        List<Character> alive = characters.stream()
+                .filter(Character::isAlive)
+                .collect(Collectors.toCollection(ArrayList::new));
+        SortingStrategy.sort(alive, criteria.comparator(ascending));
+        return alive;
+    }
+    public List<Character> getSortedOccupants(Building b, CharacterSortCriteria criteria, boolean ascending) {
+        if (b == null) return new ArrayList<>();
+        return sortCopy(b.getOccupants(), criteria.comparator(ascending));
+    }
+    public List<Character> getSortedOutsideCharacters(CharacterSortCriteria criteria, boolean ascending) {
+        List<Character> outside = characters.stream()
+                .filter(c -> c.getOccupes() == null)
+                .collect(Collectors.toCollection(ArrayList::new));
+        SortingStrategy.sort(outside, criteria.comparator(ascending));
+        return outside;
+    }
+    public List<Building> getSortedBuildings(BuildingSortCriteria criteria, boolean ascending) {
+        return sortCopy(buildings, criteria.comparator(ascending));
+    }
+    public void sortCharactersInPlace(CharacterSortCriteria criteria, boolean ascending) {
+        SortingStrategy.sort(characters, criteria.comparator(ascending));
+    }
+    public void sortBuildingsInPlace(BuildingSortCriteria criteria, boolean ascending) {
+        SortingStrategy.sort(buildings, criteria.comparator(ascending));
+    }
+    private <T> List<T> sortCopy(java.util.Collection<T> source, Comparator<? super T> comparator) {
+        List<T> copy = new ArrayList<>(source);
+        SortingStrategy.sort(copy, comparator);
+        return copy;
     }
 }
 
