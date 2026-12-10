@@ -10,6 +10,9 @@ import Village.Character.Types.Reindeer;
 import Village.exceptions.*;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -96,6 +99,12 @@ public class ExceptionsAndVillageCoreTest {
         assertDoesNotThrow(() -> mergeSort.sort(items, Comparator.naturalOrder()));
         assertDoesNotThrow(() -> quickSort.sort(items, Comparator.naturalOrder()));
 
-        assertDoesNotThrow(Main::main);
+        InputStream originalIn = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("0\n".getBytes(StandardCharsets.UTF_8)));
+            assertDoesNotThrow(Main::main);
+        } finally {
+            System.setIn(originalIn);
+        }
     }
 }

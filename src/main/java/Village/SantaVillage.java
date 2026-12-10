@@ -5,7 +5,6 @@ import Village.Building.CleanlinessLevel;
 import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.Character.Attributes.PrankType;
 import Village.Character.Attributes.SantaClausSingleton;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
@@ -15,7 +14,6 @@ import Village.Character.Types.*;
 import Village.Lycanthrope.AgeCategory;
 import Village.Lycanthrope.Colony;
 import Village.Lycanthrope.Pack;
-import Village.exceptions.InsufficientFoodException;
 import Village.exceptions.MaintenanceException;
 import Village.exceptions.VillageException;
 
@@ -34,7 +32,7 @@ import java.util.*;
  */
 public class SantaVillage {
     /** Seuil de magie totale par défaut déclenchant la tournée du Père Noël (victoire). */
-    public static final int DEFAULT_VICTORY_MAGIC_THRESHOLD = 800;
+    public static final int DEFAULT_VICTORY_MAGIC_THRESHOLD = 780;
     /** Seuil de magie totale par défaut provoquant la défaite du village. */
     public static final int DEFAULT_DEFEAT_MAGIC_THRESHOLD = 220;
     /** Baisse naturelle de magie due au froid polaire à chaque tour. */
@@ -102,6 +100,7 @@ public class SantaVillage {
         this.victoryMagicThreshold = victoryMagicThreshold;
         this.defeatMagicThreshold = defeatMagicThreshold;
         this.clockTower.setCurrentTime(simulatedTime);
+        this.santa.resetActions();
     }
 
     /**
@@ -279,7 +278,7 @@ public class SantaVillage {
      * @throws MaintenanceException si le bâtiment ne nécessite pas ou refuse la maintenance
      */
     public boolean santaMaintainBuilding(Building b) throws MaintenanceException {
-        if (b == null || !santa.canAct()) {
+        if (isGameOver() || b == null || !santa.canAct()) {
             return false;
         }
         if (!b.needsMaintenance() || !b.isOpen()) {
@@ -316,6 +315,9 @@ public class SantaVillage {
      * @throws VillageException si la réserve refuse ou est pleine
      */
     public boolean santaFeedReserve(Reserve reserve, Food food, int quantity) throws VillageException {
+        if (isGameOver()) {
+            return false;
+        }
         boolean fed = santa.feedReserve(reserve, food, quantity);
         if (fed) {
             addEvent("🍪 Le Père Noël livre " + quantity + "x " + food.name() + " dans " + reserve.getName() + ".");
@@ -331,6 +333,9 @@ public class SantaVillage {
      * @return {@code true} si le boost a été appliqué
      */
     public boolean santaBoostMagic(Character c, int delta) {
+        if (isGameOver()) {
+            return false;
+        }
         boolean boosted = santa.boostMagic(c, delta);
         if (boosted) {
             addEvent(ChristmasHumor.randomBoostQuote(c.getName(), r));
@@ -349,6 +354,9 @@ public class SantaVillage {
      * @throws VillageException si le bâtiment refuse l'admission
      */
     public boolean santaTransferCharacter(Character c, Building dest) throws VillageException {
+        if (isGameOver()) {
+            return false;
+        }
         boolean transferred = santa.transferCharacter(c, dest);
         if (transferred) {
             addEvent("🛷 Le Père Noël escorte " + c.getName() + " vers " + dest.getName() + ".");
@@ -363,7 +371,7 @@ public class SantaVillage {
      * @return {@code true} si la colonie a été apaisée
      */
     public boolean santaSootheLycanthropes() {
-        if (!santa.canAct()) {
+        if (isGameOver() || !santa.canAct()) {
             return false;
         }
         List<Lycanthrope> aliveWolves = lycanthropeColony.getAllLycanthropes().stream()
@@ -382,6 +390,7 @@ public class SantaVillage {
             wolf.increaseMagic(6);
             wolf.decreaseHunger(20);
         }
+        VillageTickCoordinator.returnLooseWolvesToEnclosures(lycanthropeColony, buildings, true);
         lycanthropesSoothedThisTurn = true;
         addEvent(ChristmasHumor.randomSoothePackQuote(r));
         evaluateGameState();
@@ -396,6 +405,9 @@ public class SantaVillage {
      * @return le texte de la blague racontée
      */
     public String santaTellChristmasJoke() {
+        if (isGameOver()) {
+            return "🎄 La partie est déjà terminée !";
+        }
         if (jokeUsedThisTurn) {
             return "😅 Ho ho ho ! Le Père Noël a déjà épuisé son quota de blagues pour ce tour !";
         }
@@ -410,6 +422,7 @@ public class SantaVillage {
             addEvent("🎤 Blague du Père Noël : " + joke);
         }
         evaluateGameState();
+        notifyObservers();
         return joke;
     }
 
@@ -561,16 +574,18 @@ public class SantaVillage {
         santa.resetActions();
 
         if (!characters.isEmpty()) {
-            handleAutonomousNeeds();
+            VillageTickCoordinator.handleAutonomousNeeds(buildings, characters);
         }
 
-        runBuildingActivities();
-        runSnowmanMelting();
-        runPranksterElves();
-        simulateLycanthropeStep();
+        VillageTickCoordinator.runBuildingActivities(buildings, this::addEvent);
+        VillageTickCoordinator.runSnowmanMelting(characters, this::removeIfDead, this::addEvent);
+        VillageTickCoordinator.runPranksterElves(characters, r, this::addEvent);
+        VillageTickCoordinator.simulateLycanthropeStep(
+                lycanthropeColony, buildings, characters, lycanthropesSoothedThisTurn, r,
+                this::addCharacter, this::removeIfDead, this::funeralMeet, this::addEvent);
 
         if (!characters.isEmpty()) {
-            triggerRandomChristmasEvent();
+            VillageTickCoordinator.triggerRandomChristmasEvent(characters, lycanthropeColony, r, this::addEvent);
         }
 
         applyTimeAndPolarChill();
@@ -578,313 +593,6 @@ public class SantaVillage {
         lycanthropesSoothedThisTurn = false;
         evaluateGameState();
         notifyObservers();
-    }
-
-    private void handleAutonomousNeeds() {
-        Confectionery openConfectionery = findAvailableBuilding(Confectionery.class);
-        Cottage openCottage = findAvailableBuilding(Cottage.class);
-
-        for (Character c : new ArrayList<>(characters)) {
-            if (!c.isAlive()) {
-                continue;
-            }
-            if (c.getHunger() >= 65 && !(c instanceof Lycanthrope)) {
-                if (openConfectionery != null && c.getOccupes() != openConfectionery
-                        && openConfectionery.canAdmit(c)
-                        && openConfectionery.getOccupantsCount() < openConfectionery.getCapacity()) {
-                    try {
-                        openConfectionery.admit(c);
-                    } catch (VillageException ignored) {
-                    }
-                }
-            } else if (c instanceof Humanoid h && h.getFatigue() >= 70) {
-                if (openCottage != null && h.getOccupes() != openCottage
-                        && openCottage.canAdmit(h)
-                        && openCottage.getOccupantsCount() < openCottage.getCapacity()) {
-                    try {
-                        openCottage.admit(h);
-                    } catch (VillageException ignored) {
-                    }
-                }
-            } else if (c instanceof Worker && c.getFatigue() <= 15) {
-                Building current = c.getOccupes();
-                if (current == null || current instanceof Cottage || current instanceof Confectionery) {
-                    Building workplace = findWorkplaceFor(c);
-                    if (workplace != null && workplace != current) {
-                        try {
-                            workplace.admit(c);
-                        } catch (VillageException ignored) {
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private <T extends Building> T findAvailableBuilding(Class<T> type) {
-        for (Building b : buildings) {
-            if (type.isInstance(b) && b.isOpen() && b.getCleanliness() != CleanlinessLevel.POOR
-                    && b.getOccupantsCount() < b.getCapacity()) {
-                return type.cast(b);
-            }
-        }
-        return null;
-    }
-
-    private Building findWorkplaceFor(Character c) {
-        for (Building b : buildings) {
-            if ((b instanceof Workshop || b instanceof PostOffice)
-                    && b.isOpen()
-                    && b.getCleanliness() != CleanlinessLevel.POOR
-                    && b.getOccupantsCount() < b.getCapacity()
-                    && b.canAdmit(c)) {
-                return b;
-            }
-        }
-        return null;
-    }
-
-    private void runBuildingActivities() {
-        for (Building b : new ArrayList<>(buildings)) {
-            if (b instanceof ClockTower) {
-                continue;
-            }
-            try {
-                b.performActivities();
-            } catch (MaintenanceException e) {
-                addEvent("🚨 " + b.getName() + " est trop sale ! Activité suspendue en attendant le balai du Père Noël.");
-            } catch (InsufficientFoodException e) {
-                addEvent("🍪 Plus assez de provisions dans la réserve pour " + b.getName() + " !");
-            } catch (VillageException e) {
-                addEvent("⚠️ Incident dans " + b.getName() + " : " + e.getMessage());
-            }
-        }
-    }
-
-    private void runSnowmanMelting() {
-        for (Character c : new ArrayList<>(characters)) {
-            if (c instanceof LivingSnowman snowman && snowman.isAlive() && snowman.getOccupes() != null) {
-                snowman.melt();
-                if (snowman.isAlive()) {
-                    addEvent("💧 " + snowman.getName() + " transpire à grosses gouttes dans "
-                            + snowman.getOccupes().getName() + " !");
-                } else {
-                    addEvent("🫠 " + snowman.getName() + " a fondu en flaque festive dans "
-                            + snowman.getOccupes().getName() + " !");
-                    removeIfDead(snowman);
-                }
-            }
-        }
-    }
-
-    private void runPranksterElves() {
-        List<Humanoid> humanoids = characters.stream()
-                .filter(Humanoid.class::isInstance)
-                .map(Humanoid.class::cast)
-                .filter(Character::isAlive)
-                .toList();
-        List<Creature> creatures = characters.stream()
-                .filter(Creature.class::isInstance)
-                .map(Creature.class::cast)
-                .filter(Character::isAlive)
-                .toList();
-
-        PrankType[] pranks = PrankType.values();
-        for (Character c : new ArrayList<>(characters)) {
-            if (c instanceof PranksterElfDecorator prankster && prankster.isAlive() && r.nextInt(100) < 40) {
-                PrankType prank = pranks[r.nextInt(pranks.length)];
-                prankster.performPrank(prank, humanoids, creatures);
-                addEvent("🎭 " + prankster.getName() + " a lancé la farce « " + prank.getPrankName() + " » !");
-            }
-        }
-    }
-
-    private void simulateLycanthropeStep() {
-        if (lycanthropeColony.getAllLycanthropes().isEmpty()) {
-            return;
-        }
-
-        Set<String> knownPacks = new HashSet<>();
-        for (Pack p : lycanthropeColony.getPacks()) {
-            knownPacks.add(p.getName());
-        }
-        Set<Lycanthrope> knownWolves = Collections.newSetFromMap(new IdentityHashMap<>());
-        knownWolves.addAll(lycanthropeColony.getAllLycanthropes());
-
-        lycanthropeColony.simulateStep();
-
-        // Nouvelles meutes créées à partir des solitaires
-        for (Pack p : lycanthropeColony.getPacks()) {
-            if (!knownPacks.contains(p.getName())) {
-                addEvent("🐺💕 Nouvelle meute fondée : " + p.getName() + " !");
-                assignAvailableEnclosure(p);
-            }
-        }
-
-        // Nouveaux louveteaux nés pendant la saison des amours
-        for (Lycanthrope wolf : lycanthropeColony.getAllLycanthropes()) {
-            if (!knownWolves.contains(wolf)) {
-                wolf.setChristmasMagic(10);
-                addCharacter(wolf);
-                admitWolfToEnclosure(wolf);
-                addEvent("🐾 Naissance d'un louveteau : " + wolf.getName() + " rejoint la colonie !");
-            }
-        }
-
-        if (lycanthropeColony.isMatingSeason()) {
-            addEvent("🌕💘 Saison des amours chez les lycanthropes ! Les hurlements résonnent dans la nuit.");
-        }
-
-        // Défi hiérarchique aléatoire au sein d'une meute
-        List<Pack> packs = lycanthropeColony.getPacks();
-        if (!packs.isEmpty()) {
-            Pack chosen = packs.get(r.nextInt(packs.size()));
-            List<Lycanthrope> awakeMembers = chosen.getMembers().stream()
-                    .filter(m -> m.isAlive() && !m.isResting())
-                    .toList();
-            if (awakeMembers.size() >= 2) {
-                Lycanthrope challenger = awakeMembers.get(r.nextInt(awakeMembers.size()));
-                Lycanthrope target = awakeMembers.get(r.nextInt(awakeMembers.size()));
-                if (challenger != target && challenger.attemptDomination(target)) {
-                    addEvent("🐺👑 " + challenger.getName() + " domine " + target.getName()
-                            + " dans la meute " + chosen.getName() + " !");
-                }
-            }
-        }
-
-        // Agitation ou infiltration des lycanthropes s'ils n'ont pas été apaisés
-        handleLycanthropeInfiltration();
-
-        // Nettoyage des lycanthropes transformés en humains pour toujours
-        for (Character c : new ArrayList<>(characters)) {
-            if (c instanceof Lycanthrope l && !l.isAlive()) {
-                addEvent("🧑✨ " + l.getName() + " s'est transformé en humain et a pris le premier traîneau pour la ville !");
-                removeIfDead(l);
-            }
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    private void assignAvailableEnclosure(Pack pack) {
-        for (Building b : buildings) {
-            if (b instanceof Enclosure<?> enc && (enc.getCreatureType() == null || enc.getCreatureType() == Lycanthrope.class)) {
-                Enclosure<Lycanthrope> wolfEnc = (Enclosure<Lycanthrope>) enc;
-                if (wolfEnc.getOccupantsCount() == 0 && pack.isEnclosureAvaible(wolfEnc)) {
-                    pack.setEnclosure(wolfEnc);
-                    return;
-                }
-            }
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    private void admitWolfToEnclosure(Lycanthrope wolf) {
-        if (wolf.getPack() != null && wolf.getPack().getEnclosure() != null) {
-            Enclosure<Lycanthrope> packEnc = wolf.getPack().getEnclosure();
-            if (packEnc.isOpen() && packEnc.getOccupantsCount() < packEnc.getCapacity()) {
-                try {
-                    packEnc.admit(wolf);
-                    return;
-                } catch (VillageException ignored) {
-                }
-            }
-        }
-        for (Building b : buildings) {
-            if (b instanceof Enclosure<?> enc && (enc.getCreatureType() == null || enc.getCreatureType() == Lycanthrope.class)) {
-                Enclosure<Lycanthrope> wolfEnc = (Enclosure<Lycanthrope>) enc;
-                if (wolfEnc.isOpen() && wolfEnc.getOccupantsCount() < wolfEnc.getCapacity() && wolfEnc.canAdmit(wolf)) {
-                    try {
-                        wolfEnc.admit(wolf);
-                        return;
-                    } catch (VillageException ignored) {
-                    }
-                }
-            }
-        }
-    }
-
-    private void handleLycanthropeInfiltration() {
-        if (lycanthropesSoothedThisTurn) {
-            addEvent("🐺🍪 Apaisés par les sablés du Père Noël, les lycanthropes restent sages dans leur tanière.");
-            return;
-        }
-        List<Lycanthrope> restless = lycanthropeColony.getAllLycanthropes().stream()
-                .filter(l -> l.isAlive() && !l.isResting())
-                .filter(l -> l.getHunger() >= 45
-                        || (l.getOccupes() != null && l.getOccupes().getCleanliness() == CleanlinessLevel.POOR)
-                        || r.nextInt(100) < 25)
-                .toList();
-        if (restless.isEmpty()) {
-            return;
-        }
-        Lycanthrope prowler = restless.get(r.nextInt(restless.size()));
-        if (prowler.getOccupes() != null) {
-            prowler.getOccupes().remove(prowler);
-        }
-        if (prowler.canInfiltrateHumanoids()) {
-            if (prowler.getHunger() >= 70) {
-                addEvent("🐺⚠️ " + prowler.getName() + " rôde affamé parmi les humanoïdes !");
-                funeralMeet(null);
-            } else {
-                List<Humanoid> outside = characters.stream()
-                        .filter(Humanoid.class::isInstance)
-                        .map(Humanoid.class::cast)
-                        .filter(h -> h.isAlive() && h.getOccupes() == null)
-                        .toList();
-                if (!outside.isEmpty()) {
-                    outside.forEach(h -> h.decreaseMagic(12));
-                    addEvent("🐺😱 " + prowler.getName() + " surprend les passants dehors avec un grand « AOUUUU ! » (-12 magie).");
-                } else {
-                    List<Humanoid> anyHumanoids = characters.stream()
-                            .filter(Humanoid.class::isInstance)
-                            .map(Humanoid.class::cast)
-                            .filter(Character::isAlive)
-                            .toList();
-                    if (!anyHumanoids.isEmpty()) {
-                        Humanoid scared = anyHumanoids.get(r.nextInt(anyHumanoids.size()));
-                        scared.decreaseMagic(10);
-                        addEvent("🐺👀 " + prowler.getName() + " gratte à la fenêtre de " + scared.getName() + " (-10 magie).");
-                    }
-                }
-            }
-        }
-    }
-
-    private void triggerRandomChristmasEvent() {
-        switch (r.nextInt(6)) {
-            case 0 -> {
-                characters.stream().filter(c -> c instanceof ChristmasElf && c.isAlive())
-                        .forEach(c -> c.decreaseMagic(4));
-                addEvent("☕ Grève éclair du chocolat chaud : les lutins boudent (-4 magie).");
-            }
-            case 1 -> {
-                characters.stream().filter(Character::isAlive).limit(3)
-                        .forEach(c -> c.increaseMagic(5));
-                addEvent("⛄ Bataille de boules de neige géante devant la Tour de l'Horloge (+5 magie à 3 habitants) !");
-            }
-            case 2 -> {
-                characters.stream().filter(c -> c instanceof Reindeer && c.isAlive())
-                        .forEach(c -> c.increaseFatigue(5));
-                addEvent("🧭 Panne de GPS du traîneau : Rudolphe tourne en rond au-dessus de l'écurie (+5 fatigue rennes).");
-            }
-            case 3 -> {
-                characters.stream().filter(c -> c instanceof PostalElf && c.isAlive())
-                        .forEach(c -> c.increaseMagic(8));
-                addEvent("💌 Arrivée d'un sac de lettres VIP rempli de dessins trop mignons (+8 magie aux lutins postiers) !");
-            }
-            case 4 -> {
-                characters.stream().filter(Character::isAlive)
-                        .forEach(c -> c.decreaseMagic(3));
-                addEvent("😈 Un courant d'air glacial envoyé par le cousin du Grinch traverse le village (-3 magie à tous).");
-            }
-            case 5 -> {
-                lycanthropeColony.getAllLycanthropes().stream().filter(Character::isAlive)
-                        .forEach(l -> l.increaseMagic(4));
-                addEvent("🌕🎶 Pleine Lune musicale : les loups-garous chantent « Petit Papa Noël » en polyphonie (+4 magie meute) !");
-            }
-            default -> {
-            }
-        }
     }
 
     private void applyTimeAndPolarChill() {

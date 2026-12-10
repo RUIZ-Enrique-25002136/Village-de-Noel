@@ -9,6 +9,7 @@ import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.SantaClausSingleton;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.Lycanthrope;
+import Village.Lycanthrope.Pack;
 import Village.exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
@@ -203,5 +204,76 @@ public class SimulationTest {
         SantaVillage loseVillage = new SantaVillage(100, 50);
         loseVillage.evaluateGameState();
         assertDoesNotThrow(() -> view.render(loseVillage));
+    }
+
+    @Test
+    void constructorResetsSantaActionsAcrossGames() {
+        SantaVillage first = new SantaVillage(500, 50);
+        ChristmasElf elf = new ChristmasElf("E", Gender.MALE, 100, 10, 10, 50);
+        first.addCharacter(elf);
+        first.endSantaTurn();
+        assertEquals(0, first.getSantaActionsLeft());
+
+        SantaVillage second = new SantaVillage(500, 50);
+        assertEquals(3, second.getSantaActionsLeft());
+        assertTrue(second.canSantaAct());
+    }
+
+    @Test
+    void jokeVictoryNotifiesObservers() {
+        SantaVillage village = new SantaVillage(100, 10);
+        ChristmasElf elf = new ChristmasElf("Joker", Gender.MALE, 100, 10, 10, 97);
+        village.addCharacter(elf);
+
+        AtomicBoolean victoryObserved = new AtomicBoolean(false);
+        village.addObserver(v -> {
+            if (v.getState() == SimulationState.VICTORY) {
+                victoryObserved.set(true);
+            }
+        });
+
+        village.santaTellChristmasJoke();
+        assertEquals(SimulationState.VICTORY, village.getState());
+        assertTrue(village.isSleighLaunched());
+        assertTrue(victoryObserved.get(), "L'observateur doit être notifié lors d'une victoire par blague");
+    }
+
+    @Test
+    void santaActionsAreBlockedAfterGameOver() throws VillageException {
+        SantaVillage village = new SantaVillage(100, 10);
+        Workshop ws = new Workshop("Atelier", 80.0, 2, CleanlinessLevel.POOR, true);
+        Reserve reserve = new Reserve("Réserve", 50.0, 20);
+        ChristmasElf elf = new ChristmasElf("Hero", Gender.FEMALE, 100, 10, 10, 100);
+        village.addBuilding(ws);
+        village.addBuilding(reserve);
+        village.addCharacter(elf);
+        assertEquals(SimulationState.VICTORY, village.evaluateGameState());
+
+        assertFalse(village.santaMaintainBuilding(ws));
+        assertFalse(village.santaFeedReserve(reserve, Food.COOKIE, 5));
+        assertFalse(village.santaBoostMagic(elf, 10));
+        assertFalse(village.santaTransferCharacter(elf, ws));
+        assertFalse(village.santaSootheLycanthropes());
+        String jokeResult = village.santaTellChristmasJoke();
+        assertTrue(jokeResult.contains("terminée"));
+    }
+
+    @Test
+    void newlyFormedPackReceivesEnclosureAndLooseWolvesReturn() {
+        SantaVillage village = SantaVillage.createDefaultVillage();
+        village.simulateTick();
+
+        Pack pack1 = village.getLycanthropeColony().getPack("Pack-1");
+        assertNotNull(pack1, "Les deux solitaires doivent former Pack-1 au tour 1");
+        assertNotNull(pack1.getEnclosure(), "Pack-1 doit recevoir la Clairière des Solitaires comme enclos");
+
+        Lycanthrope wolf = pack1.getMembers().getFirst();
+        if (wolf.getOccupes() != null) {
+            wolf.getOccupes().remove(wolf);
+        }
+        assertNull(wolf.getOccupes());
+
+        assertTrue(village.santaSootheLycanthropes());
+        assertNotNull(wolf.getOccupes(), "Un loup errant doit réintégrer un enclos lorsqu'il est apaisé");
     }
 }

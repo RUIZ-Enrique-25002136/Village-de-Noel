@@ -7,7 +7,6 @@ import Village.Character.Character;
 import Village.Lycanthrope.Colony;
 import Village.exceptions.VillageException;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -15,7 +14,7 @@ import java.util.Scanner;
  * Point d'entrée principal de l'application du Village de Noël.
  * <p>
  * Lance la simulation du village avec le joueur incarnant le Père Noël
- * (3 actions par tour) ou en mode automatique ({@code --auto}).
+ * (3 actions par tour) ou en mode automatique ({@code -Dvillage.auto=true}).
  * </p>
  */
 public class Main {

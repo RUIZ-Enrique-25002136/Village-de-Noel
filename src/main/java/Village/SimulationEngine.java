@@ -141,7 +141,8 @@ public class SimulationEngine {
 
     private boolean tryCleanDirtyBuilding(CleanlinessLevel targetLevel) {
         for (Building b : village.getBuildings()) {
-            if (b.isOpen() && b.getCleanliness() == targetLevel && b.needsMaintenance()) {
+            if (b.isOpen() && !(b instanceof Village.Building.Type.Enclosure)
+                    && b.getCleanliness() == targetLevel && b.needsMaintenance()) {
                 try {
                     if (village.santaMaintainBuilding(b)) {
                         return true;
