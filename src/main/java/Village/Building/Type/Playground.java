@@ -1,12 +1,12 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Capacities.Entertainable;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Character;
 import Village.Character.Humanoid;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
 
 /**
  * Terrain de jeu public permettant aux personnages divertissables, fantastiques

@@ -1,15 +1,16 @@
 package Village.Building;
 
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Capacities.Entertainable;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Character.Humanoid;
 import Village.Character.Types.PranksterElfDecorator;
-import Village.exceptions.BuildingFullException;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.UnauthorizedException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.BuildingFullException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Building.Exceptions.UnauthorizedException;
+import Village.Exceptions.VillageException;
 
 import java.util.ArrayList;
 import java.util.Collections;

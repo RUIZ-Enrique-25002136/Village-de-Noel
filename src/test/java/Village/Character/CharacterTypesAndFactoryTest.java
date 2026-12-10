@@ -1,14 +1,14 @@
 package Village.Character;
 
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.Shop;
 import Village.Building.Type.Workshop;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
 import Village.Character.Types.*;
-import Village.Lycanthrope.AgeCategory;
-import Village.exceptions.VillageException;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
+import Village.Exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

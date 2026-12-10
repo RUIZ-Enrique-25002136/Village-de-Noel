@@ -3,7 +3,7 @@ package Village.Character;
 import Village.Building.Building;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
 
 import java.util.Objects;
 

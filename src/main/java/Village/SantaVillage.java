@@ -1,21 +1,28 @@
 package Village;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.Character.Attributes.SantaClausSingleton;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
+import Village.Character.Types.SantaClausSingleton;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
 import Village.Character.Types.*;
-import Village.Lycanthrope.AgeCategory;
-import Village.Lycanthrope.Colony;
-import Village.Lycanthrope.Pack;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.VillageException;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
+import Village.LycanthropeRessources.Colony;
+import Village.LycanthropeRessources.Pack;
+import Village.Simulation.SimulationState;
+import Village.Sorting.Criteria.BuildingSortCriteria;
+import Village.Sorting.Criteria.CharacterSortCriteria;
+import Village.Sorting.Algorithm.MergeSort;
+import Village.Sorting.SortingStrategy;
+import Village.Ressources.ChristmasHumor;
+import Village.View.VillageObserver;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Exceptions.VillageException;
 
 import java.time.LocalTime;
 import java.util.*;

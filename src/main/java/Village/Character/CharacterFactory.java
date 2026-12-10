@@ -2,7 +2,7 @@ package Village.Character;
 
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.*;
-import Village.Lycanthrope.AgeCategory;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
 
 import java.util.Locale;
 

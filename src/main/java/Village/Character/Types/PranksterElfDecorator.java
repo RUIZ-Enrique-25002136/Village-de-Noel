@@ -7,7 +7,7 @@ import Village.Character.Attributes.PrankType;
 import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
 
 import java.util.List;
 import java.util.Objects;

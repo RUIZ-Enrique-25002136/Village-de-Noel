@@ -1,11 +1,11 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Character;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.ChristmasFairy;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
 
 /**
  * Atelier de fabrication de jouets accueillant les {@link ChristmasElf} et {@link ChristmasFairy}.

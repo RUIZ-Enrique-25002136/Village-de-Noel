@@ -1,7 +1,7 @@
 package Village;
 
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
 import Village.Building.Type.Confectionery;
 import Village.Building.Type.Shop;
 import Village.Building.Type.Workshop;
@@ -13,10 +13,15 @@ import Village.Character.Types.ChildVisitor;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.Lycanthrope;
 import Village.Character.Types.PranksterElfDecorator;
-import Village.Lycanthrope.AgeCategory;
-import Village.Lycanthrope.Colony;
-import Village.Lycanthrope.Pack;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
+import Village.LycanthropeRessources.Colony;
+import Village.LycanthropeRessources.Pack;
+import Village.Sorting.Algorithm.MergeSort;
+import Village.Sorting.Algorithm.QuickSort;
+import Village.Sorting.Criteria.BuildingSortCriteria;
+import Village.Sorting.Criteria.CharacterSortCriteria;
+import Village.Sorting.SortingStrategy;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

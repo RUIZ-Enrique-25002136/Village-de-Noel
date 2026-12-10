@@ -4,11 +4,11 @@ import Village.Character.Attributes.Gender;
 import Village.Character.Capacities.FantasticBeing;
 import Village.Character.Creature;
 
-import Village.Lycanthrope.AgeCategory;
-import Village.Lycanthrope.DominationRank;
-import Village.Lycanthrope.Howl;
-import Village.Lycanthrope.HowlType;
-import Village.Lycanthrope.Pack;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
+import Village.LycanthropeRessources.Attributes.DominationRank;
+import Village.LycanthropeRessources.Howl;
+import Village.LycanthropeRessources.Attributes.HowlType;
+import Village.LycanthropeRessources.Pack;
 
 import java.util.Collection;
 import java.util.Random;
