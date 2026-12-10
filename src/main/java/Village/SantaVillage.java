@@ -20,6 +20,8 @@ import Village.exceptions.VillageException;
 import java.time.LocalTime;
 import java.util.*;
 
+import java.util.Random;
+
 /**
  * Représente le modèle central du Village du Père Noël.
  * <p>
@@ -769,4 +771,25 @@ public class SantaVillage {
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
     }
+
+    public void simulateStep() throws VillageException {
+        colony.increaseStepCount();
+        colony.pruneSolitaryLycanthropes();
+        System.out.println("\n>>> Simulation - step " + colony.getStepCount() + " <<<");
+        colony.checkAndCreateNewPacks();
+        if (colony.isMatingSeason() && !colony.getPacks().isEmpty()) {
+            System.out.println("mating season has arrived !");
+            for (Pack pack : new ArrayList<>(colony.getPacks())) {
+                if (pack != null) {
+                    pack.reproduce();
+                }
+            }
+        }
+        colony.ageSomeLycanthropes();
+        colony.generateRandomHowls();
+        colony.transformSomeToHumans();
+        colony.getPacks().get(r.nextInt(colony.getSolitaryLycanthropes().size())).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
+        colony.moveSolitary(colony.getPacks().get(r.nextInt(colony.getPacks().size())).getEnclosure());
+    }
+
 }

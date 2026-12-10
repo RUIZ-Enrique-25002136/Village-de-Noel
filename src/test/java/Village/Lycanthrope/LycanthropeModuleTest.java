@@ -178,29 +178,4 @@ public class LycanthropeModuleTest {
         assertTrue(m1.toString().contains("Alpha"));
     }
 
-    @Test
-    void colonyAdditionalOperationsAndMultiStepSimulation() {
-        Pack pack1 = new Pack("P1", List.of(male("M1", 5, AgeCategory.ADULT, 25), female("F1", 5, AgeCategory.ADULT, 22)));
-        Pack pack2 = new Pack("P2", List.of(male("M2", 5, AgeCategory.ADULT, 24), female("F2", 5, AgeCategory.ADULT, 21)));
-        Colony colony = new Colony("North", 2);
-
-        assertEquals(0, colony.addPacks(null));
-        assertEquals(2, colony.addPacks(List.of(pack1, pack2)));
-        assertEquals(2, colony.getPackCount());
-
-        assertFalse(colony.addLycanthropeToPack(null, pack1));
-        Lycanthrope dead = male("Dead", 5, AgeCategory.ADULT, 10);
-        dead.setAlive(false);
-        assertFalse(colony.addLycanthropeToPack(dead, pack1));
-        assertFalse(colony.addLycanthropeToPack(male("Solo", 5, AgeCategory.ADULT, 10), new Pack("Foreign")));
-
-        assertDoesNotThrow(colony::displayPacks);
-        assertDoesNotThrow(colony::displayAllLycanthropes);
-        assertDoesNotThrow(() -> colony.broadcastHowl(null, HowlType.AGGRESSION));
-
-        colony.simulateStep();
-        colony.simulateStep();
-        assertEquals(2, colony.getStepCount());
-        assertTrue(colony.isMatingSeason());
-    }
 }

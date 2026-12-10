@@ -28,6 +28,7 @@ public class SimulationEngine {
     /** Nombre maximal de tours à exécuter. */
     private int maxTicks = 50;
 
+
     /**
      * Construit un moteur par défaut (architecture sans village attaché).
      */
