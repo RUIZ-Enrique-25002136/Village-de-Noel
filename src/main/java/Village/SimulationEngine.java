@@ -15,6 +15,7 @@ public class SimulationEngine {
     /** Intervalle en millisecondes entre deux ticks de simulation. */
     long tickIntervalMs;
 
+
     /**
      * Démarre le moteur de simulation.
      */

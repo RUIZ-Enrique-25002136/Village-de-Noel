@@ -1,5 +1,6 @@
 package Village;
 
+import Village.Building.Type.Enclosure;
 import Village.Character.Capacities.Worker;
 import Village.Character.Character;
 import Village.Building.Building;
@@ -8,9 +9,14 @@ import Village.Character.Attributes.Food;
 import Village.Character.Attributes.SantaClausSingleton;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
+import Village.Character.Types.Lycanthrope;
+import Village.Lycanthrope.Colony;
+import Village.Lycanthrope.Pack;
 import Village.exceptions.VillageException;
 
 import java.util.*;
+
+import java.util.Random;
 
 /**
  * Représente le modèle central du Village du Père Noël.
@@ -34,6 +40,8 @@ public class SantaVillage {
     private final static Random r = new Random();
     /** Observateurs notifiés lors des mises à jour du village. */
     private List<VillageObserver> observers = new ArrayList<>();
+
+    private Colony colony =  new Colony("Lycanthrope colony",2);
 
     /**
      * Enregistre un observateur auprès du village.
@@ -219,6 +227,27 @@ public class SantaVillage {
         if (c.getOccupes() != null) c.getOccupes().remove(c);
         characters.remove(c);
     }
+
+    public void simulateStep() throws VillageException {
+        colony.increaseStepCount();
+        colony.pruneSolitaryLycanthropes();
+        System.out.println("\n>>> Simulation - step " + colony.getStepCount() + " <<<");
+        colony.checkAndCreateNewPacks();
+        if (colony.isMatingSeason() && !colony.getPacks().isEmpty()) {
+            System.out.println("mating season has arrived !");
+            for (Pack pack : new ArrayList<>(colony.getPacks())) {
+                if (pack != null) {
+                    pack.reproduce();
+                }
+            }
+        }
+        colony.ageSomeLycanthropes();
+        colony.generateRandomHowls();
+        colony.transformSomeToHumans();
+        colony.getPacks().get(r.nextInt()).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
+        colony.moveSolitary(colony.getPacks().get(r.nextInt()).getEnclosure());
+    }
+
 }
 
 
