@@ -1,21 +1,21 @@
 package Village.Character;
 
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.Reserve;
 import Village.Building.Type.Shop;
 import Village.Building.Type.Workshop;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.PrankType;
-import Village.Character.Attributes.SantaClausSingleton;
+import Village.Character.Types.SantaClausSingleton;
 import Village.Character.Exceptions.CharacterRestingException;
 import Village.Character.Exceptions.CharacterWorkingException;
 import Village.Character.Types.ChildVisitor;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.Reindeer;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.UnauthorizedException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Building.Exceptions.UnauthorizedException;
+import Village.Exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -4,8 +4,11 @@ import Village.Building.Building;
 import Village.Building.Type.Reserve;
 import Village.Character.Attributes.Food;
 import Village.Character.Character;
-import Village.Lycanthrope.Colony;
-import Village.exceptions.VillageException;
+import Village.LycanthropeRessources.Colony;
+import Village.Simulation.SimulationEngine;
+import Village.View.ConsoleView;
+import Village.JavaFx.JavaFXView;
+import Village.Exceptions.VillageException;
 
 import java.util.List;
 import java.util.Scanner;

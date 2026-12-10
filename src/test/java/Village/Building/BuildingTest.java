@@ -1,10 +1,15 @@
 package Village.Building;
 
+import Village.Building.Attributes.CleanlinessLevel;
+import Village.Building.Exceptions.BuildingFullException;
+import Village.Building.Exceptions.InsufficientFoodException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Building.Exceptions.UnauthorizedException;
 import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.*;
-import Village.exceptions.*;
+import Village.Exceptions.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

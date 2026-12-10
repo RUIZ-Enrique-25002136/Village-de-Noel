@@ -1,7 +1,7 @@
 package Village;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.Confectionery;
 import Village.Building.Type.Reserve;
 import Village.Building.Type.Workshop;
@@ -11,7 +11,7 @@ import Village.Character.Character;
 import Village.Character.Types.ChildVisitor;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.Reindeer;
-import Village.exceptions.VillageException;
+import Village.Exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;

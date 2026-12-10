@@ -1,11 +1,12 @@
 package Village;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Attributes.Food;
 import Village.Character.Character;
-import Village.exceptions.VillageException;
-import Village.fx.VillageIcons;
+import Village.JavaFx.JavaFXView;
+import Village.Exceptions.VillageException;
+import Village.JavaFx.VillageIcons;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

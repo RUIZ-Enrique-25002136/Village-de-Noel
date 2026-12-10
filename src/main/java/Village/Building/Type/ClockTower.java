@@ -1,11 +1,11 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Character;
 import Village.Character.Types.PranksterElfDecorator;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Exceptions.VillageException;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;

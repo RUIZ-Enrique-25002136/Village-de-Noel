@@ -1,16 +1,19 @@
 package Village;
 
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Building.Type.ClockTower;
 import Village.Building.Type.Reserve;
 import Village.Building.Type.Workshop;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
-import Village.Character.Attributes.SantaClausSingleton;
+import Village.Character.Types.SantaClausSingleton;
 import Village.Character.Types.ChristmasElf;
 import Village.Character.Types.Lycanthrope;
-import Village.Lycanthrope.Pack;
-import Village.exceptions.VillageException;
+import Village.LycanthropeRessources.Pack;
+import Village.Simulation.SimulationEngine;
+import Village.Simulation.SimulationState;
+import Village.View.ConsoleView;
+import Village.Exceptions.VillageException;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;

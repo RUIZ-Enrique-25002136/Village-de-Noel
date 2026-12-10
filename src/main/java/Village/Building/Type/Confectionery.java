@@ -1,13 +1,13 @@
 package Village.Building.Type;
 
 import Village.Building.Building;
-import Village.Building.CleanlinessLevel;
+import Village.Building.Attributes.CleanlinessLevel;
 import Village.Character.Attributes.Food;
 import Village.Character.Character;
-import Village.exceptions.InsufficientFoodException;
-import Village.exceptions.MaintenanceException;
-import Village.exceptions.UnauthorizedException;
-import Village.exceptions.VillageException;
+import Village.Building.Exceptions.InsufficientFoodException;
+import Village.Building.Exceptions.MaintenanceException;
+import Village.Building.Exceptions.UnauthorizedException;
+import Village.Exceptions.VillageException;
 
 import java.util.ArrayList;
 import java.util.List;

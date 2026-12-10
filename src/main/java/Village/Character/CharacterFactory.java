@@ -2,9 +2,7 @@ package Village.Character;
 
 import Village.Character.Attributes.Gender;
 import Village.Character.Types.*;
-import Village.Lycanthrope.AgeCategory;
-
-import java.util.Locale;
+import Village.LycanthropeRessources.Attributes.AgeCategory;
 
 /**
  * Fabrique statique (pattern Factory) permettant d'instancier les différents types
