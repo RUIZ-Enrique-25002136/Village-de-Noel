@@ -10,8 +10,6 @@ import Village.Building.Type.*;
 import Village.Character.Attributes.Food;
 import Village.Character.Attributes.Gender;
 import Village.Character.Attributes.SantaClausSingleton;
-import Village.Character.Capacities.Worker;
-import Village.Character.Character;
 import Village.Character.Creature;
 import Village.Character.Humanoid;
 import Village.Character.Types.*;
@@ -52,7 +50,6 @@ public class SantaVillage {
     /** Tour de l'Horloge privée du village, chargée du suivi de l'heure et de la magie totale. */
     private final ClockTower clockTower = ClockTower.getInstance();
     /** Liste des bâtiments présents dans le village. */
-    private ClockTower clock = ClockTower.getInstance();
     private ArrayList<Building> buildings = new ArrayList<>();
     /** Liste des personnages enregistrés dans le village. */
     private ArrayList<Character> characters = new ArrayList<>();
@@ -85,6 +82,15 @@ public class SantaVillage {
     private boolean lycanthropesSoothedThisTurn = false;
     /** Journal humoristique des événements du dernier tour. */
     private final List<String> lastTickEvents = new ArrayList<>();
+    // SantaVillage.java
+    private SortingStrategy sortingStrategy = new MergeSort();
+
+    public void setSortingStrategy(SortingStrategy sortingStrategy) {
+        if (sortingStrategy != null) {
+            this.sortingStrategy = sortingStrategy;
+        }
+    }
+// Puis remplacer tous les SortingStrategy.sort(...) par sortingStrategy.sort(...)
 
     /**
      * Construit un village vide avec les seuils d'équilibre par défaut
@@ -788,7 +794,7 @@ public class SantaVillage {
         List<Character> alive = characters.stream()
                 .filter(Character::isAlive)
                 .collect(Collectors.toCollection(ArrayList::new));
-        SortingStrategy.sort(alive, criteria.comparator(ascending));
+        sortingStrategy.sort(alive, criteria.comparator(ascending));
         return alive;
     }
     public List<Character> getSortedOccupants(Building b, CharacterSortCriteria criteria, boolean ascending) {
@@ -799,21 +805,21 @@ public class SantaVillage {
         List<Character> outside = characters.stream()
                 .filter(c -> c.getOccupes() == null)
                 .collect(Collectors.toCollection(ArrayList::new));
-        SortingStrategy.sort(outside, criteria.comparator(ascending));
+        sortingStrategy.sort(outside, criteria.comparator(ascending));
         return outside;
     }
     public List<Building> getSortedBuildings(BuildingSortCriteria criteria, boolean ascending) {
         return sortCopy(buildings, criteria.comparator(ascending));
     }
     public void sortCharactersInPlace(CharacterSortCriteria criteria, boolean ascending) {
-        SortingStrategy.sort(characters, criteria.comparator(ascending));
+        sortingStrategy.sort(characters, criteria.comparator(ascending));
     }
     public void sortBuildingsInPlace(BuildingSortCriteria criteria, boolean ascending) {
-        SortingStrategy.sort(buildings, criteria.comparator(ascending));
+        sortingStrategy.sort(buildings, criteria.comparator(ascending));
     }
     private <T> List<T> sortCopy(java.util.Collection<T> source, Comparator<? super T> comparator) {
         List<T> copy = new ArrayList<>(source);
-        SortingStrategy.sort(copy, comparator);
+        sortingStrategy.sort(copy, comparator);
         return copy;
     }
 }
