@@ -244,8 +244,8 @@ public class SantaVillage {
         colony.ageSomeLycanthropes();
         colony.generateRandomHowls();
         colony.transformSomeToHumans();
-        colony.getPacks().get(r.nextInt()).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
-        colony.moveSolitary(colony.getPacks().get(r.nextInt()).getEnclosure());
+        colony.getPacks().get(r.nextInt(colony.getSolitaryLycanthropes().size())).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
+        colony.moveSolitary(colony.getPacks().get(r.nextInt(colony.getPacks().size())).getEnclosure());
     }
 
 }
