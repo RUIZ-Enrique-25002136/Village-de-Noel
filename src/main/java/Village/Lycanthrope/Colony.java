@@ -171,6 +171,32 @@ public class Colony {
         return true;
     }
 
+    public void simulateStep() throws VillageException {
+        increaseStepCount();
+        pruneSolitaryLycanthropes();
+        System.out.println("\n>>> Simulation - step " + getStepCount() + " <<<");
+        checkAndCreateNewPacks();
+        if (isMatingSeason() && !getPacks().isEmpty()) {
+            System.out.println("mating season has arrived !");
+            for (Pack pack : new ArrayList<>(getPacks())) {
+                if (pack != null) {
+                    pack.reproduce();
+                }
+            }
+        }
+        ageSomeLycanthropes();
+        generateRandomHowls();
+        transformSomeToHumans();
+        if (!getPacks().isEmpty() && !getSolitaryLycanthropes().isEmpty()) {
+            var pack = getPacks().get(RANDOM.nextInt(getPacks().size()));
+            var solitaire = getSolitaryLycanthropes().get(RANDOM.nextInt(getSolitaryLycanthropes().size()));
+            pack.moveToEnclosure((Enclosure<Lycanthrope>) solitaire.getOccupes());
+        }
+        if (!getPacks().isEmpty()) {
+            moveSolitary(getPacks().get(RANDOM.nextInt(getPacks().size())).getEnclosure());
+        }
+    }
+
     /**
      * Intègre un lycanthrope vivant dans une meute appartenant à la colonie.
      *
