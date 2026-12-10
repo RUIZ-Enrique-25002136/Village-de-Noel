@@ -346,6 +346,23 @@ public class Colony {
      * formation de nouvelles meutes, reproduction saisonnière, vieillissement,
      * hurlements aléatoires et transformations éventuelles en humain.
      */
+    public void simulateStep() {
+        increaseStepCount();
+        pruneSolitaryLycanthropes();
+        System.out.println("\n>>> Simulation - step " + stepCount + " <<<");
+        checkAndCreateNewPacks();
+        if (isMatingSeason() && !packs.isEmpty()) {
+            System.out.println("mating season has arrived !");
+            for (Pack pack : new ArrayList<>(packs)) {
+                if (pack != null) {
+                    pack.reproduce();
+                }
+            }
+        }
+        ageSomeLycanthropes();
+        generateRandomHowls();
+        transformSomeToHumans();
+    }
 
     public void moveSolitary(Enclosure<Lycanthrope> enclosure) throws VillageException {
         for (Lycanthrope lycanthrope : solitaryLycanthropes) {

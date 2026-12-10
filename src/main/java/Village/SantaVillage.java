@@ -772,24 +772,11 @@ public class SantaVillage {
         characters.remove(c);
     }
 
-    public void simulateStep() throws VillageException {
-        colony.increaseStepCount();
-        colony.pruneSolitaryLycanthropes();
-        System.out.println("\n>>> Simulation - step " + colony.getStepCount() + " <<<");
-        colony.checkAndCreateNewPacks();
-        if (colony.isMatingSeason() && !colony.getPacks().isEmpty()) {
-            System.out.println("mating season has arrived !");
-            for (Pack pack : new ArrayList<>(colony.getPacks())) {
-                if (pack != null) {
-                    pack.reproduce();
-                }
-            }
-        }
-        colony.ageSomeLycanthropes();
-        colony.generateRandomHowls();
-        colony.transformSomeToHumans();
-        colony.getPacks().get(r.nextInt(colony.getSolitaryLycanthropes().size())).moveToEnclosure((Enclosure<Lycanthrope>) colony.getSolitaryLycanthropes().get(r.nextInt()).getOccupes());
-        colony.moveSolitary(colony.getPacks().get(r.nextInt(colony.getPacks().size())).getEnclosure());
+    /**
+     * Exécute une étape de simulation sur la colonie de lycanthropes du village.
+     */
+    public void simulateStep() {
+        lycanthropeColony.simulateStep();
     }
 
 }
