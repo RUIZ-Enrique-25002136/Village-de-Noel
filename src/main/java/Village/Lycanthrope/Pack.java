@@ -128,13 +128,18 @@ public class Pack {
         }
     }
 
-    public void moveToEnclosure (Enclosure<Lycanthrope> enclosure) throws VillageException {
-        if (isEnclosureAvaible(enclosure)) {
-            for (Lycanthrope lycanthrope : members) {
-                lycanthrope.moveToBuiliding(enclosure);
-            }
-            this.enclosure = enclosure;
+    public void moveToEnclosure(Enclosure<Lycanthrope> enclosure) throws VillageException {
+        if (enclosure == null || !enclosure.isOpen() || !isEnclosureAvaible(enclosure)) {
+            return;
         }
+        int freeSlots = enclosure.getCapacity() - enclosure.getOccupantsCount();
+        if (freeSlots < members.size()) {
+            return;
+        }
+        for (Lycanthrope lycanthrope : members) {
+            lycanthrope.moveToBuiliding(enclosure);
+        }
+        this.enclosure = enclosure;
     }
 
     /**
